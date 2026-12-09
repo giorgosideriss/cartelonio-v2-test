@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+
+<html lang="el">
+<head>
+<meta charset="utf-8"/>
+<script>
+(function(){var theme='light';try{if(window.matchMedia('(prefers-color-scheme: dark)').matches)theme='dark';}catch(_){}try{var saved=localStorage.getItem('cartelonio:appearance:v1');if(saved==='light'||saved==='dark')theme=saved;}catch(_){}document.documentElement.dataset.appearance=theme;})();
+</script>
+
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#101311" name="theme-color"/>
+<title>Υπολογισμός Τέλους Ταξινόμησης Αυτοκινήτου | Cartelonio</title>
+<meta name="description" content="Υπολόγισε online το τέλος ταξινόμησης μεταχειρισμένου αυτοκινήτου στην Ελλάδα. Από κατάλογο, χειροκίνητα ή με αγγελία, με συνοπτικά και αναλυτικά αποτελέσματα."/>
+<link rel="canonical" href="https://cartelonio.gr/"/>
+<link rel="icon" href="/favicon.ico?v=3" sizes="any"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=3"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Cartelonio",
+  "url": "https://cartelonio.gr/"
+}
+</script>
+<!-- Google Analytics: loaded only after analytics consent. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500
+  });
+  (function () {
+    const consentKey = 'cartelonioAnalyticsConsent';
+    let analyticsLoaded = false;
+    function loadAnalytics() {
+      if (analyticsLoaded) return;
+      analyticsLoaded = true;
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-87E153QFQT';
+      document.head.appendChild(tag);
+      gtag('js', new Date());
+      gtag('config', 'G-87E153QFQT', { anonymize_ip: true });
+    }
+    function clearAnalyticsCookies() {
+      document.cookie.split(';').forEach(function (cookie) {
+        const name = cookie.split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0) {
+          document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
+          document.cookie = name + '=; Max-Age=0; path=/; domain=.cartelonio.gr; SameSite=Lax';
+        }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', function () {
+      const banner = document.getElementById('cookieConsent');
+      const settingsButton = document.getElementById('cookieSettingsButton');
+      const acceptButton = document.getElementById('cookieAccept');
+      const rejectButton = document.getElementById('cookieReject');
+      const savedConsent = localStorage.getItem(consentKey);
+      function showBanner(){ banner.hidden = false; settingsButton.hidden = true; }
+      function hideBanner(){ banner.hidden = true; settingsButton.hidden = false; }
+      acceptButton.addEventListener('click', function () {
+        localStorage.setItem(consentKey, 'granted');
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        loadAnalytics(); hideBanner();
+      });
+      rejectButton.addEventListener('click', function () {
+        localStorage.setItem(consentKey, 'denied');
+        gtag('consent', 'update', { analytics_storage: 'denied' });
+        clearAnalyticsCookies(); hideBanner();
+      });
+      settingsButton.addEventListener('click', showBanner);
+      if (savedConsent === 'granted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        loadAnalytics(); hideBanner();
+      } else if (savedConsent === 'denied') hideBanner();
+      else showBanner();
+    });
+  })();
+</script>
+<style>
+  .cookie-consent[hidden],.cookie-settings-button[hidden]{display:none!important;}
+  .cookie-consent{position:fixed;z-index:100000;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(920px,calc(100% - 32px));padding:20px 22px;border:1px solid color-mix(in srgb, var(--v2-line) 13.0%, transparent);border-radius:16px;background:color-mix(in srgb, var(--v2-charcoal) 96.0%, transparent);color:var(--v2-cream);box-shadow:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
+  .cookie-consent-copy{max-width:610px;}.cookie-consent-copy strong{display:block;margin-bottom:7px;font-size:17px;font-weight:800;}.cookie-consent-copy p{margin:0;color:color-mix(in srgb, var(--v2-cream) 72.0%, transparent);font-size:13px;line-height:1.55;}
+  .cookie-consent-actions{display:flex;gap:10px;flex:0 0 auto;}.cookie-choice{min-width:116px;padding:11px 17px;border:1px solid color-mix(in srgb, var(--v2-line) 20.0%, transparent);border-radius:12px;font:inherit;font-size:13px;font-weight:780;cursor:pointer;}.cookie-reject{background:transparent;color:var(--v2-cream);}.cookie-accept{border-color:var(--v2-sage);background:var(--v2-sage);color:var(--v2-ink);}
+  .cookie-settings-button{position:fixed;z-index:99990;left:14px;bottom:14px;padding:8px 11px;border:1px solid color-mix(in srgb, var(--v2-line) 13.0%, transparent);border-radius:10px;background:color-mix(in srgb, var(--v2-charcoal) 82.0%, transparent);color:color-mix(in srgb, var(--v2-cream) 68.0%, transparent);font:inherit;font-size:11px;cursor:pointer;}
+  @media(max-width:700px){.cookie-consent{bottom:12px;flex-direction:column;align-items:stretch;gap:16px;padding:18px;width:calc(100% - 24px);}.cookie-consent-actions{width:100%;}.cookie-choice{flex:1;min-width:0;}}
+</style>
+<link href="style.css?v=2.0" rel="stylesheet"/>
+
+<link rel="stylesheet" href="calculation-tools.css?v=2.0"/>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7665228750734230"
+     crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="price-source.css?v=2.0">
+<link rel="stylesheet" href="listing-match.css?v=2.0">
+<link rel="stylesheet" href="/growth-home.css?v=2.0">
+<link rel="stylesheet" href="/appearance.css?v=2.0">
+</head>
+<body>
+<header class="site-header">
+<div class="shell header-inner">
+<a aria-label="cartelonio" class="brand-mark" href="" onclick="window.location.reload(); return false;">
+<img class="site-logo" src="images/cartelonio-logo-web.webp" width="640" height="220" alt="Cartelonio"/>
+</a>
+<span class="site-version-label" aria-label="Έκδοση 0.9 beta"></span>
+<div class="header-copy">
+<div class="account-controls" id="accountControls">
+<div class="appearance-control"><button id="appearanceToggle" class="appearance-toggle" type="button" role="switch" aria-checked="false" aria-label="Light mode"><span class="appearance-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg>Dark</span><span class="appearance-light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</span></button></div>
+<button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="headerNavigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div id="mobileMenuBackdrop" class="mobile-menu-backdrop" hidden></div>
+<nav id="headerNavigation" class="header-navigation" aria-label="Κύριο μενού">
+<div class="mobile-menu-heading"><div class="mobile-menu-wordmark"><img src="images/cartelonio-logo-web.webp" width="640" height="220" alt="Cartelonio" class="mobile-menu-brand-logo"></div><button type="button" id="mobileMenuClose" aria-label="Κλείσιμο μενού">×</button></div><h2 class="mobile-menu-section-title">Μενού</h2>
+  <button class="account-button" id="accountButton" type="button" aria-label="Ο λογαριασμός μου" aria-haspopup="dialog" aria-controls="authModal" aria-expanded="false">
+    <span class="account-button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 19c.8-3.3 3-5 6.5-5s5.7 1.7 6.5 5"/></svg>
+    </span>
+    <span id="accountButtonText">Λογαριασμός</span>
+    <span class="account-mobile-label">Λογαριασμός</span>
+  </button>
+  <button class="token-badge" id="tokenBadge" type="button" aria-haspopup="dialog" aria-controls="tokensMenu" aria-expanded="false" title="Τα tokens μου">
+    <span class="token-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="6.5" rx="7" ry="3.5"/><path d="M5 6.5v5c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-5"/><path d="M5 11.5v5c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-5"/></svg>
+    </span>
+    <span id="tokenBadgeText">Tokens (—)</span><span class="mobile-token-label">Tokens</span><span id="mobileTokenBalance" class="mobile-token-balance">—</span>
+  </button>
+<a class="examples-button examples-page-link menu-mobile-only" href="/"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span>Υπολογιστής</span></a>
+<div class="menu-group menu-mobile-only">Ανακάλυψε</div>
+<a class="examples-button examples-page-link menu-picks" href="/efkairies/"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 7 7 4-4 7 7m-6 0h6v-6"/></svg></span><span class="menu-picks-copy">Ευκαιρίες εισαγωγής<small>Cartelonio Picks</small></span></a>
+<a class="examples-button examples-page-link " href="/ektelonismos/"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 2-5h10l2 5M5 17v2m14-2v2"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M7 14h1m8 0h1"/></svg></span><span>Μάρκες &amp; μοντέλα</span></a>
+<button type="button" class="examples-button" id="openExamplesBtn" aria-haspopup="dialog" aria-controls="examplesDialog" title="Παραδείγματα υπολογισμών"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span>Παραδείγματα</span></button>
+<a class="examples-button examples-page-link" href="./paradeigmata.html"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-3m4 3V9m4 7v-5"/></svg></span><span>Αναλυτικά παραδείγματα</span></a>
+<div class="menu-group menu-mobile-only">Υποστήριξη</div>
+<button class="how-to-use-btn" id="howToUseBtn" type="button" aria-haspopup="dialog" aria-controls="howToUseModal"><span class="how-to-use-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2M12 16h.01"/></svg></span><span>Οδηγίες χρήσης</span></button>
+<a class="examples-button examples-page-link menu-mobile-only" href="mailto:cartelonio@yahoo.com"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span><span>Επικοινωνία</span></a>
+<div class="menu-social menu-mobile-only"><a href="https://www.instagram.com/cartelonio.gr/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span></a><a href="https://www.tiktok.com/@cartelonio.gr" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v12a4 4 0 1 1-4-4m4-8c0 4 3 6 6 6"/></svg></span></a><small>Cartelonio © 2026</small></div>
+</nav>
+
+
+  <div class="tokens-menu" id="tokensMenu" hidden>
+    <section class="tokens-panel" role="dialog" aria-modal="false" aria-labelledby="tokensTitle">
+      <button type="button" class="tokens-close" id="tokensClose" aria-label="Κλείσιμο">×</button>
+      <h2 id="tokensTitle">Τα Tokens μου</h2>
+      <div class="tokens-overview">
+        <div class="tokens-balance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6M5 11.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+        <strong id="tokensAvailable">—</strong><span>Διαθέσιμα tokens</span>
+        <small><span id="tokensUsed">—</span> χρησιμοποιημένα</small>
+
+      </div>
+      <div class="referral-zero-card" id="tokensReferralOffer" hidden><strong>Κέρδισε δωρεάν υπολογισμούς</strong><p>Προσκάλεσε έναν φίλο. Όταν εγγραφεί και επιβεβαιώσει το email του, παίρνεις +5 υπολογισμούς. Έως 10 επιτυχημένες προσκλήσεις.</p><button type="button" id="tokensReferralBtn">Προσκάλεσε φίλο</button></div>
+      <button type="button" class="tokens-option tokens-voucher-toggle" id="tokensVoucherToggle" aria-expanded="false" aria-controls="tokensVoucherForm"><span class="tokens-option-icon tokens-gift-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 7a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4V7Z"/><path d="M14 5v2m0 3v2m0 3v2m0 2v-1"/></svg></span><span>Εξαργύρωση κωδικού</span><span class="tokens-option-chevron" aria-hidden="true">›</span></button>
+      <div class="tokens-voucher" id="tokensVoucherForm" hidden>
+        <label for="tokensVoucherCode">Εξαργύρωση Voucher</label>
+        <input id="tokensVoucherCode" type="text" autocomplete="off" placeholder="Εισαγωγή κωδικού" maxlength="64" aria-describedby="tokensVoucherNotice" />
+        <button type="button" class="tokens-redeem" id="tokensRedeem">Εξαργύρωση</button>
+        <p id="tokensVoucherNotice" class="tokens-voucher-note" role="status" aria-live="polite" hidden></p>
+      </div>
+      <button type="button" class="tokens-option tokens-purchase-toggle" id="tokensPurchaseToggle" aria-expanded="false" aria-controls="tokensPurchasePanel"><span class="tokens-option-icon tokens-shop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span><span>Αγορά Tokens</span><span class="tokens-option-chevron" aria-hidden="true">›</span></button>
+      <div class="tokens-purchase-panel" id="tokensPurchasePanel" hidden>
+        <div class="token-launch-offer"><span>Προσφορά έναρξης</span><p>Γνώρισε το Cartelonio με μειωμένες τιμές σε όλα τα πακέτα.</p></div>
+        <fieldset class="token-package-selector"><legend>Επιλογή Πακέτου</legend>
+          <label class="token-package-choice"><input type="radio" name="tokenPackage" value="starter" data-token-package="starter"><span class="token-choice-copy"><strong>Starter</strong><small>1 Token</small></span><span class="token-choice-price"><span class="token-price-original"><span class="sr-only">Αρχική τιμή </span><s>1,99 €</s></span><span class="token-price-offer"><span class="sr-only">Τιμή προσφοράς </span>0,99 €</span></span></label>
+          <label class="token-package-choice"><input type="radio" name="tokenPackage" value="standard" data-token-package="standard"><span class="token-choice-copy"><strong>Standard</strong><small>5 Tokens</small></span><span class="token-choice-price"><span class="token-price-original"><span class="sr-only">Αρχική τιμή </span><s>6,99 €</s></span><span class="token-price-offer"><span class="sr-only">Τιμή προσφοράς </span>3,99 €</span></span></label>
+          <label class="token-package-choice"><input type="radio" name="tokenPackage" value="plus" data-token-package="plus" checked><span class="token-choice-copy"><strong>Plus</strong><small>20 Tokens · Προτεινόμενο</small></span><span class="token-choice-price"><span class="token-price-original"><span class="sr-only">Αρχική τιμή </span><s>14,99 €</s></span><span class="token-price-offer"><span class="sr-only">Τιμή προσφοράς </span>9,99 €</span></span></label>
+          <label class="token-package-choice"><input type="radio" name="tokenPackage" value="pro" data-token-package="pro"><span class="token-choice-copy"><strong>Pro</strong><small>99 Tokens</small></span><span class="token-choice-price"><span class="token-price-original"><span class="sr-only">Αρχική τιμή </span><s>44,99 €</s></span><span class="token-price-offer"><span class="sr-only">Τιμή προσφοράς </span>24,99 €</span></span></label>
+        </fieldset>
+        <button type="button" class="token-checkout-button" id="tokenCheckoutButton">Συνέχεια με Plus · 9,99 €</button>
+        <p class="tokens-purchase-note" id="tokensPurchaseNotice" role="status" aria-live="polite">Ασφαλής πληρωμή μέσω Stripe. Θα μεταφερθείς στη σελίδα πληρωμής.</p>
+      </div>
+      <button type="button" class="tokens-option tokens-referral-option" id="tokensInviteFriendsBtn" aria-haspopup="dialog" aria-controls="referralDialog" hidden><span class="tokens-option-icon" aria-hidden="true"><svg class="account-user-icon referral-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.6-3.2 2.6-5 6-5 2 0 3.5.6 4.5 1.7M18 7v6m-3-3h6"/></svg></span><span><strong>Προσκάλεσε φίλους</strong><small>Κέρδισε 5 υπολογισμούς ανά φίλο</small></span><span class="tokens-option-chevron" aria-hidden="true">›</span></button>
+    </section>
+  </div>
+
+
+<div class="auth-modal" id="authModal" hidden>
+  <section class="auth-card" role="dialog" aria-modal="false" aria-labelledby="authTitle">
+    <button class="auth-close" id="authClose" type="button" aria-label="Κλείσιμο">×</button>
+    <div class="auth-brand">CARTELONIO ACCOUNT</div>
+    <h2 id="authTitle">Ο λογαριασμός σου</h2>
+    <p class="auth-copy" id="authCopy">Συνδέσου ή δημιούργησε λογαριασμό για περισσότερους υπολογισμούς.</p>
+
+    <div class="auth-tabs" id="authTabs">
+      <button type="button" class="is-active" data-auth-view="signup">Εγγραφή</button>
+      <button type="button" data-auth-view="login">Σύνδεση</button>
+    </div>
+
+    <form class="auth-form is-active" id="signupForm" data-auth-panel="signup">
+      <label for="signupEmail">Email</label>
+      <input id="signupEmail" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+      <label for="signupPassword">Κωδικός πρόσβασης</label>
+      <input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Τουλάχιστον 8 χαρακτήρες">
+      <label for="signupPasswordConfirm">Επιβεβαίωση κωδικού</label>
+      <input id="signupPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Επανάληψη κωδικού">
+      <p class="auth-help">Θα σου στείλουμε σύνδεσμο επιβεβαίωσης email. Μετά την επιβεβαίωση μπορείς να συνδεθείς με το email και τον κωδικό σου.</p>
+      <label class="marketing-consent-label" for="signupMarketingConsent"><input type="checkbox" id="signupMarketingConsent"><span>Θέλω να λαμβάνω email από το Cartelonio για νέες λειτουργίες και προσφορές. Μπορώ να διακόψω οποιαδήποτε στιγμή από τον λογαριασμό μου.</span></label>
+      <button class="auth-primary" type="submit">Δημιουργία λογαριασμού</button>
+    </form>
+
+    <div class="auth-signup-pending" id="signupPendingPanel" hidden>
+      <div class="auth-pending-icon" aria-hidden="true">✉</div>
+      <h3>Έλεγξε το email σου!</h3>
+      <p>Το αίτημα εγγραφής έγινε δεκτό. Σου στείλαμε σύνδεσμο επιβεβαίωσης στο:</p>
+      <strong id="signupPendingEmail"></strong>
+      <p>Άνοιξε το email και πάτησε «Επιβεβαίωση email». Έλεγξε και τον φάκελο Spam.</p>
+      <button type="button" class="auth-secondary" id="signupPendingLogin">Μετά την επιβεβαίωση, σύνδεση →</button>
+    </div>
+
+    <form class="auth-form" id="loginForm" data-auth-panel="login">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+      <label for="loginPassword">Κωδικός</label>
+      <input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="8" required>
+      <button class="auth-primary" type="submit">Σύνδεση</button>
+      <button class="auth-link" id="forgotPasswordBtn" type="button">Ξέχασα τον κωδικό μου</button>
+    </form>
+
+    <form class="auth-form" id="setPasswordForm" data-auth-panel="password">
+      <label for="newPassword">Νέος κωδικός</label>
+      <input id="newPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="confirmPassword">Επιβεβαίωση κωδικού</label>
+      <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="auth-primary" type="submit">Αποθήκευση κωδικού</button>
+    </form>
+
+    <div class="auth-user-panel account-finder" id="authUserPanel" hidden>
+      <div class="account-finder-identity"><span class="account-finder-avatar" aria-hidden="true"><svg class="account-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"/></svg></span><div class="account-finder-identity-copy"><strong id="authUserEmail"></strong><span class="account-finder-active"><span aria-hidden="true">●</span> Ενεργός λογαριασμός</span></div></div>
+      <button type="button" class="account-finder-row" id="accountProfileBtn"><span class="account-finder-row-icon" aria-hidden="true"><svg class="account-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"/></svg></span><span class="account-finder-row-copy"><strong>Το προφίλ μου</strong><small>Προσωπικά στοιχεία</small></span><span class="account-finder-chevron" aria-hidden="true">›</span></button>
+      <div class="account-finder-profile" id="accountProfilePanel" hidden><span>Email λογαριασμού</span><strong id="accountProfileEmail"></strong><span>Διαθέσιμοι υπολογισμοί</span><strong id="authTokenBalance">0</strong></div>
+      <button class="account-finder-row" id="openHistoryBtn" type="button"><span class="account-finder-row-icon" aria-hidden="true">◷</span><span class="account-finder-row-copy"><strong>Ιστορικό υπολογισμών</strong><small>Δες όλους τους υπολογισμούς</small></span><span class="account-finder-chevron" aria-hidden="true">›</span></button>
+      <button class="account-finder-row" id="accountReferralBtn" type="button"><span class="account-finder-row-icon" aria-hidden="true"><svg class="account-user-icon referral-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.6-3.2 2.6-5 6-5 2 0 3.5.6 4.5 1.7M18 7v6m-3-3h6"/></svg></span><span class="account-finder-row-copy"><strong>Προσκάλεσε φίλους</strong><small>Κέρδισε 5 υπολογισμούς ανά φίλο</small></span><span class="account-finder-chevron" aria-hidden="true">›</span></button>
+      <button type="button" class="account-finder-row" id="accountEmailPreferencesBtn"><span class="account-finder-row-icon" aria-hidden="true">✉</span><span class="account-finder-row-copy"><strong>Ενημερώσεις email</strong><small>Ενεργοποίηση ή διακοπή ενημερώσεων</small></span><span class="account-finder-chevron" aria-hidden="true">›</span></button>
+      <button class="account-finder-row" id="accountHelpBtn" type="button"><span class="account-finder-row-icon" aria-hidden="true">?</span><span class="account-finder-row-copy"><strong>Βοήθεια</strong><small>Συχνές ερωτήσεις · Σύντομα</small></span><span class="account-finder-chevron" aria-hidden="true">›</span></button>
+      <button class="account-finder-row account-finder-logout" id="logoutBtn" type="button"><span class="account-finder-row-icon" aria-hidden="true">↪</span><span class="account-finder-row-copy"><strong>Αποσύνδεση</strong></span><span class="account-finder-chevron" aria-hidden="true">›</span></button>
+    </div>
+
+    <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+  </section>
+</div>
+</div>
+
+</div>
+</div>
+</header>
+<div class="history-overlay" id="historyOverlay" hidden>
+ <section class="history-dialog" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+  <header class="history-header"><div><span class="history-kicker">CARTELONIO ACCOUNT</span><h2 id="historyTitle">Ιστορικό</h2><p>Οι προηγούμενοι υπολογισμοί σου</p></div><button type="button" id="historyClose" class="history-close" aria-label="Κλείσιμο">×</button></header>
+  <div class="history-content"><div class="history-toolbar" aria-label="Φίλτρα ιστορικού"><div class="history-tabs"><button type="button" class="history-tab is-active" data-history-filter="all">Όλα <span id="historyAllCount"></span></button><button type="button" class="history-tab history-tab-star" data-history-filter="favorites" aria-label="Μόνο αγαπημένα" title="Αγαπημένα">☆ <span id="historyFavoriteCount"></span></button></div><div class="history-tools"><div class="history-tool-wrap"><button type="button" id="historySortToggle" class="history-tool-button" aria-label="Ταξινόμηση" title="Ταξινόμηση" aria-expanded="false" aria-controls="historySortPanel">⇅</button><div id="historySortPanel" class="history-tool-panel" hidden><label for="historySort">Ταξινόμηση</label><select id="historySort" aria-label="Ταξινόμηση ιστορικού"><option value="newest">Πιο πρόσφατα</option><option value="oldest">Παλαιότερα</option><option value="year_desc">Έτος οχήματος: νεότερο</option><option value="year_asc">Έτος οχήματος: παλαιότερο</option><option value="tax_desc">Τέλος: μεγαλύτερο → μικρότερο</option><option value="tax_asc">Τέλος: μικρότερο → μεγαλύτερο</option></select></div></div><div class="history-tool-wrap history-search-wrap"><button type="button" id="historySearchToggle" class="history-tool-button" aria-label="Αναζήτηση" title="Αναζήτηση" aria-expanded="false" aria-controls="historySearchPanel">⌕</button><div id="historySearchPanel" class="history-tool-panel history-search-panel" hidden><label for="historySearch">Αναζήτηση</label><input id="historySearch" type="search" placeholder="Μάρκα, μοντέλο, έκδοση…" aria-label="Αναζήτηση στο ιστορικό"></div></div></div></div><p class="history-message" id="historyMessage" role="status"></p><div id="historyList" class="history-list"></div><button type="button" id="historyMore" class="history-more" hidden>Φόρτωση περισσότερων</button></div>
+ </section>
+</div>
+
+<main class="shell page">
+<section class="intro-block v2-hero"><div class="v2-hero-copy">
+<span class="intro-kicker">ΥΠΟΛΟΓΙΣΤΗΣ ΤΕΛΟΥΣ ΤΑΞΙΝΟΜΗΣΗΣ</span>
+<h1>Υπολόγισε το τέλος ταξινόμησης του αυτοκινήτου σου.</h1>
+<p id="introDescription">
+      Υπολογισμός τέλους ταξινόμησης μεταχειρισμένου αυτοκινήτου στην Ελλάδα.
+      Επίλεξε από τον κατάλογο, συμπλήρωσε χειροκίνητα ή επικόλλησε μια αγγελία
+      και δες την εκτίμηση με αναλυτική παρουσίαση.
+    </p></div><figure class="v2-hero-visual"><img src="guide-hero-car.webp" alt="" width="515" height="229"></figure>
+</section>
+
+<!-- HERO / INTEGRATED CONFIGURATOR -->
+<section class="vehicle-stage vehicle-stage-integrated vehicle-configurator-v2">
+<div class="stage-glow stage-glow-a"></div>
+<div class="stage-glow stage-glow-b"></div>
+<form autocomplete="off" class="integrated-form" id="calcForm">
+<div class="config-upper cart-progress-no-preview">
+<div class="vehicle-config-panel">
+<div class="vehicle-config-intro">
+<div class="stage-kicker">ΤΡΟΠΟΣ ΕΙΣΑΓΩΓΗΣ</div>
+<div class="vehicle-input-modes" role="tablist" aria-label="Τρόπος εισαγωγής οχήματος">
+<button class="vehicle-input-mode is-active" type="button" role="tab" aria-selected="true" data-input-mode="catalog">Επιλογή από κατάλογο</button>
+<button class="vehicle-input-mode" type="button" role="tab" aria-selected="false" data-input-mode="manual">Χειροκίνητη εισαγωγή</button>
+<button class="vehicle-input-mode" type="button" role="tab" aria-selected="false" data-input-mode="listing">Επικόλληση αγγελίας<span class="listing-beta-badge" aria-label="Σε δοκιμαστική φάση">BETA</span></button>
+</div>
+</div>
+<section id="listingPanel" class="listing-panel" hidden aria-label="Εισαγωγή αγγελίας">
+<label for="listingUrl">Σύνδεσμος αγγελίας mobile.de / AutoScout24</label>
+<input id="listingUrl" type="url" placeholder="https://suchen.mobile.de/fahrzeuge/details.html?id=…" autocomplete="off">
+<label for="listingText">Εναλλακτικά, επικόλλησε το κείμενο της αγγελίας</label>
+<textarea id="listingText" rows="5" maxlength="50000" placeholder="Τίτλος και τεχνικά στοιχεία: πρώτη άδεια, χιλιόμετρα, ισχύς, καύσιμο, κιβώτιο…"></textarea>
+<p>Η εισαγωγή δεν καταναλώνει token. Έλεγξε την αντιστοίχιση πριν από τον υπολογισμό.</p>
+<button id="listingReadBtn" type="button" class="listing-read-btn">Ανάγνωση αγγελίας</button>
+<p id="listingStatus" role="status" aria-live="polite"></p>
+
+</section>
+<p id="listingAppliedNote" class="listing-warning" hidden></p>
+<div class="config-heading catalog-only-block"><div class="config-heading-title"><span>01</span><strong>Διαμόρφωση Οχήματος</strong></div><button type="button" id="randomSelectBtn" class="random-select-btn random-select-heading-btn" title="Επίλεξε τυχαίο διαθέσιμο αυτοκίνητο και υπολόγισε αυτόματα το τέλος ταξινόμησης"><span class="random-select-heading-icon" aria-hidden="true">↻</span><span>Τυχαία Επιλογή</span></button></div>
+<div class="form-grid vehicle-fields catalog-only-block">
+<div class="field-block dropdown-card brand-dropdown-card">
+<label>Μάρκα</label>
+<div class="dropdown-control-row brand-control-row">
+<div class="brand-picker">
+<button class="brand-button" id="brandButton" type="button">
+<span class="brand-button-logo" id="brandButtonLogo"></span>
+<span class="brand-button-label" id="brandButtonLabel">Επιλέξτε μάρκα</span>
+<span class="brand-button-arrow"><svg class="dropdown-chevron-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="m7 9.5 5 5 5-5"></path>
+</svg></span>
+</button>
+<div class="brand-menu" id="brandMenu"></div>
+<select aria-hidden="true" class="brand-select-native" id="brandSelect" tabindex="-1"></select>
+</div>
+</div>
+</div>
+<div class="field-block dropdown-card">
+<label for="yearSelect">Έτος</label>
+<div class="dropdown-control-row">
+<span aria-hidden="true" class="dropdown-leading-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <rect x="3.5" y="5.5" width="17" height="15" rx="2.5"></rect>
+  <path d="M7.5 3.5v4M16.5 3.5v4M3.5 9.5h17"></path>
+</svg></span>
+<select id="yearSelect"></select>
+</div>
+</div>
+<div class="field-block dropdown-card" id="listingCatalogAnchor" tabindex="-1">
+<label for="modelSelect">Μοντέλο</label>
+<div class="dropdown-control-row">
+<span aria-hidden="true" class="dropdown-leading-icon"><svg class="ui-svg-icon model-car-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 10.5 6.6 6.8A2 2 0 0 1 8.4 5.5h7.2a2 2 0 0 1 1.8 1.3l1.6 3.7M5 10.5h14a1.5 1.5 0 0 1 1.5 1.5v5.5h-17V12A1.5 1.5 0 0 1 5 10.5ZM5.5 17.5v2m13-2v2M7 13.5h2m6 0h2M2.5 9.5l2.5 1m16.5-1-2.5 1"/></svg></span>
+<select id="modelSelect"></select>
+</div>
+</div>
+<div class="field-block dropdown-card">
+<label for="versionSelect">Έκδοση</label>
+<div class="dropdown-control-row">
+<span aria-hidden="true" class="dropdown-leading-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="3.2"></circle>
+  <path d="M12 2.8v2.1M12 19.1v2.1M21.2 12h-2.1M4.9 12H2.8M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17M7 7 5.5 5.5"></path>
+</svg></span>
+<select id="versionSelect"></select>
+</div>
+</div>
+<div class="field-block field-block-wide dropdown-card">
+<label>Extras</label>
+<div class="dropdown-control-row">
+<span aria-hidden="true" class="dropdown-leading-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M12 3.5 13.8 8l4.7 1.8-4.7 1.8L12 16l-1.8-4.4-4.7-1.8L10.2 8 12 3.5Z"></path>
+  <path d="m18.2 15.3.8 2 .2.5.5.2 2 .8-2 .8-.5.2-.2.5-.8 2-.8-2-.2-.5-.5-.2-2-.8 2-.8.5-.2.2-.5.8-2Z"></path>
+</svg></span>
+<div class="extras-dropdown">
+<button class="extras-toggle" disabled="" id="extrasToggle" type="button">
+<span class="extras-toggle-label">Δεν υπάρχουν extras</span>
+<span class="extras-toggle-arrow">⌄</span>
+</button>
+<div class="extras-panel" id="extrasPanel"></div>
+</div>
+</div>
+</div>
+<div class="field-block field-block-wide dropdown-card" id="colorRow">
+<label for="colorSelect">Χρώμα <span class="label-note">μόνο Toyota</span></label>
+<div class="dropdown-control-row">
+<span aria-hidden="true" class="dropdown-leading-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M12 3.5a8.5 8.5 0 1 0 0 17h1.3c1.3 0 2.1-1.4 1.45-2.5-.6-1.02.15-2.3 1.33-2.3H17a3.5 3.5 0 0 0 3.5-3.5C20.5 7.4 16.7 3.5 12 3.5Z"></path>
+  <circle cx="8" cy="9" r=".9" fill="currentColor" stroke="none"></circle>
+  <circle cx="12" cy="7" r=".9" fill="currentColor" stroke="none"></circle>
+  <circle cx="16" cy="9" r=".9" fill="currentColor" stroke="none"></circle>
+  <circle cx="7" cy="13" r=".9" fill="currentColor" stroke="none"></circle>
+</svg></span>
+<select id="colorSelect"></select>
+</div>
+</div>
+</div>
+</div>
+<section class="listing-match-workspace" aria-label="Αντιστοίχιση αγγελίας">
+  <h2>Αντιστοίχιση αγγελίας</h2>
+  <p id="listingEmpty">Οι πιθανές εκδόσεις και η προεπισκόπησή τους θα εμφανιστούν εδώ.</p>
+  <div id="listingResults" tabindex="-1"></div>
+</section>
+<div class="hero-wrap integrated-hero-wrap catalog-only-block cart-progress-hidden" style="display:none!important">
+<div class="vehicle-summary-card vehicle-preview-v3" id="vehiclePreviewCard">
+  <div class="vehicle-summary-visual">
+    <div class="vehicle-summary-glow" aria-hidden="true"></div>
+    <div class="vehicle-image-identity" id="vehicleImageIdentity" aria-live="polite">
+      <div class="vehicle-identity-logo-wrap">
+        <img class="vehicle-image-brand-logo" id="vehicleImageBrandLogo" alt="" aria-hidden="true"/>
+      </div>
+      <div class="vehicle-summary-identity-copy">
+        <span class="vehicle-image-brand" id="vehicleImageBrand"></span>
+        <span class="vehicle-image-model" id="vehicleImageModel"></span>
+        <span class="vehicle-image-edition" id="vehicleImageEdition"></span>
+        <span class="vehicle-image-year" id="vehicleImageYear"></span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="car-shadow"></div>
+      <img alt="Όχημα" id="carImage" class="image-unavailable" decoding="async"/>
+    </div>
+  </div>
+  <div class="vehicle-summary-metrics">
+    <div class="vehicle-summary-row">
+      <span class="summary-metric-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z"></path><path d="M14 3.5v4h4M10 12h5M10 15.5h5"></path></svg><span>ΛΤΠΦ οχήματος</span><span id="ltpfSourceIndicator" hidden></span></span>
+      <div class="summary-price-value">
+        <span class="preview-pending-price">0,00 <small>Μετά τον υπολογισμό</small></span>
+        <input id="price" inputmode="decimal" placeholder="μετά τον υπολογισμό" readonly type="text" value="" aria-label="Επαληθευμένη ΛΤΠΦ"/>
+      </div>
+    </div>
+    <div class="vehicle-summary-row">
+      <span class="summary-metric-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 4.5C12 4.7 7.3 7.8 6.5 13.5c-.5 3.5 2.2 6 5.3 5.4 5.3-1 7.7-6.3 7.7-14.4Z"></path><path d="M5 20c2.5-5.1 6-8.2 10.5-10"></path></svg><span>Εκπομπές CO₂</span></span>
+      <strong id="vehicleSummaryCo2">—</strong>
+    </div>
+    <div class="vehicle-summary-row vehicle-summary-tax-row" id="registrationTaxMiniCard" hidden>
+      <span class="summary-metric-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.25"></rect><rect x="8" y="5.5" width="8" height="4" rx=".7"></rect><path d="M8.5 13h1M12 13h1M15.5 13h1M8.5 17h1M12 17h1M15.5 17h1"></path></svg>Συνολικό Τέλος Ταξινόμησης</span>
+      <div class="registration-tax-mini-value is-empty" id="registrationTaxMiniValue">
+        <span class="registration-tax-mini-placeholder">—</span>
+      </div>
+    </div>
+    <button type="button" class="registration-tax-details-btn" id="registrationTaxDetailsBtn" hidden>
+      <span>Αναλυτικά αποτελέσματα</span><span aria-hidden="true">↓</span>
+    </button>
+  </div>
+</div>
+</div>
+</div>
+<div class="registration-strip cart-progress-hidden">
+<div class="registration-strip-heading">
+<div><span>02</span><strong>Στοιχεία Ταξινόμησης</strong></div>
+<small>Απαραίτητα στοιχεία για τον υπολογισμό</small>
+</div>
+<div class="form-grid registration-fields">
+<div class="field-block field-block-wide manual-only-field" id="manualLtpfRow" hidden>
+<label for="manualLtpf"><span class="field-icon">€</span>ΛΤΠΦ οχήματος <span class="label-note">€</span></label>
+<div class="required-field-wrap" data-field="manualLtpf">
+<input id="manualLtpf" inputmode="decimal" placeholder="π.χ. 18500" type="text" value="" aria-label="ΛΤΠΦ οχήματος"/>
+<span aria-hidden="true" class="field-warning">!<span class="field-warning-text">Παρακαλώ συμπληρώστε τη ΛΤΠΦ του οχήματος.</span></span>
+</div>
+</div>
+<div class="field-block field-block-wide" id="categoryRow">
+<label for="category"><span class="field-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M5 17h14l-1.3-6a2 2 0 0 0-2-1.6H8.3a2 2 0 0 0-2 1.6L5 17Z"></path>
+  <path d="M4 17v2M20 17v2M7.5 17v1M16.5 17v1M8 9.4 9.2 6h5.6L16 9.4"></path>
+</svg></span>Είδος Αμαξώματος</label>
+<div class="category-field-wrap">
+<select id="category"></select>
+<span aria-hidden="true" class="category-warning" id="categoryWarning">!
+                <span class="category-warning-text">
+                  Ο τύπος αμαξώματος δεν μπόρεσε να προσδιοριστεί αυτόματα. Παρακαλώ επιλέξτε τη σωστή κατηγορία οχήματος.
+                </span>
+</span>
+</div>
+</div>
+<div class="field-block">
+<label for="firstRegDay"><span class="field-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <rect x="3.5" y="5.5" width="17" height="15" rx="2.5"></rect>
+  <path d="M7.5 3.5v4M16.5 3.5v4M3.5 9.5h17M8 13h3M13 13h3M8 16.5h3"></path>
+</svg></span>Πρώτη Άδεια</label>
+<div class="required-field-wrap first-reg-wrap" data-field="firstReg">
+<div class="first-reg-grid" id="firstRegCatalogFields">
+<select aria-label="Ημέρα πρώτης άδειας" id="firstRegDay">
+<option value="">Ημέρα</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="14">14</option>
+<option value="15">15</option>
+<option value="16">16</option>
+<option value="17">17</option>
+<option value="18">18</option>
+<option value="19">19</option>
+<option value="20">20</option>
+<option value="21">21</option>
+<option value="22">22</option>
+<option value="23">23</option>
+<option value="24">24</option>
+<option value="25">25</option>
+<option value="26">26</option>
+<option value="27">27</option>
+<option value="28">28</option>
+<option value="29">29</option>
+<option value="30">30</option>
+<option value="31">31</option>
+</select>
+<select aria-label="Μήνας πρώτης άδειας" id="firstRegMonth">
+<option value="">Μήνας</option>
+<option value="1">Ιανουάριος</option>
+<option value="2">Φεβρουάριος</option>
+<option value="3">Μάρτιος</option>
+<option value="4">Απρίλιος</option>
+<option value="5">Μάιος</option>
+<option value="6">Ιούνιος</option>
+<option value="7">Ιούλιος</option>
+<option value="8">Αύγουστος</option>
+<option value="9">Σεπτέμβριος</option>
+<option value="10">Οκτώβριος</option>
+<option value="11">Νοέμβριος</option>
+<option value="12">Δεκέμβριος</option>
+</select>
+<input aria-label="Έτος πρώτης άδειας (αυτόματα)" id="firstRegYear" placeholder="Έτος" readonly="" type="text" value=""/>
+</div>
+<input aria-label="Ημερομηνία πρώτης άδειας" id="firstRegManualDate" type="date" value="" hidden/>
+<input id="firstReg" type="hidden" value=""/>
+<span aria-hidden="true" class="field-warning">!
+                <span class="field-warning-text">Παρακαλώ επιλέξτε έγκυρη Ημέρα και Μήνα. Το Έτος συμπληρώνεται αυτόματα από τη Χρονολογία του μοντέλου.</span>
+</span>
+</div>
+</div>
+<div class="field-block">
+<label for="importDate"><span class="field-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M12 3.5v10"></path>
+  <path d="m8.5 10.5 3.5 3.5 3.5-3.5"></path>
+  <path d="M5 16.5v3h14v-3"></path>
+</svg></span>Ημερομηνία Εισαγωγής</label>
+<div class="required-field-wrap" data-field="importDate">
+<input id="importDate" type="date" value=""/>
+<span aria-hidden="true" class="field-warning">!
+                <span class="field-warning-text">Παρακαλώ συμπληρώστε την Ημερομηνία Εισαγωγής.</span>
+</span>
+</div>
+</div>
+<div class="field-block">
+<label for="mileage"><span class="field-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M8.2 3.5 5.5 20.5M15.8 3.5l2.7 17M12 4.5v3M12 10.5v3M12 16.5v3"></path>
+</svg></span>Διανυθέντα Χιλιόμετρα</label>
+<div class="required-field-wrap" data-field="mileage">
+<input id="mileage" placeholder="π.χ. 120000" type="number" value=""/>
+<span aria-hidden="true" class="field-warning">!
+                <span class="field-warning-text">Παρακαλώ συμπληρώστε τα Διανυθέντα Χιλιόμετρα.</span>
+</span>
+</div>
+</div>
+<div class="field-block">
+<label for="co2"><span class="field-icon"><svg class="ui-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M19.5 4.5C12 4.7 7.3 7.8 6.5 13.5c-.5 3.5 2.2 6 5.3 5.4 5.3-1 7.7-6.3 7.7-14.4Z"></path>
+  <path d="M5 20c2.5-5.1 6-8.2 10.5-10"></path>
+</svg></span>Εκπομπές CO₂ <span class="label-note">g/km</span></label>
+<div class="required-field-wrap" data-field="co2">
+<input id="co2" placeholder="π.χ. 129" step="any" type="number" value=""/>
+<span aria-hidden="true" class="field-warning">!
+                <span class="field-warning-text">Παρακαλώ συμπληρώστε τις Εκπομπές CO₂.</span>
+</span>
+</div>
+</div>
+</div>
+<div class="registration-secondary-fields">
+<div class="field-block">
+<label for="powertrain">Τύπος Κίνησης</label>
+<select id="powertrain">
+<option value="">Επιλέξτε τύπο κίνησης</option>
+<option value="ice">Συμβατικό / μη υβριδικό</option>
+<option value="hybrid">Υβριδικό ηλεκτρικό</option>
+<option value="electric">Αμιγώς ηλεκτρικό (BEV)</option>
+<option value="hydrogen">Κυψέλες υδρογόνου (0 CO₂)</option>
+</select>
+</div>
+<div class="field-block">
+<label for="euroClass">Κατηγορία Euro</label>
+<select id="euroClass">
+<option value="">Επιλέξτε κατηγορία Euro</option>
+<option value="Electric">Electric — Αμιγώς ηλεκτρικό</option>
+<option value="zero_emission">Μηδενικών εκπομπών — Υδρογόνο</option>
+<option value="euro6e_bis_fcm">Euro 6e-bis-FCM</option>
+<option value="euro6e_bis">Euro 6e-bis</option>
+<option value="euro6e">Euro 6e</option>
+<option value="euro6d_isc_fcm">Euro 6d-ISC-FCM</option>
+<option value="euro6d_isc">Euro 6d-ISC</option>
+<option value="euro6d">Euro 6d — χωρίς προσαύξηση</option>
+<option value="euro6d_50">Euro 6d (ZJ) — +50%</option>
+<option value="euro6d_temp_evap_isc">Euro 6d-TEMP-EVAP-ISC</option>
+<option value="euro6d_temp_isc">Euro 6d-TEMP-ISC</option>
+<option value="euro6d_temp_evap">Euro 6d-TEMP-EVAP</option>
+<option value="euro6d_temp">Euro 6d-TEMP — χωρίς προσαύξηση</option>
+<option value="euro6d_temp_50">Euro 6d-TEMP (ZG) — +50%</option>
+<option value="euro6c">Euro 6c (AD) — χωρίς προσαύξηση</option>
+<option value="euro6c_evap">Euro 6c-EVAP</option>
+<option value="euro6c_50">Euro 6c (AA / ZA / ZD) — +50%</option>
+<option value="euro6b">Euro 6b (W / BA) — +50%</option>
+<option value="euro6b_100">Euro 6b (Q / T) — +100%</option>
+<option value="euro6a">Euro 6a — +200%</option>
+<option value="euro5b">Euro 5b — +100%</option>
+<option value="euro5a">Euro 5a — +200%</option>
+<option value="euro4">Euro 4 — +200%</option>
+<option value="euro3">Euro 3 — +200%</option>
+<option value="euro2">Euro 2 — +200%</option>
+<option value="euro1">Euro 1 — +200%</option>
+<option value="euro6">Euro 6 (γενική επιλογή)</option>
+<option value="euro6_unknown_50">Euro 6 (γενικό) — +50%</option>
+<option value="euro6_unknown_100">Euro 6 (γενικό) — +100%</option>
+<option value="modern">Σύγχρονο πρότυπο — χωρίς προσαύξηση</option>
+<option value="no_euro_no_co2">Χωρίς Euro / χωρίς τεκμηριωμένο CO₂</option>
+</select>
+</div>
+</div>
+<div class="actions">
+<button class="primary-action" id="calcBtn" type="button" aria-label="Υπολόγισε τέλος ταξινόμησης" title="Υπολόγισε τέλος ταξινόμησης">
+<span class="calc-button-label">
+<svg class="calc-button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <rect x="5" y="2.5" width="14" height="19" rx="2.25"></rect>
+  <rect x="8" y="5.5" width="8" height="4" rx=".7"></rect>
+  <path d="M8.5 13h1M12 13h1M15.5 13h1M8.5 17h1M12 17h1M15.5 17h1"></path>
+</svg>
+
+</span>
+<span class="button-arrow">→</span>
+</button>
+<button class="secondary" id="resetBtn" type="button">Επαναφορά</button>
+</div>
+</div>
+</form>
+
+</section>
+<div class="workspace workspace-results-only cart-progress-hidden">
+<!-- RESULT -->
+<aside class="side-column">
+<div class="car-summary compatibility-summary" id="carSummary"></div>
+<section aria-live="polite" class="panel result result-panel" id="resultCard">
+<div class="result-heading result-heading-premium">
+<div class="result-heading-copy">
+<span class="panel-kicker">03</span>
+<div><h2>Αποτελέσματα</h2><p>Αναλυτικά στοιχεία και τελικό ποσό ταξινόμησης</p></div>
+</div>
+<span class="result-icon" aria-hidden="true">€</span>
+</div>
+<div id="results">
+<div class="empty-result">
+<span class="empty-result-icon">↗</span>
+<p>Συμπλήρωσε τα στοιχεία και πάτησε <strong>Υπολόγισε τέλος</strong>.</p>
+</div>
+</div>
+</section>
+
+</aside>
+</div>
+<section class="growth-home"><span class="seo-eyebrow">CARTELONIO PICKS</span><h2>Ευκαιρίες εισαγωγής</h2><div id="deal-grid" class="growth-grid" aria-live="polite"></div><a href="/efkairies/">Όλες οι ευκαιρίες →</a><h2>Εκτελωνισμός ανά μάρκα</h2><div class="growth-brand-links"><a href="/ektelonismos/bmw/">BMW</a><a href="/ektelonismos/mercedes-benz/">Mercedes-Benz</a><a href="/ektelonismos/volkswagen/">Volkswagen</a><a href="/ektelonismos/audi/">Audi</a></div><a href="/ektelonismos/">Όλα τα μοντέλα →</a></section>
+<section class="seo-guide" id="odigos-telous" aria-labelledby="seoGuideTitle">
+ <div class="seo-guide-head">
+  <span class="seo-eyebrow">ΟΔΗΓΟΣ CARTELONIO</span>
+  <h2 id="seoGuideTitle">Πώς υπολογίζω το τέλος ταξινόμησης;</h2>
+  <p>Για μια εκτίμηση πριν από την εισαγωγή μεταχειρισμένου αυτοκινήτου, ξεκίνα με τα στοιχεία της συγκεκριμένης έκδοσης. Ο υπολογιστής συνδυάζει τη Λιανική Τιμή Προ Φόρων (ΛΤΠΦ), τον εξοπλισμό, την ηλικία, τα χιλιόμετρα και τα τεχνικά χαρακτηριστικά του οχήματος.</p>
+ </div>
+ <div class="seo-guide-grid">
+  <article class="seo-guide-card"><span class="seo-guide-num">01</span><h3>Βρες τη σωστή έκδοση</h3><p>Επίλεξε μάρκα, έτος, μοντέλο και έκδοση από τον κατάλογο για να φορτωθούν τα διαθέσιμα στοιχεία. Εναλλακτικά, χρησιμοποίησε τη χειροκίνητη εισαγωγή ή την επικόλληση αγγελίας από mobile.de και AutoScout24. Έλεγξε πάντα την προτεινόμενη αντιστοίχιση.</p></article>
+  <article class="seo-guide-card"><span class="seo-guide-num">02</span><h3>Έλεγξε τα στοιχεία του οχήματος</h3><p>Συμπλήρωσε πρώτη άδεια, ημερομηνία εισαγωγής και χιλιόμετρα. Έλεγξε ΛΤΠΦ, διαθέσιμα extras, CO₂, Euro, αμάξωμα και τύπο κίνησης. Στη χειροκίνητη λειτουργία καταχωρίζεις εσύ τα οικονομικά και τεχνικά στοιχεία.</p></article>
+  <article class="seo-guide-card"><span class="seo-guide-num">03</span><h3>Δες τι περιλαμβάνει το ποσό</h3><p>Στα αποτελέσματα θα βρεις το Συνολικό Τέλος Ταξινόμησης και επιλογή συνοπτικής ή αναλυτικής παρουσίασης. Στην ανάλυση μπορείς να ελέγξεις τη φορολογητέα αξία, την απομείωση και τις επιμέρους χρεώσεις που εμφανίζει ο υπολογισμός.</p></article>
+ </div>
+ <p><a style="display:inline-block;color:#4e7d31;font-weight:650;text-underline-offset:4px" href="/ypologismos-telous-taxinomisis-metaxeirismenou.html">Διάβασε τον πλήρη οδηγό για το τέλος ταξινόμησης μεταχειρισμένου →</a></p>
+ <div class="seo-guide-faq">
+  <h2>Συχνές ερωτήσεις για τον υπολογισμό</h2>
+  <details><summary>Μπορώ να υπολογίσω τέλος ταξινόμησης μεταχειρισμένου αυτοκινήτου;</summary><p>Ναι. Επίλεξε τη συγκεκριμένη έκδοση ή καταχώρισε τα στοιχεία χειροκίνητα. Για ένα μεταχειρισμένο χρειάζονται και η πρώτη άδεια, τα διανυθέντα χιλιόμετρα και η ημερομηνία εισαγωγής που ζητά η φόρμα. Το έτος του μοντέλου δεν υποκαθιστά την πραγματική ημερομηνία πρώτης άδειας.</p></details>
+  <details><summary>Ποια στοιχεία χρειάζομαι πριν ξεκινήσω;</summary><p>Τη ΛΤΠΦ και τον εξοπλισμό της έκδοσης, την πρώτη άδεια, την ημερομηνία εισαγωγής, τα χιλιόμετρα, τις εκπομπές CO₂, την κατηγορία Euro, το αμάξωμα και τον τύπο κίνησης. Ο κατάλογος συμπληρώνει όσα στοιχεία είναι διαθέσιμα· εσύ ελέγχεις ότι αντιστοιχούν στο αυτοκίνητο που εξετάζεις.</p></details>
+  <details><summary>Δεν βρίσκω το μοντέλο μου. Μπορώ να συνεχίσω;</summary><p>Ναι, επίλεξε «Χειροκίνητη εισαγωγή» και συμπλήρωσε τα απαιτούμενα πεδία. Τα αποτελέσματα βασίζονται τότε στα στοιχεία που δηλώνεις, γι’ αυτό χρειάζεται προσεκτικός έλεγχος της ΛΤΠΦ και των τεχνικών χαρακτηριστικών.</p></details>
+  <details><summary>Μπορώ να χρησιμοποιήσω μια αγγελία από το εξωτερικό;</summary><p>Η «Επικόλληση αγγελίας» υποστηρίζει σύνδεσμο ή κείμενο από mobile.de και AutoScout24 και βρίσκεται σε beta. Αν δεν διαβαστεί ο σύνδεσμος, επικόλλησε το κείμενο με τα τεχνικά στοιχεία. Έλεγξε την έκδοση και τα πεδία που συμπληρώθηκαν πριν υπολογίσεις.</p></details>
+  <details><summary>Πού βρίσκω τις εκπομπές CO₂ και την κατηγορία Euro;</summary><p>Συμβουλεύσου το πιστοποιητικό συμμόρφωσης (CoC), την άδεια κυκλοφορίας ή τα επίσημα έγγραφα του συγκεκριμένου οχήματος. Αν η αγγελία και τα έγγραφα διαφέρουν, διασταύρωσε τα στοιχεία πριν τα χρησιμοποιήσεις.</p></details>
+  <details><summary>Το αποτέλεσμα είναι το συνολικό κόστος εισαγωγής;</summary><p>Το αποτέλεσμα παρουσιάζει τις χρεώσεις που αναλύονται στο πλαίσιο «Αποτελέσματα». Δεν αποτελεί προσφορά για μεταφορά, ασφάλιση, αμοιβή εκτελωνιστή ή άλλα έξοδα που δεν εμφανίζονται στην ανάλυση.</p></details>
+  <details><summary>Είναι το αποτέλεσμα το οριστικό ποσό που θα πληρώσω;</summary><p>Το Cartelonio παρέχει ενημερωτική εκτίμηση. Το οριστικό ποσό καθορίζεται από τις αρμόδιες τελωνειακές αρχές με βάση τα δικαιολογητικά και τους ισχύοντες κανόνες.</p></details>
+ </div>
+</section>
+
+<footer class="community-footer" aria-label="Social media και υποστήριξη">
+  <div class="community-footer-copy"><strong>Μείνε κοντά στο Cartelonio</strong><p>Βρες μας στα social ή στείλε μας για βοήθεια.</p></div>
+  <div class="community-footer-actions">
+    <nav class="community-socials" aria-label="Τα social media μας">
+      <a class="community-social" href="https://www.instagram.com/cartelonio.gr/" target="_blank" rel="noopener noreferrer" aria-label="Cartelonio στο Instagram (ανοίγει σε νέα καρτέλα)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+      <a class="community-social" href="https://www.tiktok.com/@cartelonio.gr" target="_blank" rel="noopener noreferrer" aria-label="Cartelonio στο TikTok (ανοίγει σε νέα καρτέλα)" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3v12a4 4 0 1 1-4-4v3a1 1 0 1 0 1 1V3h3c.4 3 2 4.5 5 5v3a9 9 0 0 1-5-2"/></svg><span>TikTok</span></a>
+    </nav>
+    <a class="community-help" href="mailto:cartelonio@yahoo.com?subject=%CE%92%CE%BF%CE%AE%CE%B8%CE%B5%CE%B9%CE%B1%20%E2%80%94%20Cartelonio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><strong>Χρειάζεσαι βοήθεια;</strong><small>cartelonio@yahoo.com</small></span></a>
+  </div>
+</footer>
+<footer class="legal">
+<strong>cartelonio</strong>
+<p>Έχει καταβληθεί κάθε προσπάθεια για την ορθότητα των πληροφοριών. Η ιστοσελίδα δεν αναλαμβάνει νομική ευθύνη για τυχόν σφάλματα, παραλείψεις ή ανακριβείς πληροφορίες.</p>
+<span>Cartelonio 2026</span>
+</footer>
+</main>
+
+
+
+
+<!-- WELCOME5: hidden until the visitor finishes onboarding -->
+<div class="welcome5-overlay" id="welcome5Overlay" hidden aria-hidden="true">
+  <section class="welcome5-card" role="dialog" aria-modal="true" aria-labelledby="welcome5Title" aria-describedby="welcome5Description">
+    <button type="button" class="welcome5-close" id="welcome5Close" aria-label="Κλείσιμο">×</button>
+    <img class="welcome5-logo" src="images/cartelonio-logo-web.webp" width="640" height="220" alt="Cartelonio">
+    <span class="welcome5-eyebrow">ΕΝΑ ΜΙΚΡΟ ΔΩΡΟ ΓΙΑ ΤΟ ΞΕΚΙΝΗΜΑ ΣΟΥ</span>
+    <h2 id="welcome5Title">5 δωρεάν υπολογισμοί, για σένα.</h2>
+    <p id="welcome5Description">Δημιούργησε τον λογαριασμό σου και εξαργύρωσε τον κωδικό καλωσορίσματος για να εξερευνήσεις το Cartelonio με 5 δωρεάν υπολογισμούς τέλους ταξινόμησης.</p>
+    <div class="welcome5-voucher"><span>Ο ΚΩΔΙΚΟΣ ΣΟΥ</span><strong>WELCOME5</strong><button type="button" id="welcome5Copy" aria-live="polite">Αντιγραφή</button></div>
+    <p class="welcome5-note">Μετά την εγγραφή και τη σύνδεση, άνοιξε τα Tokens σου και επίλεξε «Έχω κωδικό / Voucher» για να τον εξαργυρώσεις.</p>
+    <button type="button" class="welcome5-primary" id="welcome5Signup">Δημιουργία λογαριασμού <span aria-hidden="true">→</span></button>
+    <button type="button" class="welcome5-later" id="welcome5Later">Ίσως αργότερα</button>
+  </section>
+</div>
+<!-- CARTELONIO ONBOARDING -->
+<div class="cartelonio-onboarding is-open" id="cartelonioOnboarding" aria-hidden="false">
+  <div class="cartelonio-onboarding-backdrop"></div>
+  <section class="cartelonio-onboarding-card" role="dialog" aria-modal="true" aria-label="Καλώς ήρθατε στο Cartelonio">
+
+    <!-- Compact welcome: horizontal presentation -->
+    <div class="onboarding-view is-active onboarding-compact" data-onboarding-view="welcome">
+      <div class="compact-intro">
+        <div class="compact-brand"><img src="images/cartelonio-logo-web.webp" width="640" height="220" alt="Cartelonio"><span>0.9 beta</span></div>
+        <h2>Καλώς ήρθες στο Cartelonio</h2>
+        <p class="compact-subtitle">Υπολόγισε το τέλος ταξινόμησης του αυτοκινήτου σου.</p>
+        <div class="compact-database" aria-label="Βάση δεδομένων Cartelonio">
+          <div id="onboardingBrandAmbient" hidden aria-hidden="true"></div>
+          <div class="compact-stats">
+            <div><strong>50</strong><span>Μάρκες</span></div>
+            <div><strong>900+</strong><span>Μοντέλα</span></div>
+            <div><strong>50.000+</strong><span>Εκδόσεις εξοπλισμού</span></div>
+          </div>
+          <p class="compact-data-detail">Τιμές προ φόρων <span>·</span> CO₂ &amp; Euro <span>·</span> Αμάξωμα &amp; κίνηση <span>·</span> Διαθέσιμα extras</p>
+        </div>
+        <div class="compact-methods" aria-label="Τρεις τρόποι υπολογισμού">
+          <section><span class="compact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></span><h3>Από κατάλογο</h3><p>Έτοιμα στοιχεία από τη βάση μας</p></section>
+          <section><span class="compact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l1-6L16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L10 19l-6 1Z"/></svg></span><h3>Χειροκίνητα</h3><p>Εισαγωγή στοιχείων οχήματος</p></section>
+          <section><span class="compact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6M9 16h6"/></svg><span class="compact-beta">beta</span></span><h3>Επικόλληση αγγελίας</h3><p>Αναγνώριση από URL ή κείμενο</p></section>
+        </div>
+        <button type="button" class="onboarding-start compact-start" data-onboarding-start>Ξεκίνα <span aria-hidden="true">→</span></button>
+        <div class="compact-footer"><span class="compact-result-note">Συνοπτικά και αναλυτικά αποτελέσματα</span><div class="compact-links"><button type="button" data-onboarding-go="about">Τι είναι το Cartelonio</button><button type="button" data-onboarding-go="howto">Πώς λειτουργεί</button></div></div>
+      </div>
+    </div>
+
+    <!-- View 2: What is Cartelonio -->
+    <div class="onboarding-view" data-onboarding-view="about">
+      <button type="button" class="onboarding-back" data-onboarding-go="welcome">← Πίσω</button>
+      <div class="onboarding-subview-scroll">
+        <div class="about-cartelonio-view about-v2">
+          <div class="about-hero">
+            <div class="about-hero-copy">
+              <span class="about-cartelonio-kicker">ΤΙ ΕΙΝΑΙ ΤΟ CARTELONIO</span>
+              <h2>Η λογική πίσω από το <img src="images/cartelonio-logo-web.webp" width="640" height="220" alt="Cartelonio" class="about-cartelonio-logo"></h2>
+              <p class="about-cartelonio-lead">Το Cartelonio συγκεντρώνει σε ένα ενιαίο εργαλείο τα στοιχεία που απαιτούνται για μια όσο το δυνατόν πιο αξιόπιστη εκτίμηση του Τέλους Ταξινόμησης ενός εισαγόμενου μεταχειρισμένου αυτοκινήτου.</p>
+            </div>
+            <div class="about-hero-visual" aria-label="Τυχαία εικόνα αυτοκινήτου από τη συλλογή Cartelonio"><div class="about-hero-halo"></div><img id="aboutRandomCar" alt="Αυτοκίνητο από τη συλλογή Cartelonio" decoding="async" hidden></div>
+          </div>
+          <div class="about-cartelonio-copy">
+            <article class="about-info-card"><span class="about-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z M14 3v6h5 M10 13h6 M10 17h6"/></svg></span><div><h3>Νομοθεσία &amp; ΑΑΔΕ</h3><p>Η μεθοδολογία υπολογισμού βασίζεται στο ισχύον πλαίσιο για το Τέλος
+              Ταξινόμησης και σε επίσημα στοιχεία της ΑΑΔΕ, όπως οι φορολογικοί
+              συντελεστές, οι πίνακες απομείωσης λόγω ηλικίας και οι προβλεπόμενες
+              προσαρμογές που σχετίζονται με τις εκπομπές CO₂ και την αντιρρυπαντική
+              τεχνολογία του οχήματος.</p></div></article>
+            <article class="about-info-card"><span class="about-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 2 16 2 16 0V5M4 12v7c0 2 16 2 16 0v-7"/></svg></span><div><h3>Επίσημοι τιμοκατάλογοι</h3><p>Για τα οχήματα που υπάρχουν στη βάση δεδομένων, χρησιμοποιούνται
+              τιμοκατάλογοι των κατασκευαστών και εισαγωγέων ώστε να αντιστοιχίζονται
+              συγκεκριμένες εκδόσεις, εργοστασιακοί κωδικοί, Λιανικές Τιμές Προ Φόρων
+              (ΛΤΠΦ) και, όπου είναι διαθέσιμος, προαιρετικός εργοστασιακός εξοπλισμός.</p></div></article>
+            <article class="about-info-card"><span class="about-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l2-7h10l2 7M5 15h14v4H5z M7 8l2-3h6l2 3"/><circle cx="8" cy="18" r="1"/><circle cx="16" cy="18" r="1"/></svg></span><div><h3>Τεχνικά στοιχεία οχήματος</h3><p>Στη βάση συνδυάζονται στοιχεία όπως κατηγορία αμαξώματος, καύσιμο,
+              σύστημα κίνησης, εκπομπές CO₂ και προδιαγραφή Euro. Τα δεδομένα αυτά
+              χρησιμοποιούνται όπου απαιτούνται από τη φορολογική μεθοδολογία.</p></div></article>
+            <article class="about-info-card"><span class="about-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg></span><div><h3>Υπολογισμός &amp; διασταύρωση</h3><p>Το Cartelonio συνδυάζει τη ΛΤΠΦ και τον εξοπλισμό με τους πίνακες
+              απομείωσης, την ηλικία και τα χιλιόμετρα του οχήματος και τις σχετικές
+              φορολογικές προσαρμογές, ώστε να προκύψει η εκτιμώμενη φορολογητέα αξία
+              και στη συνέχεια το εκτιμώμενο Τέλος Ταξινόμησης.</p></div></article>
+          </div>
+          <div class="about-cartelonio-note"><span class="about-note-icon" aria-hidden="true">♢</span><div>
+            <strong>Σημαντικό</strong>
+            <p>
+              Το Cartelonio δεν αποτελεί υπηρεσία της ΑΑΔΕ ή τελωνειακής αρχής.
+              Παρότι η βάση και η μεθοδολογία έχουν δημιουργηθεί με αναφορά σε επίσημα
+              στοιχεία, νομοθεσία, πίνακες και τιμοκαταλόγους, ενδέχεται να υπάρχουν
+              ελλείψεις, μεταβολές ή αποκλίσεις. Το αποτέλεσμα είναι ενημερωτική
+              εκτίμηση· η τελική φορολογητέα αξία και το Τέλος Ταξινόμησης
+              καθορίζονται αποκλειστικά από τις αρμόδιες τελωνειακές αρχές.
+            </p>
+          </div></div>
+        </div>
+      </div>
+      <div class="onboarding-subview-actions">
+        <button type="button" class="onboarding-start" data-onboarding-start>Ξεκινήστε τώρα <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- View 3: How to use — macOS-inspired guide -->
+    <div class="onboarding-view guide-v2" data-onboarding-view="howto">
+      <button type="button" class="onboarding-back guide-back" data-onboarding-go="welcome" aria-label="Πίσω">← Πίσω</button>
+      <div class="onboarding-subview-scroll guide-scroll">
+        <div class="guide-hero">
+          <div class="guide-hero-copy"><div class="how-to-modal-kicker">CARTELONIO GUIDE</div>
+            <h2>Πώς λειτουργεί το Cartelonio</h2>
+            <p class="how-to-modal-intro">Από την επιλογή του αυτοκινήτου μέχρι την εκτίμηση του Τέλους Ταξινόμησης, η διαδικασία γίνεται σε λίγα απλά βήματα.</p>
+          </div>
+          <div class="guide-hero-visual" aria-hidden="true"><img src="guide-hero-car.png" alt="" loading="lazy"></div>
+        </div>
+        <div class="guide-cards">
+          <article class="guide-card"><span class="guide-number">01</span><h3>Επίλεξε το αυτοκίνητό σου</h3>
+            <div class="guide-demo guide-demo-vehicle" aria-hidden="true"><div><span class="guide-bmw-mark">BMW</span> BMW <b>›</b></div><div><span>▦</span> Σειρά 3 <b>›</b></div><div><span>▣</span> 2022 <b>›</b></div><div><span>▰</span> 320i <b>›</b></div></div>
+            <p>Επίλεξε Μάρκα → Έτος → Μοντέλο → Έκδοση. Όπου υπάρχουν διαθέσιμα δεδομένα, το Cartelonio συμπληρώνει αυτόματα ΛΤΠΦ, CO₂, κατηγορία αμαξώματος και άλλα στοιχεία.</p></article>
+          <article class="guide-card"><span class="guide-number">02</span><h3>Πρόσθεσε Extras</h3>
+            <div class="guide-demo guide-demo-extras" aria-hidden="true"><div><span class="guide-check checked">✓</span> M Sport Package <small>€2.800</small></div><div><span class="guide-check"></span> Head-Up Display <small>€1.200</small></div><div><span class="guide-check"></span> Panoramic Roof <small>€1.600</small></div></div>
+            <p>Αν υπάρχουν εργοστασιακά extras για τη συγκεκριμένη έκδοση, μπορείς να τα επιλέξεις και η ΛΤΠΦ προσαρμόζεται αυτόματα.</p></article>
+          <article class="guide-card"><span class="guide-number">03</span><h3>Συμπλήρωσε τα στοιχεία ταξινόμησης</h3>
+            <div class="guide-demo guide-demo-fields" aria-hidden="true"><div><span>▣</span><label>Πρώτη Άδεια<strong>15/06/2022　▦</strong></label></div><div><span>◷</span><label>Χιλιόμετρα<strong>35.000　km</strong></label></div></div>
+            <p>Συμπλήρωσε Πρώτη Άδεια, Ημερομηνία Εισαγωγής και Χιλιόμετρα. Στη λειτουργία καταλόγου φορτώνονται τα διαθέσιμα στοιχεία της έκδοσης. Στη χειροκίνητη εισαγωγή τα καταχωρίζεις εσύ.</p></article>
+          <article class="guide-card"><span class="guide-number">04</span><h3>Πάτησε «Υπολόγισε»</h3>
+            <div class="guide-demo guide-demo-result" aria-hidden="true"><small>Εκτιμώμενο<br>Τέλος Ταξινόμησης</small><strong>€4.280</strong><div class="guide-result-detail"><span>ΛΤΠΦ οχήματος</span><b>€18.600</b></div><div class="guide-result-detail"><span>Συντελεστής CO₂</span><b>103 g/km</b></div><div class="guide-result-detail"><span>Τέλος Ταξινόμησης</span><b>€4.280</b></div></div>
+            <p>Το Cartelonio υπολογίζει την απομειωμένη φορολογητέα αξία και την εκτίμηση του Τέλους Ταξινόμησης σύμφωνα με τα δεδομένα και τους κανόνες που χρησιμοποιεί η εφαρμογή.</p></article>
+        </div>
+        <div class="guide-info"><span class="guide-info-icon" aria-hidden="true">♢</span><div><strong>Δεν βρίσκεις το αυτοκίνητό σου;</strong><p>Επίλεξε «Χειροκίνητη εισαγωγή» και συμπλήρωσε τη ΛΤΠΦ και τα τεχνικά στοιχεία του οχήματος. Έλεγξε την ακρίβειά τους πριν από τον υπολογισμό.</p></div></div>
+        <p class="guide-disclaimer">Το αποτέλεσμα αποτελεί ενημερωτική εκτίμηση και όχι επίσημο τελωνειακό υπολογισμό. Η τελική αξία καθορίζεται από τις αρμόδιες τελωνειακές αρχές.</p>
+      </div>
+      <div class="onboarding-subview-actions guide-actions"><button type="button" class="onboarding-start" data-onboarding-start>Ξεκινήστε τώρα <span>→</span></button></div>
+    </div>
+
+  </section>
+</div>
+<section class="cookie-consent" id="cookieConsent" role="dialog" aria-modal="true" aria-labelledby="cookieConsentTitle" hidden>
+  <div class="cookie-consent-copy">
+    <strong id="cookieConsentTitle">Η επιλογή σου για τα cookies</strong>
+    <p>Χρησιμοποιούμε προαιρετικά cookies ανάλυσης για να καταλαβαίνουμε πώς χρησιμοποιείται το Cartelonio και να το βελτιώνουμε. Η απόρριψη δεν επηρεάζει τη λειτουργία του site.</p>
+  </div>
+  <div class="cookie-consent-actions">
+    <button class="cookie-choice cookie-reject" id="cookieReject" type="button">Απόρριψη</button>
+    <button class="cookie-choice cookie-accept" id="cookieAccept" type="button">Αποδοχή</button>
+  </div>
+</section>
+<button class="cookie-settings-button" id="cookieSettingsButton" type="button" hidden>Ρυθμίσεις cookies</button>
+<script src="supabase-client.min.js?v=30260922-secure-production-v10"></script>
+<dialog id="examplesDialog" class="examples-window" aria-labelledby="examplesTitle"><section class="history-dialog"><header class="history-header"><div><span class="history-kicker">CARTELONIO · ΠΑΡΑΔΕΙΓΜΑΤΑ</span><h2 id="examplesTitle">Παραδείγματα</h2><p>5 νέοι τυχαίοι υπολογισμοί κάθε φορά · Χωρίς χρήση tokens</p></div><button type="button" id="examplesClose" class="history-close" aria-label="Κλείσιμο παραδειγμάτων">×</button></header><div class="history-content"><p id="examplesMessage" class="history-message" role="status" aria-live="polite"></p><div id="examplesList" class="history-list"></div><button type="button" id="examplesRetry" class="history-more" hidden>Δοκίμασε ξανά</button></div></section></dialog>
+<dialog id="referralDialog" class="referral-dialog" aria-labelledby="referralTitle">
+  <div class="referral-dialog-heading"><div><span class="referral-kicker">ΠΡΟΣΚΛΗΣΕΙΣ</span><h2 id="referralTitle">Προσκάλεσε έναν φίλο</h2></div><button type="button" id="referralClose" class="referral-close" aria-label="Κλείσιμο">×</button></div>
+  <p class="referral-intro" id="referralDescription">Κέρδισε 5 υπολογισμούς για κάθε φίλο που εγγράφεται από τον σύνδεσμό σου και επιβεβαιώνει το email του.</p>
+  <div class="referral-dialog-stats"><div><strong id="referralCount">—</strong><span>Επιτυχημένες προσκλήσεις</span></div><div><strong id="referralEarned">—</strong><span>Κερδισμένοι υπολογισμοί</span></div></div>
+  <label for="referralLink">Ο προσωπικός σου σύνδεσμος</label>
+  <div class="referral-copy-row"><input id="referralLink" type="text" readonly aria-describedby="referralStatus"><button type="button" id="referralCopy" disabled>Αντιγραφή</button></div>
+  <p id="referralLimit" class="referral-limit">Έως 10 επιτυχημένες προσκλήσεις · +5 υπολογισμοί ανά φίλο</p>
+  <p id="referralStatus" class="referral-status" role="status" aria-live="polite"></p>
+  <button type="button" id="referralRetry" class="referral-retry" hidden>Δοκίμασε ξανά</button>
+</dialog>
+<dialog id="referralAnnouncementDialog" class="referral-dialog feature-announcement" aria-labelledby="referralAnnouncementTitle">
+  <div class="referral-dialog-heading"><span class="feature-announcement-icon" aria-hidden="true">+5</span><button type="button" id="referralAnnouncementClose" class="referral-close" aria-label="Κλείσιμο">×</button></div>
+  <span class="referral-kicker">ΝΕΑ ΛΕΙΤΟΥΡΓΙΑ</span><h2 id="referralAnnouncementTitle">Προσκάλεσε φίλους, κέρδισε υπολογισμούς</h2>
+  <p class="referral-intro" id="referralAnnouncementDescription">Για κάθε φίλο που εγγράφεται από τον σύνδεσμό σου και επιβεβαιώνει το email του, παίρνεις 5 δωρεάν υπολογισμούς.</p>
+  <p class="referral-limit" id="referralAnnouncementLimit">Έως 10 επιτυχημένες προσκλήσεις.</p>
+  <button type="button" id="referralAnnouncementInvite" class="communication-primary">Προσκάλεσε φίλο</button>
+  <button type="button" id="referralAnnouncementLater" class="communication-secondary">Όχι τώρα</button>
+  <button type="button" id="referralAnnouncementEmails" class="communication-link">Ρυθμίσεις ενημερώσεων email</button>
+</dialog>
+<dialog id="emailPreferencesDialog" class="referral-dialog" aria-labelledby="emailPreferencesTitle">
+  <div class="referral-dialog-heading"><div><span class="referral-kicker">ΛΟΓΑΡΙΑΣΜΟΣ</span><h2 id="emailPreferencesTitle">Ενημερώσεις email</h2></div><button type="button" id="emailPreferencesClose" class="referral-close" aria-label="Κλείσιμο">×</button></div>
+  <p class="referral-intro">Η επιλογή είναι προαιρετική και δεν επηρεάζει τη χρήση του site ή τους υπολογισμούς σου.</p>
+  <label class="marketing-consent-label" for="accountMarketingConsent"><input type="checkbox" id="accountMarketingConsent" disabled><span>Θέλω να λαμβάνω email από το Cartelonio για νέες λειτουργίες και προσφορές. Μπορώ να διακόψω οποιαδήποτε στιγμή από τον λογαριασμό μου.</span></label>
+  <button type="button" id="emailPreferencesSave" class="communication-primary" disabled>Αποθήκευση προτίμησης</button>
+  <p id="emailPreferencesStatus" class="referral-status" role="status" aria-live="polite"></p>
+  <button type="button" id="emailPreferencesRetry" class="communication-link" hidden>Δοκίμασε ξανά</button>
+</dialog>
+<script src="euro-policy.js?v=20261027-euro-v1"></script>
+<script src="price-source.js?v=20261028-single-popup-v5"></script>
+<script src="script.js?v=20261209-v32"></script>
+<div id="listingProgress" class="listing-progress" data-phase="reading" hidden>
+  <div class="listing-progress-card">
+    <h2 class="listing-progress-title">Επικόλληση αγγελίας</h2>
+    <div id="listingProgressPreview" class="listing-progress-preview" hidden></div>
+    <div class="listing-progress-skeleton" aria-hidden="true">
+      <div class="listing-progress-lines"><span></span><span></span><span></span></div>
+    </div>
+    <div class="listing-progress-stages" role="status" aria-live="polite" aria-atomic="true">
+      <div id="listingReadingStage" class="listing-progress-step" data-state="active">
+        <span class="listing-progress-step-icon" aria-hidden="true"></span>
+        <span>
+          <strong id="listingProgressTitle">Ανάγνωση αγγελίας…</strong>
+          <small id="listingProgressHint">Μπορεί να χρειαστούν έως 60–75 δευτερόλεπτα.</small>
+        </span>
+      </div>
+      <div id="listingMatchingStage" class="listing-progress-step" data-state="pending">
+        <span class="listing-progress-step-icon" aria-hidden="true"></span>
+        <span id="listingMatchingLabel">Αντιστοίχιση έκδοσης</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="listing-import.js?v=20261127-listing-details-only"></script>
+  
+<dialog id="purchaseReturnDialog" class="purchase-return-dialog" aria-labelledby="purchaseReturnTitle" aria-describedby="purchaseReturnMessage">
+  <div class="purchase-return-icon" id="purchaseReturnIcon" aria-hidden="true">…</div>
+  <h2 id="purchaseReturnTitle">Επιβεβαιώνουμε την αγορά σου…</h2>
+  <p id="purchaseReturnMessage" role="status" aria-live="polite">Περιμένουμε την επιβεβαίωση της πίστωσης των tokens.</p>
+  <p id="purchaseReturnThanks" class="purchase-return-thanks" hidden>Ευχαριστούμε που στηρίζεις το Cartelonio!</p>
+  <button type="button" id="purchaseReturnRetry" class="purchase-return-retry" hidden>Έλεγχος ξανά</button>
+  <button type="button" id="purchaseReturnContinue" class="token-checkout-button">Συνέχεια στους υπολογισμούς</button>
+</dialog>
+
+
+<script src="calculation-tools.js?v=20261029-co2-edition-help-v5"></script>
+<script>
+/* Retire the explanatory paragraph once on the first page scroll. */
+(function () {
+  const description = document.getElementById('introDescription');
+  if (!description) return;
+  const initialY = window.scrollY;
+  let dismissed = false;
+  function dismissOnScroll() {
+    if (dismissed || Math.abs(window.scrollY - initialY) < 8) return;
+    dismissed = true;
+    window.removeEventListener('scroll', dismissOnScroll);
+    const finish = () => { description.hidden = true; description.style.display = 'none'; };
+    description.setAttribute('aria-hidden', 'true');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !description.animate) {
+      finish();
+      return;
+    }
+    const height = description.getBoundingClientRect().height;
+    const margin = getComputedStyle(description).marginTop;
+    description.style.overflow = 'hidden';
+    const animation = description.animate([
+      { height: height + 'px', marginTop: margin, opacity: 1, transform: 'translateY(0)' },
+      { height: '0px', marginTop: '0px', opacity: 0, transform: 'translateY(-6px)' }
+    ], { duration: 380, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'forwards' });
+    animation.finished.then(finish, finish);
+  }
+  window.addEventListener('scroll', dismissOnScroll, { passive: true });
+})();
+</script>
+<script src="/growth-deals.js?v=20261209-card" defer></script><nav class="v2-bottom-nav" aria-label="Γρήγορη πλοήγηση"><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg>Αρχική</a><a href="#calcForm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg>Υπολογιστής</a><a href="/efkairies/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 2-6h14l2 6v4H3zM5 15h14M7 19v2m10-2v2"/></svg>Ευκαιρίες</a><button type="button" onclick="document.getElementById('accountButton').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/></svg>Λογαριασμός</button></nav></body>
+</html>

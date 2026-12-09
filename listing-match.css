@@ -1,0 +1,173 @@
+.listing-match-workspace { display:none; }
+.vehicle-configurator-v2[data-input-mode="listing"] .catalog-only-block { display:none!important; }
+.vehicle-configurator-v2[data-input-mode="listing"] .listing-match-workspace {
+  display:block;
+  min-width:0;
+  align-self:stretch;
+  padding:clamp(14px,2vw,25px);
+  border:1px solid var(--line,var(--v2-sage));
+  border-radius:16px;
+  background:var(--surface,var(--v2-cream));
+  color:var(--ink,var(--v2-ink));
+}
+@media (min-width:821px) {
+  .vehicle-configurator-v2[data-input-mode="listing"] .config-upper {
+    grid-template-columns:minmax(0, .57fr) minmax(0, 1fr)!important;
+    gap:clamp(14px,2vw,26px)!important;
+  }
+}
+.listing-match-workspace h2 { margin:0 0 .6rem; font-size:clamp(1.15rem,2vw,1.65rem); }
+.listing-match-workspace p { margin:0 0 .75rem; }
+.listing-match-source,#listingEmpty,.listing-match-note { color:var(--muted,var(--v2-ink)); font-size:.85rem; overflow-wrap:anywhere; }
+.listing-match-split { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr); gap:14px; align-items:start; }
+.listing-match-list { display:grid; gap:8px; }
+.listing-match-option {
+  display:flex; gap:8px; align-items:center; min-width:0; width:100%; padding:9px;
+  border:1px solid var(--line,var(--v2-sage)); border-radius:14px;
+  background:var(--surface-2,var(--v2-cream)); text-align:left; color:inherit; cursor:pointer;
+}
+.listing-match-option[aria-pressed="true"] { background:var(--accent-soft,var(--v2-cream)); border-color:var(--accent-deep,var(--v2-sage)); }
+.listing-match-option:focus-visible,.listing-match-apply:focus-visible { outline:2px solid var(--accent-deep,var(--v2-sage)); outline-offset:2px; }
+.listing-match-option-text { min-width:0; overflow-wrap:anywhere; }
+.listing-match-option-text small { display:block; margin-top:2px; color:var(--muted,var(--v2-ink)); }
+.listing-match-thumb { flex:none; width:48px; height:38px; object-fit:contain; }
+.listing-match-detail { min-width:0; border-left:1px solid var(--line,var(--v2-sage)); padding-left:14px; }
+.listing-match-detail h3 { margin:.3rem 0 .65rem; font-size:clamp(1rem,2vw,1.5rem); overflow-wrap:anywhere; }
+.listing-match-photo { display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:contain; }
+.listing-match-workspace [hidden] { display:none!important; }
+.listing-match-specs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:.75rem; }
+.listing-match-specs span { padding:4px 8px; background:var(--accent-soft,var(--v2-cream)); border-radius:8px; font-size:.8rem; }
+.listing-match-apply { width:100%; min-height:40px; }
+@media (min-width:821px) and (max-width:1050px) {
+  .listing-match-thumb { display:none; }
+}
+@media (max-width:580px) {
+  .listing-match-split { grid-template-columns:minmax(0,1fr); }
+  .listing-match-detail { border-left:0; border-top:1px solid var(--line,var(--v2-sage)); padding:12px 0 0; }
+  .listing-match-photo { max-height:215px; }
+}
+
+/* The catalogue preview must not create a grid item in other input modes. */
+.vehicle-configurator-v2:is([data-input-mode="listing"], [data-input-mode="manual"]) #calcForm .config-upper > .integrated-hero-wrap {
+  display:none!important;
+}
+.vehicle-configurator-v2[data-input-mode="manual"] #calcForm .config-upper {
+  grid-template-columns:minmax(0, 1fr)!important;
+}
+
+.listing-progress[hidden], .listing-progress-card [hidden] { display:none; }
+.listing-progress {
+  position:fixed;
+  inset:0;
+  z-index:10150;
+  display:grid;
+  place-items:center;
+  padding:16px;
+  background:rgb(13 25 20 / 32%);
+  backdrop-filter:blur(4px);
+  pointer-events:none;
+}
+.listing-progress-card {
+  display:grid;
+  gap:16px;
+  box-sizing:border-box;
+  width:min(100%,430px);
+  max-height:calc(100dvh - 32px);
+  overflow:auto;
+  padding:clamp(16px,5vw,24px);
+  border:1px solid var(--line,var(--v2-sage));
+  border-radius:16px;
+  background:var(--surface,var(--v2-cream));
+  color:var(--ink,var(--v2-ink));
+  box-shadow:none;
+}
+.listing-progress-title { margin:0; font-size:clamp(1.2rem,5vw,1.5rem); }
+.listing-progress-preview { display:grid; gap:12px; }
+.listing-progress-details { min-width:0; overflow-wrap:anywhere; }
+.listing-progress-details dl { display:grid; gap:5px; margin:10px 0 0; }
+.listing-progress-details dl > div {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  padding:7px 10px;
+  border-radius:9px;
+  background:var(--surface-2,var(--v2-cream));
+}
+.listing-progress-details dt { color:var(--muted,var(--v2-ink)); font-size:.85rem; }
+.listing-progress-details dd { margin:0; font-size:.92rem; font-weight:650; text-align:right; }
+.listing-progress-skeleton { display:grid; gap:12px; }
+.listing-progress[data-phase="matching"] .listing-progress-skeleton,
+.listing-progress-preview:not([hidden]) + .listing-progress-skeleton { display:none; }
+.listing-progress-lines span {
+  background:var(--accent-soft,var(--v2-cream));
+  animation:listing-progress-pulse 1.45s ease-in-out infinite alternate;
+}
+.listing-progress-lines { display:grid; gap:8px; }
+.listing-progress-lines span { width:66%; height:11px; border-radius:6px; }
+.listing-progress-lines span:nth-child(2) { width:46%; }
+.listing-progress-lines span:nth-child(3) { width:34%; }
+.listing-progress-stages { display:grid; gap:6px; }
+.listing-progress-step {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 11px;
+  border-radius:11px;
+  background:var(--surface-2,var(--v2-cream));
+  font-size:.9rem;
+}
+.listing-progress-step small { display:block; margin-top:3px; color:var(--muted,var(--v2-ink)); }
+.listing-progress-step[data-state="pending"] { color:var(--muted,var(--v2-ink)); }
+.listing-progress-step[data-state="active"] { background:var(--accent-soft,var(--v2-cream)); }
+.listing-progress-step-icon {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  flex:0 0 22px;
+  height:22px;
+  border:2px solid var(--line,var(--v2-sage));
+  border-radius:50%;
+}
+.listing-progress-step[data-state="active"] .listing-progress-step-icon {
+  border-color:var(--line,var(--v2-sage));
+  border-top-color:var(--accent-deep,var(--v2-sage));
+  border-right-color:var(--accent-deep,var(--v2-sage));
+  animation:listing-progress-spin .85s linear infinite;
+}
+.listing-progress-step[data-state="complete"] .listing-progress-step-icon {
+  border-color:var(--v2-sage);
+  background:var(--v2-sage);
+}
+.listing-progress-step[data-state="complete"] .listing-progress-step-icon::before {
+  content:"";
+  width:9px;
+  height:5px;
+  border:solid white;
+  border-width:0 0 2px 2px;
+  transform:translateY(-1px) rotate(-45deg);
+}
+@keyframes listing-progress-pulse { from { opacity:.5; } to { opacity:1; } }
+@keyframes listing-progress-spin { to { transform:rotate(360deg); } }
+/* Keep the applied vehicle preview directly after the catalogue controls. */
+.vehicle-configurator-v2.listing-catalog-applied[data-input-mode="catalog"] #calcForm .config-upper {
+  grid-template-columns:minmax(0,1fr)!important;
+}
+#listingResults,#listingCatalogAnchor { scroll-margin-top:7rem; }
+#listingResults:focus-visible { outline:2px solid var(--accent-deep,var(--v2-sage)); outline-offset:5px; }
+@media (prefers-reduced-motion:reduce) {
+  .listing-progress-lines span,
+  .listing-progress-step[data-state="active"] .listing-progress-step-icon { animation:none; }
+}
+.vehicle-configurator-v2.listing-catalog-applied[data-input-mode="catalog"] #calcForm .config-upper > :is(.vehicle-config-panel,.integrated-hero-wrap) {
+  grid-column:1 / -1;
+  grid-row:auto;
+}
+
+.listing-result-source {
+  margin-bottom:14px;
+  padding:12px;
+  border:1px solid var(--line,var(--v2-sage));
+  border-radius:14px;
+}
+.listing-result-source[hidden] { display:none; }
