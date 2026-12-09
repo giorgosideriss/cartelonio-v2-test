@@ -1,0 +1,30 @@
+#ltpfSourceIndicator[hidden],.ltpf-source-message[hidden]{display:none!important;}
+#ltpfSourceIndicator{display:inline-flex;align-items:center;flex-shrink:0;}
+.ltpf-source-chip{display:inline-flex;position:relative;vertical-align:middle;margin-inline-start:.25rem;line-height:1.35;text-transform:none;letter-spacing:normal;}
+.ltpf-source-toggle{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:.25rem;min-height:22px;border:1px solid var(--v2-line);border-radius:7px;background:var(--v2-cream);color:var(--v2-ink);padding:2px 7px;font:inherit;font-weight:650;font-size:10px;letter-spacing:.04em;line-height:1.3;cursor:help;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s;}
+.ltpf-source-toggle:hover,.ltpf-source-toggle[aria-expanded="true"]{background:var(--v2-cream);border-color:var(--v2-line);box-shadow:none;}
+.ltpf-source-toggle:focus-visible{outline:2px solid var(--v2-line);outline-offset:3px;}
+.ltpf-source-message{position:absolute;inset-inline-start:0;top:calc(100% + 8px);z-index:200;width:min(300px,calc(100vw - 48px));box-sizing:border-box;padding:12px 14px;border:1px solid var(--v2-line);border-radius:12px;background:var(--v2-cream);color:var(--v2-ink);font-size:12px;font-weight:400;line-height:1.65;text-align:start;white-space:normal;box-shadow:none;letter-spacing:normal;text-transform:none;}
+.ltpf-source-message::before{content:"";position:absolute;inset-inline:0;top:-10px;height:10px;}
+.result-data-row .ltpf-source-message{inset-inline-start:auto;inset-inline-end:0;}
+[data-appearance="dark"] .ltpf-source-toggle{background:var(--v2-charcoal);color:var(--v2-accent-ink);border-color:var(--v2-line);}
+[data-appearance="dark"] .ltpf-source-toggle:hover,[data-appearance="dark"] .ltpf-source-toggle[aria-expanded="true"]{background:var(--v2-charcoal);border-color:var(--v2-line);box-shadow:none;}
+[data-appearance="dark"] .ltpf-source-message{background:var(--v2-charcoal);color:var(--v2-cream);border-color:var(--v2-line);box-shadow:none;}
+@media(max-width:480px){.ltpf-source-message{inset-inline-start:auto;inset-inline-end:0;width:min(280px,calc(100vw - 48px));}}
+
+/* CO2 explanation is a full-width sibling of the input wrapper. */
+.catalogue-co2-note{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:8px 0 0;padding:10px 12px;border:1px solid var(--v2-line);border-radius:10px;background:var(--v2-cream);color:var(--v2-ink);font-size:12px;font-weight:400;line-height:1.55;white-space:normal;overflow-wrap:anywhere;}
+.catalogue-co2-note:empty{display:none;}
+.required-field-wrap[data-field="co2"]{width:100%;min-width:0;}
+.required-field-wrap[data-field="co2"] input{width:100%;min-width:0;box-sizing:border-box;}
+[data-appearance="dark"] .catalogue-co2-note{background:var(--v2-charcoal);color:var(--v2-muted);border-color:var(--v2-line);}
+
+/* Title + country badge form one grid item in the preview theme. */
+html[data-appearance] .vehicle-configurator-v2 #vehiclePreviewCard .summary-metric-label > .ltpf-title-group{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:4px 6px!important;min-width:0!important;line-height:1.45!important;}
+#ltpfSourceIndicator{position:static!important;transform:none!important;margin:0!important;flex:0 0 auto!important;}
+#ltpfSourceIndicator .ltpf-source-chip{margin:0;}
+.ltpf-source-chip>.ltpf-source-message{display:none!important;}
+/* Body-level fixed portal escapes clipping and stacking contexts of vehicle cards. */
+.ltpf-source-popover{position:fixed!important;z-index:2147483000!important;box-sizing:border-box;padding:13px 15px;border:1px solid var(--v2-line);border-radius:12px;background:var(--v2-cream);color:var(--v2-ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;font-weight:400;line-height:1.65;letter-spacing:normal;text-align:left;white-space:normal;overflow:auto;overflow-wrap:anywhere;box-shadow:none;overscroll-behavior:contain;}
+.ltpf-source-popover[hidden]{display:none!important;}
+[data-appearance="dark"] .ltpf-source-popover{background:var(--v2-charcoal);color:var(--v2-cream);border-color:var(--v2-line);box-shadow:none;}

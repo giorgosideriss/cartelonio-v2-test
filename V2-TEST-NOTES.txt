@@ -1,0 +1,1 @@
+V2 test build. Host at a separate origin with root paths supported. CNAME removed; robots disallows indexing. Existing production Supabase, Stripe, analytics and external assets remain configured: do not perform purchases, writes or admin actions until a separate test backend is configured. Original ZIP lacks images/ directory. Browser visual and functional QA still required.

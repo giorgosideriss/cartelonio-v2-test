@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <script>
+(function(){var theme='light';try{if(window.matchMedia('(prefers-color-scheme: dark)').matches)theme='dark';}catch(_){}try{var saved=localStorage.getItem('cartelonio:appearance:v1');if(saved==='light'||saved==='dark')theme=saved;}catch(_){}document.documentElement.dataset.appearance=theme;})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Αναλυτικά παραδείγματα τέλους ταξινόμησης | Cartelonio</title>
+  <meta name="description" content="Σύγκρινε εκδόσεις και εργοστασιακά extras για Renault Clio και Porsche 911. Δες πώς αλλάζει το εκτιμώμενο τέλος ταξινόμησης.">
+  <link rel="canonical" href="https://cartelonio.gr/paradeigmata.html">
+  <link rel="stylesheet" href="paradeigmata.css?v=2.0">
+  <script src="paradeigmata-data.js?v=3" defer></script>
+  <script src="paradeigmata.js?v=3" defer></script>
+<link rel="stylesheet" href="/appearance.css?v=2.0">
+</head>
+<body>
+<main class="page">
+  <header class="page-header">
+    <a class="back" href="./">← Υπολογιστής Cartelonio</a>
+    <h1>Αναλυτικά παραδείγματα</h1>
+    <p>Διάλεξε μοντέλο, κινητήρα και εξοπλισμό και δες πώς αλλάζει το τέλος ταξινόμησης.</p>
+  </header>
+  <nav class="model-picker" aria-label="Επιλογή μοντέλου">
+    <a href="#clio" data-model="clio" aria-current="true">
+      <img src="images/examples/renault-clio-v-2023-standard.webp" width="168" height="112" alt="">
+      <span><strong>Renault Clio</strong><small>Hatchback πόλης</small></span>
+    </a>
+    <a href="#911" data-model="911">
+      <img src="images/examples/porsche-911-carrera-coupe.webp" width="168" height="112" alt="">
+      <span><strong>Porsche 911</strong><small>Σπορ coupé</small></span>
+    </a>
+  </nav>
+  <section class="card vehicle" aria-labelledby="vehicle-title">
+    <div class="vehicle-copy">
+      <p class="vehicle-edition" id="vehicle-edition">Evolution TCe 90</p>
+      <h2 id="vehicle-title">Renault Clio</h2>
+      <dl class="vehicle-facts">
+        <div><dt>Κινητήρας</dt><dd id="vehicle-fuel">Βενζίνη · 90 PS</dd></div>
+        <div><dt>CO₂ WLTP</dt><dd id="vehicle-co2">118 g/km</dd></div>
+        <div><dt>ΛΤΠΦ έκδοσης</dt><dd id="vehicle-price">15.014,12 €</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <img id="vehicle-image" src="images/examples/renault-clio-v-2023-standard.webp" width="950" height="633" alt="Renault Clio Evolution TCe 90">
+    </figure>
+  </section>
+
+  <div class="configurator" id="configurator" hidden>
+    <button type="button" class="mobile-total" id="jump-to-results">Τέλος ταξινόμησης <strong id="mobile-amount"></strong></button>
+    <div class="options">
+      <fieldset class="card">
+        <legend>Έκδοση και κινητήρας</legend>
+        <div class="editions" id="editions"></div>
+      </fieldset>
+      <fieldset class="card">
+        <legend>Προαιρετικός εξοπλισμός</legend>
+        <p class="field-note">Οι τιμές είναι προ φόρων. Κάθε επιλογή δείχνει και την επίδρασή της στο τέλος.</p>
+        <div class="extras" id="extras"></div>
+      </fieldset>
+      <section class="card mileage">
+        <label for="mileage">Χιλιόμετρα οχήματος</label>
+        <div class="mileage-controls">
+          <input id="mileage" type="number" min="0" max="999999" step="1" value="45000" required inputmode="numeric" aria-describedby="reference">
+          <button type="button" id="more-mileage">Δοκίμασε 65.000 km</button>
+        </div>
+        <p class="field-note" id="reference"></p>
+      </section>
+    </div>
+    <aside class="card results" aria-labelledby="results-title">
+      <h2 id="results-title" tabindex="-1">Τέλος ταξινόμησης</h2>
+      <p class="total" id="total"></p>
+      <p class="comparison" id="comparison"></p>
+      <dl class="breakdown">
+        <div><dt id="baseline-label">Τέλος βασικής έκδοσης</dt><dd id="baseline"></dd></div>
+        <div><dt>Διαφορά έκδοσης</dt><dd id="edition-effect"></dd></div>
+        <div><dt>Επιπλέον τέλος από extras</dt><dd id="extras-effect"></dd></div>
+        <div><dt>Διαφορά χιλιομέτρων</dt><dd id="mileage-effect"></dd></div>
+      </dl>
+      <details>
+        <summary>Ανάλυση υπολογισμού</summary>
+        <dl class="breakdown">
+          <div><dt>Προ φόρων αξία extras</dt><dd id="extras-price"></dd></div>
+          <div><dt>Συνολική ΛΤΠΦ</dt><dd id="combined-price"></dd></div>
+          <div><dt>Απομείωση ηλικίας / αμαξώματος</dt><dd id="body-factor"></dd></div>
+          <div><dt>Απομείωση χιλιομέτρων</dt><dd id="km-factor"></dd></div>
+          <div><dt>Απομειωμένη αξία</dt><dd id="taxable-price"></dd></div>
+          <div><dt>Προσαρμογή CO₂</dt><dd id="co2-factor"></dd></div>
+          <div id="hybrid-row" hidden><dt>Απαλλαγή υβριδικού</dt><dd>50%</dd></div>
+        </dl>
+      </details>
+      <button type="button" id="reset">Επαναφορά παραδείγματος</button>
+      <p class="sr-only" id="announcement" role="status"></p>
+    </aside>
+  </div>
+
+  <noscript><p>Ενεργοποίησε τη JavaScript για να συγκρίνεις εκδόσεις και extras.</p></noscript>
+  <footer>
+    <p>Ενδεικτικά σενάρια εισαγωγής από ΕΕ, με ηλικία 3 ετών, χιλιόμετρα αναφοράς 45.000 km και μηδενική προσαύξηση Euro. Τα ποσοστά απομείωσης ηλικίας και αμαξώματος είναι παραδοχές. Οι ΛΤΠΦ είναι τιμές αναφοράς από τους αναγραφόμενους τιμοκαταλόγους. Τα CO₂ μένουν σταθερά ανά έκδοση στο παράδειγμα. Στον εκτελωνισμό λαμβάνεται υπόψη το πιστοποιητικό συμμόρφωσης του συγκεκριμένου οχήματος.</p>
+    <ul>
+      <li><a href="https://www.aade.gr/sites/default/files/timokatalogoi-2025-04/timokatalogos_renault.pdf">Τιμοκατάλογος Renault και εξοπλισμού, 09.04.2025 (ΑΑΔΕ)</a></li>
+      <li><a href="https://www.aade.gr/teloneia/aytokinita-ohimata-timokatalogoi/porsche-palaioteroi-timokatalogoi">Τιμοκατάλογοι Porsche MY23, 05.09.2022 (ΑΑΔΕ)</a></li>
+      <li><a href="https://www.aade.gr/sites/default/files/2026-01/gr-act-2025-5222-5222_2025.pdf">Εθνικός Τελωνειακός Κώδικας, άρθρα 136 και 142</a> · <a href="https://mylex.aade.gr/eli/pri/law/2026/06/25/5313">Ν. 5313/2026, άρθρο 10</a></li>
+      <li><a href="https://www.tempus.sk/vozidlo/VF1RJA00374011344-renault-clio-lpg-techno-eco-g-100">Φωτογραφία Clio Techno · TEMPUS</a></li>
+    </ul>
+  </footer>
+</main>
+</body>
+</html>
