@@ -435,12 +435,9 @@ function formatPriceField() {
 function cartelonioPublicAssetUrl(value) {
   const path = String(value || "").trim();
   if (!path || /^(?:https?:)?\/\//i.test(path) || /^(?:data:|blob:)/i.test(path)) return path;
-  const isGithubStaging = window.location.hostname === "giorgosideriss.github.io" &&
-    window.location.pathname.startsWith("/cartelonio-staging/");
-  if (!isGithubStaging) return path;
-  const normalized = path.replace(/^\.\//, "").replace(/^\//, "");
+  const normalized = path.replace(/^(?:\.\.\/|\.\/|\/)+/, "");
   return normalized.startsWith("images/")
-    ? `https://raw.githubusercontent.com/giorgosideriss/cartelonio/main/${normalized}`
+    ? `https://cartelonio.gr/${normalized}`
     : path;
 }
 

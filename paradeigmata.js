@@ -94,7 +94,7 @@ function showEdition() {
   display('vehicle-co2', `${edition.co2} g/km`);
   display('vehicle-price', euro(edition.price));
   const image = byId('vehicle-image');
-  image.src = `images/examples/${edition.image}.webp`;
+  image.src = `https://cartelonio.gr/images/examples/${edition.image}.webp`;
   image.alt = `${model.name} ${edition.name}`;
   extraRows = edition.extras.map(extra => {
     const label = element('label', 'extra-option');
