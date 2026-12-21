@@ -1,3 +1,8 @@
+function listingRegistrationMonth(value) {
+  const iso = /^(\d{4})-(\d{2})(?:-\d{2})?$/.exec(value);
+  return iso ? iso[2] + "/" + iso[1] : value;
+}
+
 (() => {
   const grid = document.getElementById("deal-grid");
   if (!grid || document.body.classList.contains("deals-v4")) return;
@@ -103,7 +108,7 @@
           '<path d="m5 11 2-6h10l2 6M3 11h18v7H3zM5 18v3m14-3v3M6 14h2m8 0h2"/>',
         ];
         [
-          r.first_registration,
+          listingRegistrationMonth(r.first_registration),
           `${Number(r.mileage).toLocaleString("el-GR")} km`,
           r.category,
         ].forEach((v, i) => {
@@ -403,10 +408,40 @@
   sheet.addEventListener("click", (e) => {
     if (e.target === sheet) sheet.close();
   });
+  // Keep exact numeric entry available alongside the listing-derived ranges.
+  const ranges = [];
+  function addRange(id, values) {
+    const input = $(id);
+    const step = Number(input.step);
+    const limit = Math.ceil(Math.max(0, ...values) / step) * step;
+    if (!Number.isFinite(limit) || limit <= step) return;
+    const slider = el("input");
+    slider.type = "range";
+    slider.min = id === "deal-budget" ? step : 0;
+    slider.max = limit;
+    slider.step = step;
+    slider.setAttribute("aria-label", input.labels[0].textContent.trim());
+    const sync = () => {
+      slider.value = input.value || (id === "deal-budget" ? limit : 0);
+      slider.setAttribute(
+        "aria-valuetext",
+        input.value ? money(input.value) : "Χωρίς όριο",
+      );
+    };
+    input.addEventListener("input", sync);
+    slider.oninput = () => {
+      input.value = slider.value;
+      slider.setAttribute("aria-valuetext", money(slider.value));
+    };
+    input.labels[0].after(slider);
+    ranges.push(sync);
+    sync();
+  }
   $("reset-filters").onclick = () => {
     for (const id of ["deal-brand", "deal-budget", "deal-year", "deal-min"])
       $(id).value = "";
     $("deal-sort").value = "new";
+    ranges.forEach((sync) => sync());
     category = "";
     chips();
     render();
@@ -550,7 +585,10 @@
     if (sub) body.append(el("p", sub, "deal-sub"));
     const specs = el("div", null, "deal-specs");
     specs.append(
-      spec(r.first_registration, "M4 6h16v15H4z M4 10h16 M8 3v6 M16 3v6"),
+      spec(
+        listingRegistrationMonth(r.first_registration),
+        "M4 6h16v15H4z M4 10h16 M8 3v6 M16 3v6",
+      ),
       spec(
         Number(r.mileage).toLocaleString("el-GR") + " km",
         "M4 18a9 9 0 1 1 16 0 M12 14l5-5 M8 18h8",
@@ -710,6 +748,8 @@
         const thumb = el("button"),
           photo = img.cloneNode();
         thumb.type = "button";
+        thumb.setAttribute("aria-label", "Φωτογραφία " + (i + 1));
+        thumb.setAttribute("aria-pressed", String(i === 0));
         thumb.onclick = () =>
           gallery.scrollTo({
             left: gallery.clientWidth * [...gallery.children].indexOf(img),
@@ -719,6 +759,12 @@
         thumb.append(photo);
         thumbnails.append(thumb);
       }
+      gallery.addEventListener("scroll", () => {
+        const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
+        [...thumbnails.children].forEach((button, i) =>
+          button.setAttribute("aria-pressed", String(i === index)),
+        );
+      });
       visual.append(thumbnails);
     }
     body.append(button);
@@ -832,6 +878,8 @@
         .limit(100);
       if (error) throw error;
       rows = data || [];
+      addRange("deal-budget", rows.map(total));
+      addRange("deal-min", rows.map(gain));
       for (const b of [...new Set(rows.map(brand))].sort()) {
         const o = el("option", b);
         o.value = b;

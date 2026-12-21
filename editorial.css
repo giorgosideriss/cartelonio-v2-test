@@ -1,3 +1,35 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(fonts/inter-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2212;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(fonts/inter-greek-wght-normal.woff2) format("woff2");
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "Noto Serif";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(fonts/noto-serif-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2212;
+}
+@font-face {
+  font-family: "Noto Serif";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(fonts/noto-serif-greek-wght-normal.woff2) format("woff2");
+  unicode-range: U+0370-03FF;
+}
 /* Shared editorial design system. Legacy interactive controls retain their DOM contracts. */
 :root,
 html[data-appearance="light"] {
@@ -21,12 +53,12 @@ html[data-appearance="light"] {
   color-scheme: light;
 }
 html[data-appearance="dark"] {
-  --v2-bg: #2b2d31;
+  --v2-bg: #151619;
   --v2-ink: #f7f5ef;
-  --v2-surface: #34363a;
+  --v2-surface: #202124;
   --v2-muted: #c2c3bd;
-  --v2-line: #505258;
-  --surface-2: #3b3d40;
+  --v2-line: #393a3d;
+  --surface-2: #2b2d31;
   --accent: #9caf88;
   --accent-deep: #9caf88;
   color-scheme: dark;
@@ -35,8 +67,7 @@ html body {
   background: var(--v2-bg) !important;
   color: var(--v2-ink) !important;
   font-family:
-    Inter,
-    system-ui,
+    "Inter",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -337,20 +368,22 @@ html[data-appearance]
   --selected: #62774f;
   --benefit: #465e32;
   --border: 1px solid var(--v2-line);
-  --display: Georgia, "Times New Roman", serif;
+  --display: "Noto Serif", Georgia, "Times New Roman", serif;
 }
 html[data-appearance="dark"] {
   --action: var(--v2-sage);
   --on-action: #22261e;
   --selected: #596e45;
   --benefit: #c1d9a2;
-  --tint: #41473c;
+  --tint: #30352c;
 }
 .v2-logo b {
   margin-left: 14px;
   padding-left: 16px;
   border-left: var(--border);
-  font: 600 17px system-ui;
+  font:
+    600 17px "Inter",
+    sans-serif;
 }
 .v2-logo {
   text-decoration: none;
@@ -383,7 +416,9 @@ html[data-appearance="dark"] {
   border-radius: 24px;
   border: 0;
   text-decoration: none;
-  font: 600 14px/1.2 system-ui;
+  font:
+    600 14px/1.2 "Inter",
+    sans-serif;
   cursor: pointer;
 }
 .v2-primary:hover,
@@ -423,15 +458,17 @@ html[data-appearance="dark"] .v2-editorial {
   letter-spacing: 0.19em;
 }
 .v2-editorial h1 {
-  font: 500 clamp(34px, 3vw, 50px) / 0.99 var(--display);
-  letter-spacing: -0.025em;
+  font: 550 clamp(34px, 3vw, 50px) / 1.045 var(--display);
+  letter-spacing: -0.03em;
   margin: 10px 0 12px;
   color: inherit;
 }
 .v2-editorial p {
   margin: 0;
   max-width: 345px;
-  font: 400 15px/1.36 system-ui;
+  font:
+    400 15px/1.36 "Inter",
+    sans-serif;
 }
 .v2-hero-actions {
   display: flex;
@@ -439,7 +476,7 @@ html[data-appearance="dark"] .v2-editorial {
   margin-top: 20px;
 }
 .v2-hero-actions .v2-primary {
-  background: #bed49d;
+  background: #aec49a;
   color: #20241d;
 }
 .v2-secondary {
@@ -474,10 +511,14 @@ html[data-appearance="dark"] .v2-editorial {
   height: 28px;
 }
 .v2-stats strong {
-  font: 700 20px/1.1 system-ui;
+  font:
+    700 20px/1.1 "Inter",
+    sans-serif;
 }
 .v2-stats small {
-  font: 400 12px/1.3 system-ui;
+  font:
+    400 12px/1.3 "Inter",
+    sans-serif;
 }
 .v2-stats [data-icon] {
   flex: 1.55;
@@ -490,7 +531,9 @@ html[data-appearance="dark"] .v2-editorial {
   margin: 0;
 }
 .v2-home .growth-home h2 {
-  font: 650 24px/1.3 system-ui;
+  font:
+    650 24px/1.3 "Inter",
+    sans-serif;
   letter-spacing: -0.04em;
   margin: 0 0 14px;
 }
@@ -528,7 +571,9 @@ html[data-appearance="dark"] .v2-editorial {
   padding-left: 39%;
 }
 .v2-guide-tiles strong {
-  font: 650 19px/1.3 system-ui;
+  font:
+    650 19px/1.3 "Inter",
+    sans-serif;
 }
 .v2-guide-tiles span {
   display: block;
@@ -565,7 +610,9 @@ html[data-appearance="dark"] .v2-editorial {
   line-height: 1.6;
 }
 @layer editorial {
-  [hidden] {
+  [hidden],
+  img.brand-image-unavailable,
+  .vehicle-identity-logo-wrap:has(.brand-image-unavailable) {
     display: none !important;
   }
   .v2-home .growth-home #deal-grid,
@@ -578,7 +625,7 @@ html[data-appearance="dark"] .v2-editorial {
   }
   .deals-v4 #deal-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 20px !important;
+    gap: 18px !important;
   }
   .home-pick,
   #deal-grid .deal-v4-card {
@@ -603,7 +650,7 @@ html[data-appearance="dark"] .v2-editorial {
   .home-pick-media,
   #deal-grid .deal-media {
     height: auto !important;
-    aspect-ratio: 2.55 !important;
+    aspect-ratio: 2.32 !important;
     border-radius: 0 !important;
     margin: 0 !important;
     position: relative !important;
@@ -611,7 +658,7 @@ html[data-appearance="dark"] .v2-editorial {
     width: 100% !important;
   }
   #deal-grid .deal-media {
-    aspect-ratio: 2.14 !important;
+    aspect-ratio: 2.24 !important;
   }
   .home-pick-media img {
     position: absolute !important;
@@ -642,9 +689,11 @@ html[data-appearance="dark"] .v2-editorial {
     grid-column: 1/-1 !important;
     margin: 0 !important;
     color: inherit !important;
-    font: 650 16px/1.18 system-ui !important;
+    font:
+      650 16px/1.18 "Inter",
+      sans-serif !important;
     letter-spacing: -0.035em !important;
-    min-height: 2.36em !important;
+    min-height: 0 !important;
   }
   #deal-grid .deal-body h2 {
     font-size: 19px !important;
@@ -693,13 +742,17 @@ html[data-appearance="dark"] .v2-editorial {
   }
   .home-pick-saving small,
   .deal-saving small {
-    font: 500 11px system-ui !important;
+    font:
+      500 11px "Inter",
+      sans-serif !important;
     color: inherit !important;
     display: block !important;
   }
   .home-pick-saving strong,
   .deal-saving strong {
-    font: 700 19px/1.15 system-ui !important;
+    font:
+      700 19px/1.15 "Inter",
+      sans-serif !important;
     color: inherit !important;
     display: block !important;
   }
@@ -724,14 +777,18 @@ html[data-appearance="dark"] .v2-editorial {
   }
   .home-pick-price strong,
   #deal-grid .deal-prices strong {
-    font: 650 12px system-ui !important;
+    font:
+      650 12px "Inter",
+      sans-serif !important;
     color: inherit !important;
   }
   .home-pick-percent,
   .pct {
-    background: #bed49d !important;
+    background: #aec49a !important;
     color: #23271f !important;
-    font: 700 12px system-ui !important;
+    font:
+      700 12px "Inter",
+      sans-serif !important;
     padding: 5px 7px !important;
     border-radius: 30px !important;
   }
@@ -810,7 +867,9 @@ html[data-appearance="dark"] .v2-editorial {
   .deals-intro h1,
   .intro-block h1,
   .v2-account-page h1 {
-    font: 650 clamp(30px, 3vw, 44px) / 1.12 system-ui !important;
+    font:
+      650 clamp(30px, 3vw, 44px) / 1.12 "Inter",
+      sans-serif !important;
     letter-spacing: -0.045em !important;
     color: var(--v2-ink) !important;
     margin: 0 !important;
@@ -820,7 +879,9 @@ html[data-appearance="dark"] .v2-editorial {
   .v2-account-page p {
     color: var(--v2-muted) !important;
     margin: 10px 0 0 !important;
-    font: 400 15px/1.4 system-ui !important;
+    font:
+      400 15px/1.4 "Inter",
+      sans-serif !important;
   }
   .deals-v4 .deal-toolbar {
     display: flex !important;
@@ -838,7 +899,9 @@ html[data-appearance="dark"] .v2-editorial {
     background: transparent !important;
     color: var(--v2-ink) !important;
     border: var(--border) !important;
-    font: 500 14px system-ui !important;
+    font:
+      500 14px "Inter",
+      sans-serif !important;
     padding: 9px 18px !important;
     border-radius: 20px !important;
     cursor: pointer;
@@ -920,7 +983,9 @@ html[data-appearance="dark"] .v2-editorial {
     padding: 0 !important;
   }
   #deal-view h2 {
-    font: 650 30px/1.15 system-ui !important;
+    font:
+      650 30px/1.15 "Inter",
+      sans-serif !important;
     color: inherit !important;
     margin: 0 !important;
   }
@@ -950,7 +1015,9 @@ html[data-appearance="dark"] .v2-editorial {
   #deal-view h3 {
     color: inherit !important;
     margin: 0 0 16px !important;
-    font: 600 18px system-ui !important;
+    font:
+      600 18px "Inter",
+      sans-serif !important;
   }
   #deal-view .deal-prices {
     display: grid !important;
@@ -1027,7 +1094,7 @@ html[data-appearance="dark"] .v2-editorial {
     margin: auto !important;
   }
   .intro-block {
-    padding: 46px 24px 25px !important;
+    padding: 36px 24px 22px !important;
     text-align: left !important;
     background: none !important;
     border: none !important;
@@ -1115,7 +1182,9 @@ html[data-appearance="dark"] .v2-editorial {
     box-shadow: none !important;
     background: transparent !important;
     border-radius: 10px !important;
-    font: 550 14px system-ui !important;
+    font:
+      550 14px "Inter",
+      sans-serif !important;
     padding: 8px 4px !important;
   }
   #calcForm .vehicle-input-mode.is-active {
@@ -1138,20 +1207,22 @@ html[data-appearance="dark"] .v2-editorial {
     border: 0 !important;
     color: var(--benefit) !important;
     box-shadow: none !important;
-    font: 550 13px system-ui !important;
+    font:
+      550 13px "Inter",
+      sans-serif !important;
     padding: 3px !important;
     height: auto !important;
   }
   #calcForm
     :is(.vehicle-fields, .registration-fields, .registration-secondary-fields) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 18px 22px !important;
+    gap: 14px 20px !important;
   }
   #calcForm .vehicle-fields > .field-block {
     grid-column: auto !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 7px !important;
+    gap: 2px !important;
   }
   #calcForm .vehicle-fields > #colorRow[style*="none"] {
     display: none !important;
@@ -1164,7 +1235,9 @@ html[data-appearance="dark"] .v2-editorial {
   #calcForm .field-block label,
   #calcForm .registration-strip-heading strong,
   #calcForm .listing-panel label {
-    font: 600 14px/1.3 system-ui !important;
+    font:
+      600 14px/1.3 "Inter",
+      sans-serif !important;
     color: var(--v2-ink) !important;
     letter-spacing: 0 !important;
     text-transform: none !important;
@@ -1193,7 +1266,9 @@ html[data-appearance="dark"] .v2-editorial {
   #calcForm :is(.dropdown-control-row, input, select) {
     min-height: 48px !important;
     padding-inline: 12px !important;
-    font: 500 15px system-ui !important;
+    font:
+      500 15px "Inter",
+      sans-serif !important;
   }
   #calcForm .dropdown-control-row {
     display: flex !important;
@@ -1207,7 +1282,9 @@ html[data-appearance="dark"] .v2-editorial {
     color: var(--v2-ink) !important;
     padding: 0 !important;
     margin: 0 !important;
-    font: 500 15px system-ui !important;
+    font:
+      500 15px "Inter",
+      sans-serif !important;
   }
   #calcForm
     :is(
@@ -1289,7 +1366,9 @@ html[data-appearance="dark"] .v2-editorial {
     border: 0 !important;
     border-radius: 13px !important;
     min-height: 48px !important;
-    font: 650 15px system-ui !important;
+    font:
+      650 15px "Inter",
+      sans-serif !important;
     text-shadow: none !important;
     cursor: pointer;
   }
@@ -1399,7 +1478,9 @@ html[data-appearance="dark"] .v2-editorial {
     color: var(--benefit) !important;
   }
   #resultCard .result-total-card > strong {
-    font: 650 clamp(31px, 3.4vw, 54px) / 1.1 system-ui !important;
+    font:
+      650 clamp(31px, 3.4vw, 54px) / 1.1 "Inter",
+      sans-serif !important;
     letter-spacing: -0.04em !important;
   }
   .result-dashboard button,
@@ -1524,7 +1605,7 @@ html[data-appearance="dark"] .v2-editorial {
 }
 .v2-account-page {
   display: grid;
-  grid-template-columns: minmax(260px, 1.05fr) 1.45fr 1.1fr;
+  grid-template-columns: minmax(248px, 0.86fr) 1.65fr 1fr;
   grid-template-rows: auto auto 1fr;
   gap: 18px;
   margin: 36px auto;
@@ -1550,7 +1631,9 @@ html[data-appearance="dark"] .v2-editorial {
   border: 0;
   text-align: left;
   padding: 16px 0;
-  font: 550 14px/1.4 system-ui;
+  font:
+    550 14px/1.4 "Inter",
+    sans-serif;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1604,7 +1687,9 @@ html[data-appearance="dark"] .v2-editorial {
   margin-left: auto;
 }
 .v2-account-page h2 {
-  font: 600 19px/1.2 system-ui;
+  font:
+    600 19px/1.2 "Inter",
+    sans-serif;
   margin: 0;
 }
 .v2-account-page .recent > button {
@@ -1637,7 +1722,7 @@ html[data-appearance="dark"] .v2-editorial {
   background:
     linear-gradient(180deg, var(--v2-surface) 55%, transparent),
     url(editorial-road.webp) center bottom/auto 64% no-repeat !important;
-  min-height: 280px;
+  min-height: 215px;
 }
 .invite button {
   margin-top: 20px;
@@ -2206,9 +2291,9 @@ html[data-appearance="dark"] .v2-editorial {
     width: 100%;
   }
   .v2-home .v2-editorial h1 {
-    font-size: clamp(24px, 6.8vw, 36px);
-    line-height: 1.02;
-    margin: 6px 0 9px;
+    font-size: clamp(21px, 6.05vw, 34px);
+    line-height: 1.09;
+    margin: 8px 0 9px;
   }
   .v2-kicker {
     font-size: 10px;
@@ -2345,7 +2430,9 @@ html[data-appearance="dark"] .v2-editorial {
     padding: 17px !important;
     border-radius: 15px !important;
     border: var(--border) !important;
-    font: 500 13px system-ui !important;
+    font:
+      500 13px "Inter",
+      sans-serif !important;
   }
   .v2-account-page .metrics > div:not(.balance) {
     display: grid !important;
@@ -2361,7 +2448,9 @@ html[data-appearance="dark"] .v2-editorial {
   .metrics :is(.balance > div > strong, div > strong) {
     display: block !important;
     color: var(--benefit) !important;
-    font: 650 27px system-ui !important;
+    font:
+      650 27px "Inter",
+      sans-serif !important;
   }
   .metrics .balance button {
     font-size: 13px !important;
@@ -2389,7 +2478,9 @@ html[data-appearance="dark"] .v2-editorial {
     }
   }
   #resultCard .result-title h2 {
-    font: 650 clamp(26px, 2.4vw, 40px) / 1.16 system-ui !important;
+    font:
+      650 clamp(26px, 2.4vw, 40px) / 1.16 "Inter",
+      sans-serif !important;
     letter-spacing: -0.04em !important;
     color: var(--v2-ink) !important;
     margin: 10px 0 20px !important;
@@ -2589,7 +2680,7 @@ html[data-appearance="dark"] .v2-editorial {
     color: white !important;
   }
   .v2-home .home-pick h3 {
-    min-height: 2.2em !important;
+    min-height: 0 !important;
   }
   @media (max-width: 880px) {
     .v2-home .home-pick h3 {
@@ -2640,10 +2731,10 @@ html[data-appearance="dark"] .v2-nav .v2-logo img {
     padding-block: 22px;
   }
   .v2-home .v2-editorial h1 {
-    font-size: clamp(36px, 2.9vw, 48px);
+    font-size: clamp(33px, 2.68vw, 46px);
   }
   .v2-home .v2-stats {
-    padding-block: 14px;
+    padding-block: 10px;
   }
 }
 @media (max-width: 700px) {
@@ -2652,17 +2743,17 @@ html[data-appearance="dark"] .v2-nav .v2-logo img {
     background:
       linear-gradient(
         180deg,
-        #191a1d 28%,
-        transparent 56%,
-        transparent 80%,
-        var(--v2-bg) 100%
+        var(--v2-bg) 45%,
+        transparent 58%,
+        transparent 76%,
+        var(--v2-bg) 88%
       ),
-      linear-gradient(90deg, #191a1df0, transparent 75%),
-      url(editorial-road.webp) 53% 78% / auto 67% no-repeat,
-      #191a1d;
+      linear-gradient(90deg, var(--v2-bg) 6%, transparent 70%),
+      url(editorial-road.webp) 0 79% / auto 43% no-repeat,
+      var(--v2-bg);
   }
   .v2-home .v2-hero-actions {
-    margin-top: 44px;
+    margin-top: 51px;
   }
   html[data-appearance="light"] .v2-home .v2-editorial {
     margin: 0 -5px;
@@ -2672,5 +2763,862 @@ html[data-appearance="dark"] .v2-nav .v2-logo img {
   html[data-appearance="light"] .v2-hero-actions .v2-primary {
     background: var(--action);
     color: white;
+  }
+}
+
+/* Shared reading rhythm for editorial copy and controls. */
+.v2-guide-tiles a {
+  position: relative;
+  padding-right: 52px;
+}
+.v2-guide-tiles i {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font:
+    400 22px "Inter",
+    sans-serif;
+}
+.v2-guide-tiles strong {
+  font: 560 19px/1.15 var(--display);
+  letter-spacing: -0.025em;
+}
+@media (min-width: 881px) {
+  .v2-account-page {
+    align-items: start;
+  }
+}
+.v2-account-page aside {
+  align-self: start;
+}
+#recent-list strong {
+  padding: 6px 10px;
+  border-radius: 15px;
+  background: var(--tint);
+  color: var(--benefit);
+  font-size: 13px;
+}
+#recent-list button {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+#recent-list small {
+  margin-top: 4px;
+}
+@media (max-width: 700px) {
+  .v2-home .v2-editorial {
+    --v2-bg: #151619;
+  }
+  .v2-home .v2-editorial p {
+    max-width: 56%;
+    font-size: 12.5px;
+  }
+  .v2-guide-tiles a,
+  .v2-guide-tiles a:first-child {
+    padding: 18px 54px 18px 16px;
+    background:
+      linear-gradient(90deg, #151619fa, #15161991),
+      url(editorial-road.webp) center 30% / cover;
+  }
+  .v2-guide-tiles strong {
+    display: block;
+    max-width: 220px;
+    font-size: 18px;
+  }
+  .v2-guide-tiles span {
+    max-width: 230px;
+  }
+}
+@layer editorial {
+  body
+    :is(
+      button,
+      input,
+      select,
+      textarea,
+      .auth-card,
+      .tokens-panel,
+      .result-dashboard,
+      .history-dialog,
+      .deal-body
+    ) {
+    font-family: "Inter", sans-serif !important;
+  }
+  html[data-appearance="dark"] #calcForm .vehicle-input-mode.is-active {
+    background: var(--v2-sage) !important;
+    color: #151619 !important;
+  }
+  #calcForm .vehicle-input-modes {
+    padding: 4px !important;
+    gap: 3px !important;
+  }
+  #calcForm .vehicle-input-mode {
+    min-height: 41px !important;
+    font-size: 13px !important;
+  }
+  #calcForm .vehicle-config-panel {
+    gap: 12px !important;
+  }
+  #calcForm .vehicle-fields .field-block {
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  #calcForm .dropdown-control-row,
+  #calcForm .dropdown-control-row select {
+    height: 44px !important;
+    min-height: 0 !important;
+  }
+  #calcForm .dropdown-chevron-svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  #calcForm
+    .dropdown-control-row:has(select:valid option:checked:not([value=""])) {
+    border-color: var(--v2-sage) !important;
+  }
+  #calcForm .dropdown-control-row select {
+    min-width: 0 !important;
+  }
+  #authModal .auth-card,
+  #tokensMenu .tokens-panel,
+  .option-picker {
+    padding: 20px !important;
+    border-radius: 16px !important;
+  }
+  .option-picker header {
+    margin-bottom: 14px !important;
+    font-size: 18px !important;
+  }
+  .option-picker div button {
+    font-weight: 500 !important;
+    font-size: 14px !important;
+  }
+  .auth-card .account-finder-row,
+  .tokens-panel .tokens-option {
+    border: 0 !important;
+    border-bottom: var(--border) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  .auth-card .account-finder-row:hover,
+  .tokens-panel .tokens-option:hover {
+    background: var(--tint) !important;
+  }
+  .result-indicators {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    font:
+      500 13px/1.35 "Inter",
+      sans-serif;
+  }
+  .result-indicators > div {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+  }
+  .result-indicators > div + div {
+    border-left: var(--border);
+    padding-left: 14px;
+  }
+  .result-indicators strong {
+    font:
+      650 clamp(24px, 2.35vw, 39px) / 1.15 "Inter",
+      sans-serif !important;
+    color: var(--benefit) !important;
+    letter-spacing: -0.04em !important;
+  }
+  .result-indicators strong small {
+    font-size: 14px !important;
+    letter-spacing: 0 !important;
+  }
+  .result-indicators span:last-child {
+    color: var(--v2-muted) !important;
+    font-size: 12px !important;
+  }
+  .vehicle-facts {
+    margin: 0;
+    width: 100%;
+    font:
+      500 13px/1.35 "Inter",
+      sans-serif;
+  }
+  .vehicle-facts div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: var(--border);
+    padding: 8px 0;
+    gap: 12px;
+  }
+  .vehicle-facts dt {
+    color: var(--v2-muted);
+  }
+  .vehicle-facts dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 600;
+  }
+  #resultCard .result-dashboard {
+    gap: 13px !important;
+    align-items: start !important;
+  }
+  #resultCard .result-dashboard > :is(section, article) {
+    padding: 16px !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  #resultCard .result-dashboard > .result-vehicle-card {
+    overflow: hidden !important;
+    justify-content: flex-start !important;
+    align-self: start !important;
+  }
+  #resultCard .result-vehicle-image-wrap {
+    height: auto !important;
+    aspect-ratio: 1.84 !important;
+    width: calc(100% + 32px) !important;
+    max-width: none !important;
+    margin: -16px -16px 3px !important;
+    border-radius: 0 !important;
+    background: var(--surface-2) !important;
+  }
+  #resultCard .result-vehicle-image-wrap img {
+    object-fit: cover !important;
+    filter: none !important;
+  }
+  #resultCard .result-vehicle-badge {
+    align-self: flex-start !important;
+    width: auto !important;
+    font-size: 11px !important;
+  }
+  #resultCard .result-vehicle-head {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #resultCard .result-vehicle-head strong {
+    font-size: 22px !important;
+  }
+  #resultCard .result-total-card > strong {
+    font-size: clamp(35px, 3.75vw, 62px) !important;
+    line-height: 1.05 !important;
+  }
+  #resultCard .result-total-card > span {
+    font-size: 16px !important;
+  }
+  #resultCard .result-total-card > small {
+    font-size: 12px !important;
+    color: var(--v2-muted) !important;
+  }
+  #resultCard .result-data-row {
+    padding: 9px 0 !important;
+    min-height: 0 !important;
+  }
+  #resultCard :is(.result-data-row, .result-info-grid > div) :is(span, strong) {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+  #resultCard .result-data-row-emphasis {
+    background: var(--tint) !important;
+    padding-inline: 9px !important;
+    border-radius: 7px !important;
+  }
+  #resultCard .result-info-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+  #resultCard .result-info-grid > div {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 9px 0 !important;
+    border-bottom: var(--border) !important;
+  }
+  .deals-v4 #filter-sheet input[type="range"] {
+    accent-color: var(--v2-sage);
+    padding: 0 !important;
+    border: 0 !important;
+    height: 17px !important;
+    min-height: 0 !important;
+    margin: -5px 0 2px !important;
+    cursor: pointer;
+  }
+  .deals-v4 #filter-sheet form {
+    gap: 12px !important;
+  }
+  #filter-sheet .sheet-heading {
+    padding-bottom: 10px !important;
+    border-bottom: var(--border) !important;
+  }
+  .deals-v4 #filter-sheet form label {
+    font-size: 13px !important;
+  }
+  #filter-sheet :is(input:not([type="range"]), select) {
+    height: 37px !important;
+    min-height: 0 !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+  }
+  #deal-grid .deal-body h2 {
+    font-size: 18px !important;
+  }
+  #deal-grid .deal-body .deal-specs {
+    font-size: 12px !important;
+  }
+  #deal-grid .deal-prices strong {
+    font-size: 14px !important;
+  }
+  #deal-grid .deal-saving strong {
+    font-size: 21px !important;
+  }
+  #deal-grid .pct {
+    font-size: 13px !important;
+    padding: 7px 10px !important;
+  }
+  #deal-view .deal-body > .deal-saving strong {
+    font-size: 34px !important;
+    letter-spacing: -0.035em !important;
+  }
+  #deal-view .deal-specs {
+    font-size: 14px !important;
+    gap: 12px 18px !important;
+  }
+  #deal-view .deal-specs svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+  #deal-view .deal-prices > div + div {
+    border-top: var(--border) !important;
+  }
+  #deal-view .deal-details h3 {
+    padding-bottom: 12px !important;
+    margin-bottom: 9px !important;
+    border-bottom: var(--border) !important;
+    letter-spacing: -0.025em !important;
+  }
+  #deal-view .deal-details .specification .deal-specs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    margin: 15px 0 !important;
+  }
+  #deal-view .thumbnails button {
+    border: 2px solid transparent !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+    background: var(--surface-2) !important;
+  }
+  #deal-view .thumbnails button[aria-pressed="true"] {
+    border-color: var(--v2-sage) !important;
+  }
+  #deal-view .thumbnails img {
+    display: block !important;
+  }
+  #deal-view .comparison meter {
+    height: 14px;
+  }
+  #deal-view .comparison meter::-webkit-meter-bar {
+    background: var(--v2-line);
+    border: none;
+  }
+  @media (max-width: 700px) {
+    #calcForm .vehicle-input-mode {
+      font-size: 12px !important;
+      gap: 4px !important;
+    }
+    .v2-home .home-pick .home-pick-body {
+      justify-content: center !important;
+    }
+    #resultCard .result-dashboard > .result-technical-card {
+      order: -1 !important;
+    }
+    #resultCard .result-dashboard > .result-total-card {
+      order: -2 !important;
+    }
+    #deal-view .deal-body > .deal-saving strong {
+      font-size: 28px !important;
+    }
+    #deal-view .deal-specs {
+      font-size: 12px !important;
+    }
+  }
+}
+@media (max-width: 700px) {
+  .v2-home .v2-editorial::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 48% 0;
+    pointer-events: none;
+    background: url(editorial-road.webp) 44% top/auto 340% no-repeat;
+    mask-image:
+      linear-gradient(90deg, transparent 8%, black),
+      linear-gradient(transparent, #000 46%, transparent 100%);
+    mask-composite: intersect;
+    opacity: 0.72;
+  }
+  .v2-editorial-copy {
+    position: relative;
+  }
+  .v2-guide-tiles a i {
+    border: 1px solid #f7f5ef70;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+  }
+  .v2-guide-tiles a:first-child strong:before {
+    content: "ΟΔΗΓΟΣ";
+    display: block;
+    letter-spacing: 0.18em;
+    font:
+      600 9px "Inter",
+      sans-serif;
+    margin-bottom: 7px;
+  }
+  .v2-guide-tiles a:first-child span {
+    display: none;
+  }
+  .v2-account-page .v2-account-list button {
+    padding: 12px 0;
+  }
+}
+@layer editorial {
+  #calcForm .vehicle-fields {
+    grid-auto-rows: max-content !important;
+    align-content: start !important;
+  }
+  #calcForm .vehicle-fields > .dropdown-card {
+    padding-block: 0 !important;
+    height: auto !important;
+    gap: 5px !important;
+  }
+  #calcForm .vehicle-fields > .dropdown-card label {
+    margin: 0 !important;
+  }
+  #calcForm .vehicle-fields .dropdown-control-row {
+    margin: 0 !important;
+  }
+  #deal-grid .deal-gallery img,
+  #deal-view .deal-gallery img {
+    background: var(--surface-2) !important;
+  }
+  #deal-view .deal-gallery img {
+    object-fit: contain !important;
+  }
+  #deal-view .deal-visual .thumbnails {
+    gap: 9px !important;
+    margin-top: 9px !important;
+  }
+  #deal-view .deal-visual .thumbnails button {
+    width: 18% !important;
+  }
+  #deal-view .deal-body > .deal-saving .pct {
+    font-size: 16px !important;
+    padding: 7px 13px !important;
+  }
+  #deal-grid .deal-v4-card,
+  .v2-home #deal-grid .home-pick {
+    border-color: color-mix(
+      in srgb,
+      var(--v2-line),
+      transparent 42%
+    ) !important;
+  }
+  #deal-chips button {
+    font-size: 13px !important;
+  }
+  #deal-chips button:hover,
+  #open-filters:hover {
+    border-color: var(--v2-sage) !important;
+  }
+  .deals-v4 #filter-sheet form {
+    gap: 10px !important;
+  }
+  .deals-v4 #filter-sheet form .sheet-heading h2 {
+    font-size: 20px !important;
+  }
+  .result-dashboard .result-technical-card {
+    display: flex !important;
+    align-items: center !important;
+  }
+  #resultCard .result-dashboard > .result-final-bar {
+    padding: 13px 18px !important;
+  }
+  #resultCard .result-dashboard > .result-total-card {
+    gap: 6px !important;
+  }
+  .auth-card .auth-form input:not([type="checkbox"]),
+  .tokens-panel .tokens-voucher input {
+    min-height: 42px !important;
+    border-radius: 9px !important;
+  }
+  .auth-card .auth-tabs {
+    border: 0 !important;
+    background: var(--v2-bg) !important;
+    padding: 4px !important;
+  }
+  .auth-card .auth-form label {
+    font-size: 13px !important;
+  }
+  .tokens-panel .tokens-overview {
+    padding: 10px 0 !important;
+  }
+  .auth-card .auth-primary,
+  .tokens-panel .tokens-redeem {
+    border-radius: 12px !important;
+    min-height: 43px !important;
+  }
+  @media (min-width: 1100px) {
+    #resultCard .result-dashboard.is-catalog {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.34fr) minmax(0, 1.16fr) !important;
+    }
+  }
+}
+@layer editorial {
+  #tokensMenu .token-package-choice {
+    min-height: 52px !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+  }
+  #tokensMenu .token-package-choice:has(input:checked) {
+    background: var(--tint) !important;
+    border-color: var(--v2-sage) !important;
+  }
+  #tokensMenu .token-package-choice input {
+    accent-color: var(--v2-sage);
+  }
+  #tokensMenu .tokens-purchase-panel,
+  #tokensMenu .token-launch-offer,
+  #tokensMenu .tokens-voucher {
+    border: none !important;
+    box-shadow: none !important;
+    padding-inline: 0 !important;
+  }
+  #tokensMenu .token-launch-offer {
+    padding-block: 6px !important;
+  }
+  #tokensMenu .token-package-selector legend {
+    font-size: 15px !important;
+  }
+  #tokensMenu .tokens-purchase-note {
+    font-size: 12px !important;
+    color: var(--v2-muted) !important;
+  }
+  .referral-dialog .referral-dialog-heading {
+    border-bottom: var(--border) !important;
+    padding-bottom: 12px !important;
+  }
+  .referral-dialog .referral-dialog-heading h2,
+  .auth-card h2 {
+    font:
+      650 23px/1.18 "Inter",
+      sans-serif !important;
+    letter-spacing: -0.035em !important;
+  }
+  .auth-card .auth-form input:focus,
+  .tokens-panel input:focus,
+  .option-picker input:focus {
+    outline: 2px solid var(--v2-sage) !important;
+    outline-offset: 1px !important;
+  }
+}
+
+@layer editorial {
+  /* Keep consent readable even when legacy dialog sheets have their own light defaults. */
+  :is(#emailPreferencesDialog, #signupForm) .marketing-consent-label {
+    display: flex !important;
+    gap: 10px !important;
+    align-items: flex-start !important;
+    padding: 12px !important;
+    border: var(--border) !important;
+    background: var(--v2-bg) !important;
+    color: var(--v2-ink) !important;
+    border-radius: 10px !important;
+  }
+  :is(#emailPreferencesDialog, #signupForm) .marketing-consent-label span {
+    color: inherit !important;
+    font:
+      450 13px/1.45 "Inter",
+      sans-serif !important;
+  }
+  .marketing-consent-label input[type="checkbox"] {
+    accent-color: var(--selected) !important;
+    flex: none !important;
+  }
+  #authModal .auth-form {
+    gap: 8px !important;
+  }
+  #authModal .auth-copy,
+  #authModal .auth-help {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    margin-block: 7px !important;
+    color: var(--v2-muted) !important;
+  }
+  #authModal .auth-form input:not([type="checkbox"]) {
+    margin-bottom: 4px !important;
+    height: 42px !important;
+  }
+  #authModal .auth-brand {
+    display: none !important;
+  }
+  #tokensMenu .tokens-overview {
+    flex-direction: row !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 10px 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  #tokensMenu .tokens-overview .tokens-balance-icon {
+    height: 32px !important;
+    width: 32px !important;
+    margin: 0 !important;
+  }
+  #tokensMenu .tokens-overview #tokensAvailable {
+    font-size: 24px !important;
+    margin: 0 !important;
+    color: var(--benefit) !important;
+  }
+  #tokensMenu .tokens-overview > span,
+  #tokensMenu .tokens-overview small {
+    font-size: 12px !important;
+    margin: 0 !important;
+  }
+  #tokensMenu .tokens-overview small {
+    margin-left: auto !important;
+  }
+  #tokensMenu .tokens-option {
+    min-height: 45px !important;
+    padding: 10px 0 !important;
+  }
+  #tokensMenu .tokens-purchase-panel {
+    margin: 0 !important;
+    padding-block: 4px !important;
+  }
+  #tokensMenu .token-launch-offer {
+    margin: 0 !important;
+  }
+  #tokensMenu .token-launch-offer p {
+    font-size: 12px !important;
+    margin-block: 3px !important;
+  }
+  #tokensMenu .token-package-selector {
+    gap: 6px !important;
+    margin-block: 8px !important;
+  }
+  #tokensMenu .tokens-purchase-note {
+    margin: 6px 0 !important;
+  }
+  #vehiclePreviewCard,
+  #vehiclePreviewCard .vehicle-summary-visual {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  #vehiclePreviewCard .hero-card {
+    transform: none !important;
+    height: clamp(154px, 13vw, 186px) !important;
+    min-height: 0 !important;
+  }
+  #vehiclePreviewCard #carImage {
+    object-fit: contain !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+  }
+  #vehiclePreviewCard .vehicle-image-identity {
+    min-height: 0 !important;
+  }
+  @media (max-width: 700px) {
+    #vehiclePreviewCard .vehicle-summary-visual {
+      display: grid !important;
+      grid-template-columns: 1.15fr 1fr !important;
+      align-items: center !important;
+      gap: 3px !important;
+      padding: 5px !important;
+    }
+    #vehiclePreviewCard .vehicle-image-identity {
+      display: flex !important;
+      position: static !important;
+      align-items: center !important;
+      padding: 0 !important;
+      width: auto !important;
+      margin: 0 !important;
+    }
+    #vehiclePreviewCard .hero-card {
+      height: 105px !important;
+      position: relative !important;
+      inset: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+    }
+    #vehiclePreviewCard #carImage {
+      position: static !important;
+      transform: none !important;
+    }
+    #vehiclePreviewCard .vehicle-summary-identity-copy {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      min-width: 0 !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 4px !important;
+    }
+    #vehiclePreviewCard .vehicle-summary-identity-copy span {
+      flex: none !important;
+      height: auto !important;
+      padding: 0 !important;
+      max-width: 100% !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+      position: static !important;
+      font-size: 14px !important;
+      line-height: 1.3 !important;
+    }
+    #vehiclePreviewCard .vehicle-summary-identity-copy #vehicleImageEdition {
+      padding: 0 !important;
+      flex-basis: auto !important;
+      height: auto !important;
+      width: 100% !important;
+      font-size: 12px !important;
+    }
+    #vehiclePreviewCard .vehicle-summary-metrics {
+      padding-block: 7px !important;
+      min-height: 0 !important;
+    }
+    #vehiclePreviewCard .vehicle-identity-logo-wrap {
+      width: 25px !important;
+      height: 25px !important;
+    }
+  }
+}
+@layer editorial {
+  #tokensMenu .tokens-overview > * {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+  #tokensMenu
+    .tokens-panel:has(#tokensPurchasePanel:not([hidden]))
+    .tokens-overview {
+    padding-block: 4px !important;
+  }
+  #tokensMenu
+    .tokens-panel:has(#tokensPurchasePanel:not([hidden]))
+    #tokensTitle {
+    margin: 0 0 6px !important;
+  }
+  #tokensMenu
+    .tokens-panel:has(#tokensPurchasePanel:not([hidden]))
+    .tokens-option {
+    min-height: 40px !important;
+    padding-block: 6px !important;
+  }
+}
+/* The registration fields and action row must not inherit the legacy five-column rail. */
+@layer editorial {
+  #calcForm .registration-strip:not(.cart-progress-hidden) {
+    display: block !important;
+    width: 100% !important;
+  }
+  #calcForm
+    .registration-strip
+    :is(.registration-fields, .registration-secondary-fields) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 20px !important;
+    width: 100% !important;
+    align-items: end !important;
+  }
+  #calcForm .registration-strip .field-block {
+    grid-area: auto !important;
+    order: initial !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #calcForm .registration-strip .field-block:has(#firstReg),
+  #calcForm .registration-strip #manualLtpfRow {
+    grid-column: 1/-1 !important;
+  }
+  #calcForm .registration-strip .field-block:has(#firstReg) {
+    order: -1 !important;
+  }
+  #calcForm .registration-strip #manualLtpfRow {
+    order: -2 !important;
+  }
+  #calcForm .registration-strip :is(input:not([type="hidden"]), select) {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 44px !important;
+    min-height: 0 !important;
+    padding: 0 10px !important;
+    font-size: 14px !important;
+  }
+  #calcForm #firstRegCatalogFields {
+    grid-template-columns: minmax(56px, 1fr) minmax(118px, 2fr) minmax(
+        68px,
+        1fr
+      ) !important;
+    gap: 7px !important;
+  }
+  #calcForm .registration-strip .actions {
+    width: 100% !important;
+    max-width: none !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    margin: 20px 0 0 !important;
+    padding: 0 !important;
+    gap: 14px !important;
+  }
+  #calcForm .registration-strip .actions #calcBtn {
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 12px !important;
+    height: auto !important;
+  }
+  #calcForm #calcBtn .calc-button-label::after {
+    content: none !important;
+  }
+  #calcForm #calcBtn .button-arrow {
+    background: none !important;
+    box-shadow: none !important;
+  }
+  #calcForm .registration-strip #resetBtn {
+    height: auto !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+  }
+  #calcForm .registration-strip :is(input,select,button) {
+    scroll-margin-block: 96px;
+  }
+  #calcForm #calcBtn .calc-button-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  #calcForm #calcBtn .calc-button-label {
+    display: inline-flex !important;
+    width: auto !important;
+  }
+  @media (max-width: 700px) {
+    #calcForm .registration-strip .registration-secondary-fields {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    #calcForm .registration-strip .registration-fields {
+      gap: 12px 10px !important;
+    }
+    #calcForm .registration-strip #categoryRow,
+    #calcForm .registration-strip .field-block:has(#importDate) {
+      grid-column: 1/-1 !important;
+    }
   }
 }
