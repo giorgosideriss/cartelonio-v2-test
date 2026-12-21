@@ -228,6 +228,16 @@ function setBrandLogoElement(element, brand) {
     element.classList.toggle('has-logo', Boolean(source));
   }
 }
+// Brand artwork is optional and some manufacturers use third-party hosts.
+function updateBrandImageVisibility(event) {
+  const image=event.target;
+  if (image instanceof HTMLImageElement && image.hasAttribute("data-brand-logo")) {
+    image.classList.toggle("brand-image-unavailable",event.type==="error");
+  }
+}
+document.addEventListener("error",updateBrandImageVisibility,true);
+document.addEventListener("load",updateBrandImageVisibility,true);
+
 function refreshBrandLogos() {
   document.querySelectorAll('[data-brand-logo]').forEach(element => {
     setBrandLogoElement(element, element.dataset.brandLogo);
@@ -451,7 +461,7 @@ function revealCalculatedVehicleResult() {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     const resultCard = document.getElementById("resultCard");
     if (!resultCard) return;
-    const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
+    const headerHeight = document.querySelector(".v2-nav")?.getBoundingClientRect().height || 0;
     const top = Math.max(0, resultCard.getBoundingClientRect().top + window.scrollY - headerHeight - 16);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({top, behavior: reduceMotion ? "instant" : "smooth"});
@@ -1138,6 +1148,13 @@ function renderDetailedCalculationBreakdown(serverBreakdown, ctx){
 function formatResultYears(value) {
   return value != null && Number.isFinite(Number(value)) ? Number(value).toFixed(2) : "—";
 }
+function resultVehicleFacts(category,powertrain,km,firstDate) {
+  return `<dl class="vehicle-facts">${[
+    ["Πρώτη άδεια",firstDate], ["Χιλιόμετρα",km==="—"?km:km+" km"],
+    ["Αμάξωμα",category], ["Κίνηση",powertrain]
+  ].map(([label,value])=>`<div><dt>${label}</dt><dd>${escapeResultHtml(value)}</dd></div>`).join("")}</dl>`;
+}
+
 function renderCalculationDashboard(ctx) {
   const {r,v,isManual,vehicleResultCard,ltpfLabel,provenanceNote,firstRegistration,importDate,mileageRaw,technicalCategory,technicalEuro,technicalPowertrain,co2Display,mileageDisplay,envFee,eur,pct,esc,dateEl,calculationBreakdown}=ctx;
   return `
@@ -1145,7 +1162,7 @@ function renderCalculationDashboard(ctx) {
        ${vehicleResultCard}
        <section class="result-total-card">
          <span>Συνολικό Τέλος Ταξινόμησης</span>
-         <strong>€${eur(r.totalTax)}</strong>
+         <strong>${eur(r.totalTax)} €</strong>
          <small>Εκτιμώμενο ποσό με βάση ${window.CartelonioPriceSource.isGerman(v)?"γερμανικές τιμές αναφοράς και τα διαθέσιμα στοιχεία":isManual?"τα δηλωμένα στοιχεία":"τα στοιχεία καταλόγου"}</small>
        </section>
        <section class="result-breakdown-card">
@@ -1174,16 +1191,14 @@ function renderCalculationDashboard(ctx) {
            <div><span>Διανυθέντα χιλιόμετρα</span><strong>${mileageDisplay} km</strong></div>
            <div><span>Ηλικία οχήματος</span><strong>${r.exactMonths??"—"} μήνες (${formatResultYears(r.exactYears)} έτη)</strong></div>
            <div><span>Κατηγορία αμαξώματος</span><strong>${esc(technicalCategory)}</strong></div>
-           <div><span>Συντελεστής απομείωσης</span><strong>${pct(r.totalDep)}</strong></div>
+           <div><span>Πηγή στοιχείων</span><strong>${isManual?"Χειροκίνητη εισαγωγή":"Κατάλογος Cartelonio"}</strong></div>
+           ${isManual?"<div><span>Τύπος κίνησης</span><strong>"+esc(technicalPowertrain)+"</strong></div>":""}
          </div>
        </section>
        <section class="result-info-card result-technical-card">
-         <div class="result-section-title"><span class="result-section-icon">◉</span><strong>Περιβαλλοντικά & τεχνικά στοιχεία</strong></div>
-         <div class="result-info-grid">
-           <div><span>Εκπομπές CO₂</span><strong>${co2Display} g/km</strong></div>
-           <div><span>Κατηγορία Euro</span><strong>${esc(technicalEuro)}</strong></div>
-           <div><span>Τύπος κίνησης</span><strong>${esc(technicalPowertrain)}</strong></div>
-           <div><span>Πηγή στοιχείων</span><strong>${isManual?"Χειροκίνητη εισαγωγή":"Κατάλογος Cartelonio"}</strong></div>
+         <div class="result-indicators">
+           <div><span>Εκπομπές CO₂</span><strong>${co2Display}${co2Display==="—"?"":" <small>g/km</small>"}</strong><span>${esc(technicalEuro)}</span></div>
+           <div><span>Απομείωση</span><strong>${r.totalDep==null?"—":pct(r.totalDep)}</strong><span>${r.exactMonths==null?"":esc(r.exactMonths)+" μήνες"}</span></div>
          </div>
        </section>
        <p class="result-provenance-note">ⓘ ${esc(provenanceNote)}</p>
@@ -1450,7 +1465,7 @@ async function submitCalculation(snapshot,previewRevisionAtStart,unlock=false){
    const technicalCategory=technicalLabel("category",v.body_type);
    const technicalEuro=technicalLabel("euroClass",v.euro_class)+(v.input_provenance?.euroResolution?.isEstimate?" (εκτίμηση)":"");
    const technicalPowertrain=technicalLabel("powertrain",v.powertrain);
-   const co2Display=Number(v.co2).toLocaleString("el-GR");
+   const co2Display=v.co2==null?"—":Number(v.co2).toLocaleString("el-GR");
    const mileageDisplay=Number(mileageRaw).toLocaleString("el-GR");
    const envFee=Number(r.environmentalFee||0);
    const identity={
@@ -1459,7 +1474,7 @@ async function submitCalculation(snapshot,previewRevisionAtStart,unlock=false){
      model:v.model||selection.model,
      editionName:v.edition||selection.edition
    };
-   const vehicleResultCard=isManual?"":renderResultVehicleCard(identity,snapshot.imageSrc);
+   const vehicleResultCard=isManual?"":renderResultVehicleCard(identity,snapshot.imageSrc,{details:resultVehicleFacts(technicalCategory,technicalPowertrain,mileageDisplay,dateEl(firstRegistration))});
    document.getElementById("results").innerHTML=renderCalculationDashboard({r,v,isManual,vehicleResultCard,ltpfLabel,provenanceNote,firstRegistration,importDate,mileageRaw,technicalCategory,technicalEuro,technicalPowertrain,co2Display,mileageDisplay,envFee,eur,pct,esc,dateEl,calculationBreakdown:payload.calculationBreakdown});
    initResultBreakdownTabs();
    portalTrack("complete");
@@ -1805,6 +1820,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("resetBtn").addEventListener("click", () => {
     document.getElementById("calcForm").reset();
+    if (brandSelect) {
+      brandSelect.value = "";
+      setBrandUI("Επιλέξτε μάρκα");
+      brandSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    }
     currentBasePrice = 0;
     currentExtras = [];
     selectedExtras.clear();
@@ -1991,7 +2011,12 @@ async function showRandomAboutCar(){
     btn.addEventListener("click", closeOnboarding);
   });
 
-  document.body.classList.add("cartelonio-onboarding-open");
+  if (document.body.classList.contains("v2-account")) {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden","true");
+  } else {
+    document.body.classList.add("cartelonio-onboarding-open");
+  }
 })();
 
 
@@ -2861,7 +2886,7 @@ function renderHistoryDashboard(record) {
  const co2Display=v.co2==null?"—":historyNumber(v.co2),mileageDisplay=record.mileage==null?"—":historyNumber(record.mileage),envFee=r.environmentalFee;
  const logo=getBrandLogo(record.brand)?cartelonioPublicAssetUrl(getBrandLogo(record.brand)):"";
  const edition=cleanEditionDisplayName(record.edition,record.brand,record.model);
- const vehicleResultCard=isManual?"":`<article class="result-vehicle-card"><div class="result-vehicle-badge">${record.is_example?"Παράδειγμα υπολογισμού":"Αποθηκευμένος υπολογισμός"}</div><div class="result-vehicle-head">${logo?`<img class="result-vehicle-logo" data-brand-logo="${esc(record.brand)}" src="${esc(logo)}" alt="">`:""}<div><strong>${esc([record.brand,record.model].filter(Boolean).join(" "))}</strong><span>${esc(edition)}${record.year?` · ${esc(record.year)}`:""}</span></div></div><div class="result-vehicle-image-wrap"><img class="history-result-car-image" alt="${esc([record.brand,record.model].filter(Boolean).join(" "))}" hidden></div></article>`;
+ const vehicleResultCard=isManual?"":`<article class="result-vehicle-card"><div class="result-vehicle-badge">${record.is_example?"Παράδειγμα υπολογισμού":"Αποθηκευμένος υπολογισμός"}</div><div class="result-vehicle-head">${logo?`<img class="result-vehicle-logo" data-brand-logo="${esc(record.brand)}" src="${esc(logo)}" alt="">`:""}<div><strong>${esc([record.brand,record.model].filter(Boolean).join(" "))}</strong><span>${esc(edition)}${record.year?` · ${esc(record.year)}`:""}</span></div></div><div class="result-vehicle-image-wrap"><img class="history-result-car-image" alt="${esc([record.brand,record.model].filter(Boolean).join(" "))}" hidden></div>${resultVehicleFacts(technicalCategory,technicalPowertrain,mileageDisplay,dateEl(firstRegistration))}</article>`;
  const breakdown=record.calculation_breakdown||record.calculationBreakdown||stored.calculationBreakdown||stored.calculation_breakdown;
  return renderCalculationDashboard({r,v,isManual,vehicleResultCard,ltpfLabel:window.CartelonioPriceSource.label(v,"Αποθηκευμένη ΛΤΠΦ"),provenanceNote:window.CartelonioPriceSource.isReference(v)?window.CartelonioPriceSource.note(v):record.is_example?"Τυχαίο παράδειγμα με στοιχεία καταλόγου και ενδεικτική πρώτη άδεια/χιλιόμετρα. Δεν χρεώθηκαν tokens.":"Στοιχεία και ποσά από τον αποθηκευμένο υπολογισμό.",firstRegistration,importDate,mileageRaw,technicalCategory,technicalEuro,technicalPowertrain,co2Display,mileageDisplay,envFee,eur,pct,esc,dateEl,calculationBreakdown:breakdown?unpack(breakdown):null});
 }
@@ -2922,6 +2947,7 @@ async function loadHistory(reset=false){
    if(data.length<batchSize)break;
   }
   historyRecords=rows;historyRenderList();
+  document.dispatchEvent(new Event('cartelonio:history-loaded'));
  }catch(error){console.warn('History loading failed:',error);historyStatus('Δεν ήταν δυνατή η φόρτωση του ιστορικού.');}
  finally{historyBusy=false;more.disabled=false;}
 }
@@ -3004,10 +3030,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape' && !historyE
     document.body.classList.remove('welcome5-open');
   }
   window.addEventListener('cartelonio:onboarding-finished', () => {
-    if (shown || previouslyShown() || pending !== null) return;
+    if (shown || previouslyShown() || pending !== null || document.body.classList.contains("v2-account")) return;
     pending = setTimeout(() => {
       pending = null;
-      if (shown || previouslyShown()) return;
+      if (shown || previouslyShown() || document.querySelector('#authModal:not([hidden]), #tokensMenu:not([hidden]), dialog[open]')) return;
       if (document.getElementById('cartelonioOnboarding')?.classList.contains('is-open')) return;
       markShown();
       modal.hidden = false;
@@ -3498,7 +3524,7 @@ function openEmailPreferences() {
     refreshBrandLogos();
     if(button){button.setAttribute('aria-checked',String(theme==='light'));button.title=theme==='light'?'Αλλαγή σε Dark':'Αλλαγή σε Light';}
     const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content=theme==='dark'?'#0c110e':'#f2f1ec';
+    if(meta)meta.content=theme==='dark'?'#2b2d31':'#f7f5ef';
   }
   apply(choice||systemTheme(),false);
   if(button)button.addEventListener('click',function(){
