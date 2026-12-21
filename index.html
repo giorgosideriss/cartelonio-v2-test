@@ -99,8 +99,8 @@
 
 <link rel="stylesheet" href="price-source.css?v=2.0">
 <link rel="stylesheet" href="listing-match.css?v=2.0">
-<link rel="stylesheet" href="./growth-home.css?v=2.0.2">
-<link rel="stylesheet" href="./appearance.css?v=2.0.2">
+<link rel="stylesheet" href="./growth-home.css?v=2.0.3">
+<link rel="stylesheet" href="./appearance.css?v=2.0.3">
 </head>
 <body>
 <header class="site-header">
@@ -261,7 +261,7 @@
       Υπολογισμός τέλους ταξινόμησης μεταχειρισμένου αυτοκινήτου στην Ελλάδα.
       Επίλεξε από τον κατάλογο, συμπλήρωσε χειροκίνητα ή επικόλλησε μια αγγελία
       και δες την εκτίμηση με αναλυτική παρουσίαση.
-    </p><p class="v2-hero-caption">Από την επιλογή του αυτοκινήτου μέχρι την εκτίμηση του τέλους ταξινόμησης.</p></div><figure class="v2-hero-visual"><img src="guide-hero-car.webp?v=2.0.2" alt="" width="515" height="229"></figure>
+    </p><p class="v2-hero-caption">Από την επιλογή του αυτοκινήτου μέχρι την εκτίμηση του τέλους ταξινόμησης.</p></div><figure class="v2-hero-visual"><img src="guide-hero-car.webp?v=2.0.3" alt="" width="515" height="229"></figure>
 </section>
 
 <!-- HERO / INTEGRATED CONFIGURATOR -->
@@ -672,7 +672,7 @@
 <footer class="legal">
 <strong>cartelonio</strong>
 <p>Έχει καταβληθεί κάθε προσπάθεια για την ορθότητα των πληροφοριών. Η ιστοσελίδα δεν αναλαμβάνει νομική ευθύνη για τυχόν σφάλματα, παραλείψεις ή ανακριβείς πληροφορίες.</p>
-<span>Cartelonio 2026</span>
+<span>Cartelonio 2026</span><button class="cookie-settings-button" id="cookieSettingsButton" type="button" hidden>Ρυθμίσεις cookies</button>
 </footer>
 </main>
 
@@ -815,7 +815,7 @@
     <button class="cookie-choice cookie-accept" id="cookieAccept" type="button">Αποδοχή</button>
   </div>
 </section>
-<button class="cookie-settings-button" id="cookieSettingsButton" type="button" hidden>Ρυθμίσεις cookies</button>
+
 <script src="supabase-client.min.js?v=30260922-secure-production-v10"></script>
 <dialog id="examplesDialog" class="examples-window" aria-labelledby="examplesTitle"><section class="history-dialog"><header class="history-header"><div><span class="history-kicker">CARTELONIO · ΠΑΡΑΔΕΙΓΜΑΤΑ</span><h2 id="examplesTitle">Παραδείγματα</h2><p>5 νέοι τυχαίοι υπολογισμοί κάθε φορά · Χωρίς χρήση tokens</p></div><button type="button" id="examplesClose" class="history-close" aria-label="Κλείσιμο παραδειγμάτων">×</button></header><div class="history-content"><p id="examplesMessage" class="history-message" role="status" aria-live="polite"></p><div id="examplesList" class="history-list"></div><button type="button" id="examplesRetry" class="history-more" hidden>Δοκίμασε ξανά</button></div></section></dialog>
 <dialog id="referralDialog" class="referral-dialog" aria-labelledby="referralTitle">
@@ -912,5 +912,5 @@
   window.addEventListener('scroll', dismissOnScroll, { passive: true });
 })();
 </script>
-<script src="./growth-deals.js?v=20261209-card" defer></script><nav class="v2-bottom-nav" aria-label="Γρήγορη πλοήγηση"><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg>Αρχική</a><a href="#calcForm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg>Υπολογιστής</a><a href="./efkairies/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 2-6h14l2 6v4H3zM5 15h14M7 19v2m10-2v2"/></svg>Ευκαιρίες</a><button type="button" onclick="document.getElementById('accountButton').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/></svg>Λογαριασμός</button></nav></body>
+<script src="./growth-deals.js?v=20261209-card" defer></script><nav class="v2-bottom-nav" aria-label="Γρήγορη πλοήγηση"><a href="#" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg>Αρχική</a><a href="#calcForm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg>Υπολογιστής</a><a href="./efkairies/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 2-6h14l2 6v4H3zM5 15h14M7 19v2m10-2v2"/></svg>Ευκαιρίες</a><button type="button" onclick="document.getElementById('accountButton').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/></svg>Λογαριασμός</button></nav><script>document.querySelectorAll('.v2-bottom-nav a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".v2-bottom-nav [aria-current]").forEach(b=>b.removeAttribute("aria-current"));a.setAttribute("aria-current","location")}));</script></body>
 </html>
