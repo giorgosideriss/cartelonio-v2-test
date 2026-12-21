@@ -99,7 +99,7 @@
 <link rel="stylesheet" href="price-source.css?v=20261028-portal-v4">
 <link rel="stylesheet" href="listing-match.css?v=20261127-listing-details-only">
 <link rel="stylesheet" href="./growth-home.css?v=20261209-card">
-<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="./editorial.css?v=2.2.0"><script defer src="./editorial.js?v=2.1.0"></script></head>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="./editorial.css?v=3.0"><script defer src="./editorial.js?v=3.0"></script></head>
 <body class="v2-account">
 <header class="site-header">
 <div class="shell header-inner">
@@ -130,7 +130,7 @@
 <a class="examples-button examples-page-link menu-mobile-only" href="./calculator.html"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span>Υπολογιστής</span></a>
 <div class="menu-group menu-mobile-only">Ανακάλυψε</div>
 <a class="examples-button examples-page-link menu-picks" href="./efkairies/"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 7 7 4-4 7 7m-6 0h6v-6"/></svg></span><span class="menu-picks-copy">Ευκαιρίες εισαγωγής<small>Cartelonio Picks</small></span></a>
-<a class="examples-button examples-page-link " href="./ektelonismos/"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 2-5h10l2 5M5 17v2m14-2v2"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M7 14h1m8 0h1"/></svg></span><span>Μάρκες &amp; μοντέλα</span></a>
+<a class="examples-button examples-page-link " href="https://cartelonio.gr/ektelonismos/"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 2-5h10l2 5M5 17v2m14-2v2"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M7 14h1m8 0h1"/></svg></span><span>Μάρκες &amp; μοντέλα</span></a>
 <button type="button" class="examples-button" id="openExamplesBtn" aria-haspopup="dialog" aria-controls="examplesDialog" title="Παραδείγματα υπολογισμών"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span>Παραδείγματα</span></button>
 <a class="examples-button examples-page-link" href="./paradeigmata.html"><span class="examples-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-3m4 3V9m4 7v-5"/></svg></span><span>Αναλυτικά παραδείγματα</span></a>
 <div class="menu-group menu-mobile-only">Υποστήριξη</div>
@@ -251,7 +251,27 @@
  </section>
 </div>
 
-<main class="shell page"><section class="v2-account-page"><span class="v2-kicker">CARTELONIO / ACCOUNT</span><h1>Ο λογαριασμός σου</h1><p>Οι υπολογισμοί, τα tokens και οι ρυθμίσεις σου.</p><div class="v2-account-balance"><small>Διαθέσιμοι υπολογισμοί</small><strong id="v2-balance">—</strong><button data-v2-action="tokenBadge" class="v2-primary">Tokens και πακέτα</button></div><div class="v2-account-list"><button data-v2-action="accountButton">Σύνδεση / Προφίλ <span>›</span></button><button data-v2-action="openHistoryBtn">Ιστορικό υπολογισμών <span>›</span></button><button data-v2-action="accountReferralBtn">Προσκάλεσε φίλους <span>›</span></button><button data-v2-action="accountEmailPreferencesBtn">Ρυθμίσεις email <span>›</span></button><button data-v2-action="cookieSettingsButton">Ρυθμίσεις cookies <span>›</span></button></div></section>
+<main class="shell page"><section class="v2-account-page">
+  <aside>
+    <button data-v2-action="accountButton" class="identity"><b id="initials">◎</b><span><strong id="member-name">Σύνδεση / Εγγραφή</strong><small id="member-email"></small></span>›</button>
+    <div class="v2-account-list">
+      <button data-v2-action="openHistoryBtn" data-icon="clock">Ιστορικό υπολογισμών</button>
+      <button data-v2-action="tokenBadge" data-icon="layers">Πακέτα &amp; αγορές</button>
+      <button data-v2-action="accountReferralBtn" data-icon="user">Προσκάλεσε φίλους</button>
+      <button data-v2-action="accountButton" data-icon="settings">Προφίλ &amp; ρυθμίσεις</button>
+      <button data-v2-action="appearanceToggle" data-icon="moon">Προτιμήσεις εμφάνισης</button>
+      <button data-v2-action="accountEmailPreferencesBtn" data-icon="mail">Ειδοποιήσεις email</button>
+      <button data-v2-action="cookieSettingsButton" data-icon="check">Ρυθμίσεις cookies</button>
+      <button id="member-out" data-v2-action="logoutBtn" data-icon="exit" hidden>Αποσύνδεση</button>
+    </div>
+  </aside>
+  <header><h1>Ο λογαριασμός σου</h1><p>Οι υπολογισμοί, τα tokens και οι ρυθμίσεις σου.</p></header>
+  <div class="metrics"><div class="balance" data-icon="layers"><div>Διαθέσιμα tokens<strong id="v2-balance">—</strong></div><button data-v2-action="tokenBadge" class="v2-primary">Αγορά tokens →</button></div>
+  <div data-icon="clock">Χρησιμοποιημένα tokens<strong id="used-total">—</strong></div>
+  <div data-icon="user">Επιτυχείς παραπομπές<strong id="invite-total">—</strong></div></div>
+  <div class="recent"><button data-v2-action="openHistoryBtn">Όλο το ιστορικό →</button><h2>Πρόσφατο ιστορικό</h2><div id="recent-list"></div></div>
+  <div class="invite"><h2>Προσκάλεσε φίλους</h2><p>Μοιράσου τον προσωπικό σου σύνδεσμο πρόσκλησης.</p><button class="v2-primary" data-v2-action="accountReferralBtn">Παραπομπές →</button></div>
+</section>
 <section class="intro-block"><span class="intro-kicker">ΕΡΓΑΛΕΙΑ / ΥΠΟΛΟΓΙΣΤΗΣ</span><h1>Τέλος ταξινόμησης</h1><p>Επίλεξε το όχημα και συμπλήρωσε τα στοιχεία ταξινόμησης.</p></section>
 
 <!-- HERO / INTEGRATED CONFIGURATOR -->
@@ -657,9 +677,9 @@
         <div class="compact-database" aria-label="Βάση δεδομένων Cartelonio">
           <div id="onboardingBrandAmbient" hidden aria-hidden="true"></div>
           <div class="compact-stats">
-            <div><strong>50</strong><span>Μάρκες</span></div>
-            <div><strong>900+</strong><span>Μοντέλα</span></div>
-            <div><strong>50.000+</strong><span>Εκδόσεις εξοπλισμού</span></div>
+            <div><strong>40</strong><span>Μάρκες</span></div>
+            <div><strong>780</strong><span>Μοντέλα</span></div>
+            <div><strong>42.440</strong><span>Εκδόσεις εξοπλισμού</span></div>
           </div>
           <p class="compact-data-detail">Τιμές προ φόρων <span>·</span> CO₂ &amp; Euro <span>·</span> Αμάξωμα &amp; κίνηση <span>·</span> Διαθέσιμα extras</p>
         </div>
@@ -797,7 +817,7 @@
 </dialog>
 <script src="euro-policy.js?v=20261027-euro-v1"></script>
 <script src="price-source.js?v=20261028-single-popup-v5"></script>
-<script src="script.js?v=20261209-v32"></script>
+<script src="script.js?v=3.0"></script>
 <div id="listingProgress" class="listing-progress" data-phase="reading" hidden>
   <div class="listing-progress-card">
     <h2 class="listing-progress-title">Επικόλληση αγγελίας</h2>
@@ -862,5 +882,5 @@
   window.addEventListener('scroll', dismissOnScroll, { passive: true });
 })();
 </script>
-<script defer src="./deal-country.js?v=1"></script><script defer src="./growth-deals.js?v=country1"></script></body>
+<script defer src="./deal-country.js?v=1"></script><script defer src="./growth-deals.js?v=3.0"></script></body>
 </html>

@@ -1,11 +1,2676 @@
 /* Shared editorial design system. Legacy interactive controls retain their DOM contracts. */
-:root,html[data-appearance=light]{--v2-bg:#F7F5EF;--v2-ink:#2B2D31;--v2-surface:#fffdf8;--v2-muted:#62655f;--v2-line:#dcdcd3;--v2-sage:#9CAF88;--v2-red:#EB412C;--bg:var(--v2-bg);--ink:var(--v2-ink);--card:var(--v2-surface);--surface:var(--v2-surface);--surface-2:#eeeee6;--muted:var(--v2-muted);--line:var(--v2-line);--accent:#526746;--accent-deep:#526746;--shadow:none;color-scheme:light}
-html[data-appearance=dark]{--v2-bg:#2B2D31;--v2-ink:#F7F5EF;--v2-surface:#34363a;--v2-muted:#c2c3bd;--v2-line:#505258;--surface-2:#3b3d40;--accent:#9CAF88;--accent-deep:#9CAF88;color-scheme:dark}
-html body{background:var(--v2-bg)!important;color:var(--v2-ink)!important;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;letter-spacing:normal;min-width:0;margin:0}*{box-sizing:border-box} [hidden]{display:none!important}a{color:inherit}button,input,select,textarea{font-family:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--v2-sage);outline-offset:3px}.v2-nav{position:sticky;top:0;z-index:120;background:var(--v2-bg);border-bottom:1px solid var(--v2-line)}.v2-nav-inner{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 28px;height:68px}.v2-logo{display:flex;align-items:center}.v2-logo img{width:132px;height:auto;display:block}html[data-appearance=dark] .v2-logo img{filter:brightness(0) invert(1)}.v2-desktop-links,.v2-nav-tools{display:flex;align-items:center;gap:8px}.v2-desktop-links a,.v2-bottom a{display:flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:550;color:var(--v2-muted);padding:10px 13px;border-radius:8px;white-space:nowrap}.v2-desktop-links a[aria-current],.v2-bottom a[aria-current]{color:var(--v2-ink);background:color-mix(in srgb,var(--v2-sage) 30%,transparent)}.v2-nav svg,.v2-bottom svg{width:21px;height:21px;flex:none}.v2-nav-tools button{display:grid;place-items:center;background:transparent;border:1px solid var(--v2-line);color:var(--v2-ink);border-radius:9px;width:38px;height:38px;cursor:pointer}.v2-more{position:absolute;right:max(20px,calc((100% - 1184px)/2));top:62px;background:var(--v2-surface);border:1px solid var(--v2-line);border-radius:12px;padding:8px;min-width:220px;box-shadow:0 12px 32px #0002}.v2-more a{display:block;padding:12px;text-decoration:none;font-size:14px}.v2-more a:hover{background:var(--surface-2)}.v2-bottom{display:none}.v2-home-main,.growth-page,.v2-calculator main.shell,.v2-account main.shell{width:min(1184px,calc(100% - 56px))!important;margin:0 auto!important;max-width:none!important}.v2-editorial{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px 0 30px}.v2-editorial:has(.v2-feature[hidden]){grid-template-columns:1fr}.v2-editorial-copy{max-width:620px}.v2-kicker,.v2-home .seo-eyebrow,.deals-intro .kicker{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--accent);display:block}.v2-editorial h1{font-size:clamp(34px,4.4vw,62px);line-height:1.04;letter-spacing:-.055em;font-weight:650;margin:14px 0 16px;color:var(--v2-ink)}.v2-editorial p{font-size:16px;line-height:1.6;color:var(--v2-muted);max-width:480px;margin:0 0 24px}.v2-hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.v2-primary,.v2-secondary{display:inline-flex;align-items:center;justify-content:center;gap:18px;text-decoration:none;font-size:14px;font-weight:650;border:0;cursor:pointer}.v2-primary{background:var(--v2-red);color:#191a1d;padding:13px 18px;border-radius:8px}.v2-secondary{color:var(--v2-ink)}.v2-feature{position:relative;display:block;overflow:hidden;border-radius:12px;min-width:0;aspect-ratio:16/10;color:#fff;text-decoration:none;background:var(--v2-surface)}.v2-feature img{width:100%;height:100%;object-fit:cover;display:block}.v2-feature>div{position:absolute;inset:auto 0 0;padding:34px 20px 18px;background:linear-gradient(transparent,#000b);display:grid;gap:5px}.v2-feature small{font-size:10px;letter-spacing:.12em}.v2-feature strong{font-size:20px;line-height:1.2}.v2-feature span{font-size:13px}.v2-stats{display:flex;border-block:1px solid var(--v2-line);padding:18px 0;gap:0;margin:0 0 32px}.v2-stats>div{flex:1;display:flex;align-items:baseline;justify-content:center;gap:10px;border-right:1px solid var(--v2-line)}.v2-stats>div:last-child{border:0}.v2-stats strong{font-size:24px;font-weight:650;letter-spacing:-.04em}.v2-stats small{font-size:13px;color:var(--v2-muted)}.v2-home .growth-home{margin:0;padding:0;border:0;background:none;box-shadow:none}.v2-home .growth-home h2,.v2-home .seo-guide h2{font-size:27px;letter-spacing:-.035em;font-weight:650;margin:8px 0 18px}.v2-home .growth-home #deal-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.v2-home .home-pick,.deals-v4 .deal-v4-card{padding:0!important;border:1px solid var(--v2-line)!important;border-radius:12px!important;background:var(--v2-surface)!important;box-shadow:none!important}.v2-home .home-pick-media,.deals-v4 .deal-media{border-radius:11px 11px 0 0!important}.v2-home .home-pick-body{padding:14px!important}.v2-home .home-pick h3,.deals-v4 .deal-body h2{font-size:17px!important;line-height:1.3!important;font-weight:650!important;color:var(--v2-ink)!important}.v2-home .home-pick-action,.deals-v4 .deal-action{background:var(--v2-sage)!important;color:#2B2D31!important;border:0!important;border-radius:8px!important;box-shadow:none!important}.v2-home .home-pick-saving,.deals-v4 .deal-saving{background:color-mix(in srgb,var(--v2-sage) 22%,var(--v2-surface))!important;color:var(--v2-ink)!important}.v2-home .seo-guide{margin:40px 0}.v2-home .seo-guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.v2-home .seo-guide-card{border-top:1px solid var(--v2-line);padding:18px 0}.v2-footer{max-width:1184px;margin:36px auto;padding:20px 28px;color:var(--v2-muted);font-size:13px}.v2-calculator .site-header,.v2-account .site-header{position:static!important;height:0!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important}.v2-calculator .site-header .brand-mark,.v2-account .site-header .brand-mark,.v2-calculator .site-header .appearance-control,.v2-account .site-header .appearance-control,.v2-calculator #headerNavigation,.v2-account #headerNavigation,.v2-calculator #mobileMenuToggle,.v2-account #mobileMenuToggle,.v2-calculator .site-version-label,.v2-account .site-version-label{display:none!important}.v2-calculator .intro-block{padding:28px 0 16px!important;margin:0!important;text-align:left!important;background:none!important;min-height:0!important}.v2-calculator .intro-block h1,.v2-account-page h1,.deals-v4 .deals-intro h1{font-size:clamp(28px,3vw,40px)!important;font-weight:650!important;letter-spacing:-.045em!important;color:var(--v2-ink)!important;margin:8px 0!important;line-height:1.15!important}.v2-calculator .intro-block p,.v2-account-page p,.deals-v4 .deals-intro p{font-size:14px!important;color:var(--v2-muted)!important;margin:0!important;line-height:1.5!important}.v2-calculator .intro-kicker{color:var(--accent)!important;font-size:11px!important}.v2-calculator .vehicle-stage.vehicle-configurator-v2{background:var(--v2-surface)!important;border:1px solid var(--v2-line)!important;box-shadow:none!important;border-radius:14px!important;padding:20px!important;color:var(--v2-ink)!important}.v2-calculator .stage-glow{display:none!important}.v2-calculator #calcForm :is(.vehicle-config-panel,.config-upper,.registration-strip,.field-block,.dropdown-card){background:transparent!important;box-shadow:none!important;border:0!important}.v2-calculator #calcForm .field-block{padding:0!important;min-height:0!important}.v2-calculator #calcForm :is(.dropdown-control-row,.vehicle-input-modes){background:var(--v2-bg)!important;border:1px solid var(--v2-line)!important;box-shadow:none!important;border-radius:8px!important;min-height:44px!important}.v2-calculator #calcForm :is(.vehicle-input-mode,.random-select-btn){background:transparent!important;color:var(--v2-ink)!important;box-shadow:none!important;border:0!important;font-size:13px!important;letter-spacing:normal!important}.v2-calculator #calcForm .vehicle-input-mode.is-active{background:var(--v2-sage)!important;color:#2B2D31!important;border-radius:6px!important}.v2-calculator #calcForm :is(label,.config-heading strong,.registration-strip-heading strong,.dropdown-control-row select,.dropdown-control-row button){color:var(--v2-ink)!important;text-shadow:none!important;font-weight:550!important}.v2-calculator #calcForm :is(.stage-kicker,.config-heading-title>span){color:var(--accent)!important}.v2-calculator #calcForm .vehicle-fields{gap:12px!important;--vehicle-icon:18px;--vehicle-chevron:15px}.v2-calculator #calcForm .dropdown-control-row :is(select,button){font-size:14px!important;min-width:0!important}.v2-calculator #calcBtn{background:var(--v2-red)!important;color:#191a1d!important;box-shadow:none!important;border-radius:8px!important}.v2-calculator #resultCard{background:var(--v2-surface)!important;color:var(--v2-ink)!important;border:1px solid var(--v2-line)!important;box-shadow:none!important;border-radius:12px!important}.v2-account .intro-block,.v2-account .vehicle-stage,.v2-account .workspace{display:none!important}.v2-account-page{max-width:680px;margin:32px auto}.v2-account-balance{display:grid;gap:10px;margin:24px 0;padding:22px;border-radius:12px;background:var(--v2-surface);border:1px solid var(--v2-line)}.v2-account-balance strong{font-size:42px;line-height:1;font-weight:650}.v2-account-balance button{justify-self:start}.v2-account-list{border-top:1px solid var(--v2-line)}.v2-account-list button{width:100%;display:flex;justify-content:space-between;padding:17px 4px;background:none;border:0;border-bottom:1px solid var(--v2-line);color:var(--v2-ink);font-size:15px;text-align:left;cursor:pointer}.v2-account-list span{color:var(--v2-muted)}.growth-nav{display:none!important}.deals-v4 .deals-intro{background:none!important;padding:32px 0 16px!important;border:0!important;box-shadow:none!important}.deals-v4 .growth-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.deals-v4 :is(.deal-toolbar,#filter-sheet,.deal-details,.deal-wallet){background:var(--v2-surface)!important;color:var(--v2-ink)!important;border-color:var(--v2-line)!important;box-shadow:none!important}.deals-v4 #filter-sheet :is(input,select){background:var(--v2-bg)!important;color:var(--v2-ink)!important;border-color:var(--v2-line)!important}.deals-v4 #deal-chips button[aria-pressed=true]{background:var(--v2-sage)!important;color:#2B2D31!important}.v2-calculator :is(.auth-card,.tokens-panel,.history-dialog),.v2-account :is(.auth-card,.tokens-panel,.history-dialog){background:var(--v2-surface)!important;color:var(--v2-ink)!important;border-color:var(--v2-line)!important;box-shadow:0 12px 40px #0003!important;border-radius:14px!important}.v2-account #authModal:not([hidden]),.v2-calculator #authModal:not([hidden]){z-index:1500!important;position:fixed!important;inset:0!important;background:#0005!important;display:grid!important;place-items:center!important}.v2-account #authModal .auth-card,.v2-calculator #authModal .auth-card{position:relative!important;inset:auto!important;max-height:85dvh;overflow:auto;width:min(440px,calc(100% - 28px))!important}.v2-account #tokensMenu:not([hidden]){position:fixed!important;inset:0!important;z-index:1500!important;display:grid!important;place-items:center!important;background:#0005!important}.v2-account #tokensMenu .tokens-panel{position:relative!important;inset:auto!important;max-height:85dvh;overflow:auto}.cookie-settings-button{position:static!important;display:block;margin:16px auto!important;background:transparent!important;color:var(--v2-muted)!important;border:0!important}.v2-account .cookie-settings-button{display:none!important}.cookie-consent{background:var(--v2-surface)!important;color:var(--v2-ink)!important;border-color:var(--v2-line)!important}.cookie-consent-copy p{color:var(--v2-muted)!important}.cookie-accept{background:var(--v2-sage)!important;color:#2B2D31!important}.cookie-reject{color:var(--v2-ink)!important;border-color:var(--v2-line)!important}
-@media(max-width:800px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}.v2-nav-inner{height:58px;padding:8px 16px;gap:10px}.v2-logo img{width:112px}.v2-desktop-links{display:none}.v2-nav-tools button{width:34px;height:34px}.v2-bottom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:130;background:var(--v2-bg);border-top:1px solid var(--v2-line);padding:5px 6px calc(5px + env(safe-area-inset-bottom));gap:2px}.v2-bottom a{flex-direction:column;gap:3px;padding:6px 2px;font-size:10px;border-radius:8px}.v2-bottom svg{width:21px;height:21px}.v2-home-main,.growth-page,.v2-calculator main.shell,.v2-account main.shell{width:calc(100% - 32px)!important}.v2-editorial{grid-template-columns:1fr;gap:18px;padding:24px 0 20px}.v2-editorial h1{font-size:36px;margin:10px 0;line-height:1.07}.v2-editorial p{font-size:14px;margin-bottom:16px}.v2-hero-actions{gap:12px}.v2-primary,.v2-secondary{font-size:13px}.v2-feature{aspect-ratio:2.1}.v2-feature strong{font-size:16px}.v2-stats{padding:12px 0;margin-bottom:24px}.v2-stats>div{flex-direction:column;align-items:center;gap:2px}.v2-stats strong{font-size:20px}.v2-stats small{font-size:11px}.v2-home .growth-home #deal-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.v2-home .home-pick{flex:0 0 82%!important;scroll-snap-align:start}.v2-home .seo-guide-grid{grid-template-columns:1fr;gap:0}.v2-home .growth-home h2{font-size:23px}.v2-calculator .intro-block{padding:20px 0 12px!important}.v2-calculator .vehicle-stage.vehicle-configurator-v2{padding:12px!important}.v2-calculator #calcForm .vehicle-input-mode{font-size:11px!important;padding:8px 4px!important;min-height:42px!important;white-space:normal!important}.v2-calculator #calcForm .vehicle-fields{gap:10px!important}.v2-calculator #calcForm .dropdown-control-row :is(select,button){font-size:12px!important}.v2-calculator #calcForm .dropdown-leading-icon{width:16px!important;min-width:16px!important}.v2-calculator #calcForm .config-heading{margin:12px 0!important}.deals-v4 .growth-grid{grid-template-columns:1fr!important;gap:14px}.v2-account-page{margin:24px auto}.cookie-consent{bottom:75px!important}.v2-more{top:52px;right:12px}.v2-calculator #calcForm .vehicle-input-modes{gap:2px!important}}
-.v2-more button{display:block;width:100%;text-align:left;padding:12px;background:none;border:0;color:var(--v2-ink);font-size:14px;cursor:pointer}.v2-more button:hover{background:var(--surface-2)}body:not(.v2-calculator):not(.v2-account)>.site-header{display:none!important}.v2-calculator #calcForm :is(.brand-dropdown,.brand-menu,.extras-panel),.v2-account :is(.auth-form input,.account-finder-row,.account-finder-profile){background:var(--v2-bg)!important;color:var(--v2-ink)!important;border-color:var(--v2-line)!important;box-shadow:none!important}.v2-calculator .result-panel :is(h2,h3,p),.v2-account .auth-card :is(h2,h3,label,p),.v2-account .tokens-panel :is(h2,h3,p){color:var(--v2-ink)!important}.v2-calculator .result-panel :is(.result-icon,.panel-kicker){color:var(--accent)!important}.v2-calculator #calcForm .vehicle-input-modes{padding:4px!important}.v2-calculator #calcForm .vehicle-input-mode{flex:1;min-width:0}.v2-home .growth-brand-links a{border-color:var(--v2-line);border-radius:8px;color:var(--v2-ink);text-decoration:none}.v2-home .growth-home>a{font-size:14px}.v2-home .seo-guide a{color:var(--accent)}
+:root,
+html[data-appearance="light"] {
+  --v2-bg: #f7f5ef;
+  --v2-ink: #2b2d31;
+  --v2-surface: #fffdf8;
+  --v2-muted: #62655f;
+  --v2-line: #dcdcd3;
+  --v2-sage: #9caf88;
+  --v2-red: #eb412c;
+  --bg: var(--v2-bg);
+  --ink: var(--v2-ink);
+  --card: var(--v2-surface);
+  --surface: var(--v2-surface);
+  --surface-2: #eeeee6;
+  --muted: var(--v2-muted);
+  --line: var(--v2-line);
+  --accent: #526746;
+  --accent-deep: #526746;
+  --shadow: none;
+  color-scheme: light;
+}
+html[data-appearance="dark"] {
+  --v2-bg: #2b2d31;
+  --v2-ink: #f7f5ef;
+  --v2-surface: #34363a;
+  --v2-muted: #c2c3bd;
+  --v2-line: #505258;
+  --surface-2: #3b3d40;
+  --accent: #9caf88;
+  --accent-deep: #9caf88;
+  color-scheme: dark;
+}
+html body {
+  background: var(--v2-bg) !important;
+  color: var(--v2-ink) !important;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+  letter-spacing: normal;
+  min-width: 0;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--v2-sage);
+  outline-offset: 3px;
+}
+.v2-nav {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--v2-bg);
+  border-bottom: 1px solid var(--v2-line);
+}
+.v2-nav-inner {
+  max-width: 1352px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 28px;
+  height: 68px;
+}
+.v2-logo {
+  display: flex;
+  align-items: center;
+}
+.v2-logo img {
+  width: 132px;
+  height: auto;
+  display: block;
+}
+html[data-appearance="dark"] .v2-logo img {
+  filter: brightness(0) invert(1);
+}
+.v2-desktop-links,
+.v2-nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v2-desktop-links a,
+.v2-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--v2-muted);
+  padding: 10px 13px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.v2-desktop-links a[aria-current],
+.v2-bottom a[aria-current] {
+  color: var(--v2-ink);
+  background: color-mix(in srgb, var(--v2-sage) 30%, transparent);
+}
+.v2-nav svg,
+.v2-bottom svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.v2-nav-tools button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--v2-line);
+  color: var(--v2-ink);
+  border-radius: 9px;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+}
+.v2-more {
+  position: absolute;
+  right: max(20px, calc((100% - 1296px) / 2));
+  top: 62px;
+  background: var(--v2-surface);
+  border: 1px solid var(--v2-line);
+  border-radius: 12px;
+  padding: 8px;
+  min-width: 220px;
+  box-shadow: 0 12px 32px #0002;
+}
+.v2-more a {
+  display: block;
+  padding: 12px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.v2-more a:hover {
+  background: var(--surface-2);
+}
+.v2-bottom {
+  display: none;
+}
+.v2-home-main,
+.growth-page,
+.v2-calculator main.shell,
+.v2-account main.shell {
+  width: min(1296px, calc(100% - 56px)) !important;
+  margin: 0 auto !important;
+  max-width: none !important;
+}
+.v2-home .seo-guide {
+  margin: 40px 0;
+}
+.v2-home .seo-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.v2-home .seo-guide-card {
+  border-top: 1px solid var(--v2-line);
+  padding: 18px 0;
+}
+.v2-footer {
+  max-width: 1296px;
+  margin: 36px auto;
+  padding: 20px 28px;
+  color: var(--v2-muted);
+  font-size: 13px;
+}
+.v2-calculator .site-header,
+.v2-account .site-header {
+  position: static !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+.v2-calculator .site-header .brand-mark,
+.v2-account .site-header .brand-mark,
+.v2-calculator .site-header .appearance-control,
+.v2-account .site-header .appearance-control,
+.v2-calculator #headerNavigation,
+.v2-account #headerNavigation,
+.v2-calculator #mobileMenuToggle,
+.v2-account #mobileMenuToggle,
+.v2-calculator .site-version-label,
+.v2-account .site-version-label {
+  display: none !important;
+}
+.v2-account .intro-block,
+.v2-account .vehicle-stage,
+.v2-account .workspace {
+  display: none !important;
+}
+.cookie-settings-button {
+  position: static !important;
+  display: block;
+  margin: 16px auto !important;
+  background: transparent !important;
+  color: var(--v2-muted) !important;
+  border: 0 !important;
+}
+.v2-account .cookie-settings-button {
+  display: none !important;
+}
+.cookie-consent {
+  background: var(--v2-surface) !important;
+  color: var(--v2-ink) !important;
+  border-color: var(--v2-line) !important;
+}
+.cookie-consent-copy p {
+  color: var(--v2-muted) !important;
+}
+.cookie-accept {
+  background: var(--v2-sage) !important;
+  color: #2b2d31 !important;
+}
+.cookie-reject {
+  color: var(--v2-ink) !important;
+  border-color: var(--v2-line) !important;
+}
+@media (max-width: 880px) {
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important;
+  }
+  .v2-nav-inner {
+    height: 58px;
+    padding: 8px 16px;
+    gap: 10px;
+  }
+  .v2-logo img {
+    width: 112px;
+  }
+  .v2-desktop-links {
+    display: none;
+  }
+  .v2-nav-tools button {
+    width: 34px;
+    height: 34px;
+  }
+  .v2-bottom {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 130;
+    background: var(--v2-bg);
+    border-top: 1px solid var(--v2-line);
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+    gap: 2px;
+  }
+  .v2-bottom a {
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 2px;
+    font-size: 10px;
+    border-radius: 8px;
+  }
+  .v2-bottom svg {
+    width: 21px;
+    height: 21px;
+  }
+  .v2-home-main,
+  .growth-page,
+  .v2-calculator main.shell,
+  .v2-account main.shell {
+    width: calc(100% - 32px) !important;
+  }
+  .cookie-consent {
+    bottom: 75px !important;
+  }
+  .v2-more {
+    top: 52px;
+    right: 12px;
+  }
+  .v2-calculator #calcForm .vehicle-input-modes {
+    gap: 2px !important;
+  }
+}
+.v2-more button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  background: none;
+  border: 0;
+  color: var(--v2-ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+.v2-more button:hover {
+  background: var(--surface-2);
+}
+body:not(.v2-calculator):not(.v2-account) > .site-header {
+  display: none !important;
+}
 /* Reference-matched editorial hero and neutral application surfaces. */
-html[data-appearance] body:is(.v2-calculator,.v2-account,.v2-home,.deals-v4){background:var(--v2-bg)!important;color:var(--v2-ink)!important;--forest-canvas:var(--v2-bg);--forest-shell:var(--v2-surface);--forest-panel:var(--v2-surface);--forest-inset:var(--v2-bg);--forest-line:var(--v2-line);--forest-ink:var(--v2-ink);--forest-muted:var(--v2-muted);--forest-accent:var(--v2-sage)}
-.v2-home .v2-editorial{position:relative;isolation:isolate;display:flex;align-items:center;min-height:350px;padding:32px 0;overflow:visible;gap:0}.v2-home .v2-editorial:before{content:'';position:absolute;z-index:-1;inset:0 calc((100% - 100vw)/2) 0 31%;background:linear-gradient(90deg,var(--v2-bg),transparent 42%),url('editorial-road.webp') center right/cover no-repeat;mask-image:linear-gradient(#000 92%,transparent)}.v2-home .v2-editorial-copy{max-width:46%;position:relative}.v2-home .v2-editorial h1{font-family:Georgia,'Times New Roman',serif!important;font-weight:500!important;font-size:clamp(32px,3.2vw,48px);line-height:1.06;letter-spacing:-.035em}.v2-home .v2-editorial p{max-width:390px;font-size:15px}.v2-home .v2-primary,.v2-home .v2-secondary{border-radius:28px;padding:12px 19px}.v2-home .v2-primary{background:var(--v2-sage);color:#2B2D31}.v2-home .v2-secondary{border:1px solid var(--v2-sage)}html[data-appearance=light] .v2-home .v2-primary{background:var(--v2-red);color:#F7F5EF}.v2-home .v2-stats{border:1px solid var(--v2-line);border-radius:14px;margin:0 0 22px;padding:14px}.v2-home .v2-stats>div{flex-wrap:wrap;gap:4px 12px}.v2-home .growth-home{position:relative}.v2-home .growth-home #deal-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.v2-home .growth-home h2{font-size:24px;margin:0 0 14px}.v2-home .v2-all-deals{position:absolute;right:0;top:4px;width:auto!important;padding:0!important;border:0!important;background:none!important}.v2-home .home-pick-media{aspect-ratio:3/1.15!important;height:auto!important}.v2-home .home-pick-body{padding:12px!important}.v2-home .home-pick h3{font-size:15px!important}.v2-home .home-pick-badge{background:var(--v2-sage)!important;color:#2B2D31!important}.v2-guide-tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.v2-guide-tiles a{display:grid;gap:6px;padding:20px;border:1px solid var(--v2-line);border-radius:12px;text-decoration:none;background:var(--v2-surface)}.v2-guide-tiles span{font-size:13px;color:var(--v2-muted)}
-html[data-appearance] body.v2-calculator .vehicle-stage.vehicle-configurator-v2{background:var(--v2-surface)!important;box-shadow:none!important;border:1px solid var(--v2-line)!important;max-width:880px;margin:auto!important}html[data-appearance] body.v2-calculator .intro-block{max-width:880px;margin:auto!important}html[data-appearance] body.v2-calculator .vehicle-stage.vehicle-configurator-v2 #calcForm :is(.dropdown-card,.registration-strip,.vehicle-config-panel,.config-upper,.listing-panel){background:none!important;box-shadow:none!important;border:0!important}html[data-appearance] body.v2-calculator .vehicle-stage.vehicle-configurator-v2 #calcForm :is(.dropdown-control-row,.vehicle-input-modes,.brand-menu,.extras-panel,input,select,textarea){background:var(--v2-bg)!important;color:var(--v2-ink)!important;border-color:var(--v2-line)!important;box-shadow:none!important;text-shadow:none!important}html[data-appearance] body.v2-calculator .vehicle-stage.vehicle-configurator-v2 #calcForm .vehicle-input-mode{background:transparent!important;color:var(--v2-ink)!important;box-shadow:none!important;border:0!important}html[data-appearance] body.v2-calculator .vehicle-stage.vehicle-configurator-v2 #calcForm .vehicle-input-mode.is-active{background:var(--v2-sage)!important;color:#2B2D31!important}html[data-appearance] body.v2-calculator .vehicle-stage.vehicle-configurator-v2 #calcForm :is(#calcBtn,.listing-read-btn){background:var(--v2-red)!important;color:#F7F5EF!important;box-shadow:none!important;border:0!important}html[data-appearance] body.v2-calculator .vehicle-stage.vehicle-configurator-v2 #calcForm :is(#resetBtn,.random-select-heading-btn,.listing-beta-badge){background:var(--v2-bg)!important;color:var(--v2-ink)!important;border:1px solid var(--v2-line)!important;box-shadow:none!important}html[data-appearance] body.v2-calculator .vehicle-stage.vehicle-configurator-v2 #calcForm :is(label,.brand-button-label,.extras-toggle-label,.config-heading strong,.stage-kicker){color:var(--v2-ink)!important;text-shadow:none!important}html[data-appearance] body.v2-calculator .vehicle-stage.vehicle-configurator-v2 #vehiclePreviewCard{background:var(--v2-surface)!important;border-color:var(--v2-line)!important;box-shadow:none!important;--preview-ink:var(--v2-ink);--preview-muted:var(--v2-muted);--preview-line:var(--v2-line)}
-@media(max-width:800px){.v2-home .v2-editorial{min-height:420px;align-items:flex-start;padding:24px 0 150px}.v2-home .v2-editorial:before{inset:0 -16px;background:linear-gradient(180deg,var(--v2-bg) 8%,color-mix(in srgb,var(--v2-bg) 85%,transparent) 35%,transparent 72%),url('editorial-road.webp') 65% bottom/auto 65% no-repeat}.v2-home .v2-editorial-copy{max-width:100%}.v2-home .v2-editorial h1{font-size:34px;max-width:380px}.v2-home .v2-editorial p{font-size:14px;max-width:320px}.v2-home .v2-primary,.v2-home .v2-secondary{padding:10px 13px;font-size:12px}.v2-home .v2-all-deals{position:static;display:inline-block;margin-bottom:12px}.v2-home .home-pick{flex-basis:78%!important}.v2-guide-tiles{grid-template-columns:1fr}.v2-home .v2-stats{padding:12px 0}.v2-home .growth-home h2{font-size:21px}}
+html[data-appearance]
+  body:is(.v2-calculator, .v2-account, .v2-home, .deals-v4) {
+  background: var(--v2-bg) !important;
+  color: var(--v2-ink) !important;
+  --forest-canvas: var(--v2-bg);
+  --forest-shell: var(--v2-surface);
+  --forest-panel: var(--v2-surface);
+  --forest-inset: var(--v2-bg);
+  --forest-line: var(--v2-line);
+  --forest-ink: var(--v2-ink);
+  --forest-muted: var(--v2-muted);
+  --forest-accent: var(--v2-sage);
+}
+:root {
+  --tint: color-mix(in srgb, var(--v2-sage) 20%, var(--v2-surface));
+  --action: #eb412c;
+  --on-action: #fff;
+  --selected: #62774f;
+  --benefit: #465e32;
+  --border: 1px solid var(--v2-line);
+  --display: Georgia, "Times New Roman", serif;
+}
+html[data-appearance="dark"] {
+  --action: var(--v2-sage);
+  --on-action: #22261e;
+  --selected: #596e45;
+  --benefit: #c1d9a2;
+  --tint: #41473c;
+}
+.v2-logo b {
+  margin-left: 14px;
+  padding-left: 16px;
+  border-left: var(--border);
+  font: 600 17px system-ui;
+}
+.v2-logo {
+  text-decoration: none;
+  color: var(--v2-ink);
+}
+.v2-desktop-links a[aria-current],
+.v2-bottom a[aria-current] {
+  background: var(--selected);
+  color: white;
+}
+.v2-desktop-links a:hover,
+.v2-more a:hover,
+.v2-nav-tools button:hover {
+  background: var(--tint);
+  color: var(--v2-ink);
+}
+.v2-nav-tools button {
+  border: 0;
+}
+.v2-primary,
+.v2-secondary {
+  background: var(--action);
+  color: var(--on-action);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 24px;
+  border: 0;
+  text-decoration: none;
+  font: 600 14px/1.2 system-ui;
+  cursor: pointer;
+}
+.v2-primary:hover,
+.v2-secondary:hover {
+  filter: brightness(0.92);
+}
+:is(.v2-account-page, .v2-hero-actions, .v2-stats, .vehicle-input-mode) svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.v2-editorial {
+  margin-inline: calc(50% - min(49vw, 780px));
+  padding: 30px max(4%, calc((100% - 1170px) / 2));
+  border-radius: 18px;
+  color: #f7f5ef;
+  position: relative;
+  background:
+    linear-gradient(90deg, #141516ed, #15161788 32%, transparent 64%),
+    url(editorial-road.webp) center 63% / cover;
+  min-height: clamp(330px, 23vw, 400px);
+  display: flex;
+  align-items: center;
+}
+html[data-appearance="dark"] .v2-editorial {
+  margin-inline: calc(50% - 50vw);
+  border-radius: 0;
+  padding-inline: max(5%, calc((100vw - 1296px) / 2));
+  background-position: center 62%;
+}
+.v2-home {
+  overflow-x: clip;
+}
+.v2-kicker {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.19em;
+}
+.v2-editorial h1 {
+  font: 500 clamp(34px, 3vw, 50px) / 0.99 var(--display);
+  letter-spacing: -0.025em;
+  margin: 10px 0 12px;
+  color: inherit;
+}
+.v2-editorial p {
+  margin: 0;
+  max-width: 345px;
+  font: 400 15px/1.36 system-ui;
+}
+.v2-hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+.v2-hero-actions .v2-primary {
+  background: #bed49d;
+  color: #20241d;
+}
+.v2-secondary {
+  background: #17181988;
+  border: 1px solid #cddaaf;
+  color: #fff;
+}
+.v2-stats {
+  border-radius: 14px;
+  display: flex;
+  padding: 17px 0;
+  margin: 0 0 24px;
+  background: var(--v2-surface);
+  border: var(--border);
+}
+.v2-stats > div {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 16px;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 650;
+}
+.v2-stats > div + div {
+  border-left: var(--border);
+}
+.v2-stats svg {
+  grid-row: span 2;
+  width: 28px;
+  height: 28px;
+}
+.v2-stats strong {
+  font: 700 20px/1.1 system-ui;
+}
+.v2-stats small {
+  font: 400 12px/1.3 system-ui;
+}
+.v2-stats [data-icon] {
+  flex: 1.55;
+}
+.v2-home .growth-home {
+  position: relative;
+  background: none;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.v2-home .growth-home h2 {
+  font: 650 24px/1.3 system-ui;
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+}
+.v2-home .v2-all-deals {
+  position: absolute;
+  right: 0;
+  top: 6px;
+  text-decoration: none;
+  color: var(--benefit);
+  font-size: 14px;
+}
+.v2-guide-tiles {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+  margin: 22px 0;
+}
+.v2-guide-tiles a,
+.invite,
+.v2-account-page > header {
+  background:
+    linear-gradient(90deg, var(--v2-surface) 44%, transparent),
+    url(editorial-road.webp) right 62%/65% auto no-repeat,
+    var(--v2-surface);
+  border: var(--border);
+  border-radius: 15px;
+  padding: 25px;
+  text-decoration: none;
+}
+.v2-guide-tiles a:first-child {
+  background-position: left 60%;
+  background-image:
+    linear-gradient(90deg, transparent, var(--v2-surface) 36%),
+    url(guide-hero-car.webp);
+  padding-left: 39%;
+}
+.v2-guide-tiles strong {
+  font: 650 19px/1.3 system-ui;
+}
+.v2-guide-tiles span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--v2-muted);
+}
+.v2-home .seo-guide h2 {
+  font-size: 26px;
+}
+.v2-home .seo-guide-card svg,
+.v2-home footer svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.v2-home .community-footer-actions,
+.v2-home .community-socials,
+.v2-home .community-social,
+.v2-home .community-help {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.v2-home .community-help small {
+  display: block;
+}
+.v2-home .legal,
+.v2-home .seo-guide {
+  font-size: 14px;
+  line-height: 1.6;
+}
+@layer editorial {
+  [hidden] {
+    display: none !important;
+  }
+  .v2-home .growth-home #deal-grid,
+  .deals-v4 #deal-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .deals-v4 #deal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+  .home-pick,
+  #deal-grid .deal-v4-card {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: var(--v2-surface) !important;
+    border: var(--border) !important;
+    border-radius: 15px !important;
+    box-shadow: none !important;
+    color: var(--v2-ink) !important;
+    cursor: pointer;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
+  .home-pick:hover,
+  #deal-grid .deal-v4-card:hover {
+    border-color: var(--v2-sage) !important;
+  }
+  .home-pick-media,
+  #deal-grid .deal-media {
+    height: auto !important;
+    aspect-ratio: 2.55 !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+  #deal-grid .deal-media {
+    aspect-ratio: 2.14 !important;
+  }
+  .home-pick-media img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  .home-pick-badge,
+  .deal-tag {
+    background: #22281ecf !important;
+    color: #fff !important;
+    font-size: 10px !important;
+    border-radius: 22px !important;
+    padding: 4px 9px !important;
+  }
+  .home-pick-body,
+  #deal-grid .deal-body {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    gap: 8px !important;
+    padding: 13px 16px 15px !important;
+    align-items: center !important;
+    flex: 1 !important;
+  }
+  .home-pick-body h3,
+  #deal-grid .deal-body h2 {
+    grid-column: 1/-1 !important;
+    margin: 0 !important;
+    color: inherit !important;
+    font: 650 16px/1.18 system-ui !important;
+    letter-spacing: -0.035em !important;
+    min-height: 2.36em !important;
+  }
+  #deal-grid .deal-body h2 {
+    font-size: 19px !important;
+  }
+  .home-pick-spec,
+  .deal-specs {
+    grid-column: 1/-1 !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px 12px !important;
+    font-size: 11px !important;
+    color: var(--v2-muted) !important;
+    margin: 0 !important;
+  }
+  .home-pick-spec > span,
+  .deal-specs > span {
+    display: flex !important;
+    gap: 5px !important;
+    align-items: center !important;
+  }
+  .home-pick-spec svg,
+  .deal-specs svg {
+    width: 14px !important;
+    height: 14px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.5 !important;
+  }
+  .home-pick-bottom {
+    display: flex !important;
+    gap: 6px !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    grid-column: 1/-1 !important;
+    margin: 4px 0 0 !important;
+  }
+  .home-pick-saving,
+  .deal-saving {
+    background: var(--tint) !important;
+    color: var(--benefit) !important;
+    padding: 6px 10px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+  }
+  .home-pick-saving small,
+  .deal-saving small {
+    font: 500 11px system-ui !important;
+    color: inherit !important;
+    display: block !important;
+  }
+  .home-pick-saving strong,
+  .deal-saving strong {
+    font: 700 19px/1.15 system-ui !important;
+    color: inherit !important;
+    display: block !important;
+  }
+  .home-pick-prices,
+  #deal-grid .deal-prices {
+    display: grid !important;
+    gap: 4px !important;
+    grid-template-columns: 1fr !important;
+    margin: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  .home-pick-price,
+  #deal-grid .deal-prices > div {
+    display: flex !important;
+    gap: 6px !important;
+    align-items: center !important;
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  .home-pick-price strong,
+  #deal-grid .deal-prices strong {
+    font: 650 12px system-ui !important;
+    color: inherit !important;
+  }
+  .home-pick-percent,
+  .pct {
+    background: #bed49d !important;
+    color: #23271f !important;
+    font: 700 12px system-ui !important;
+    padding: 5px 7px !important;
+    border-radius: 30px !important;
+  }
+  .home-pick .home-pick-action,
+  #deal-grid .deal-body > button {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    text-indent: -100vw !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    color: transparent !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    height: 100% !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    z-index: 1 !important;
+    margin: 0 !important;
+  }
+  .home-pick-action:focus-visible,
+  #deal-grid .deal-body > button:focus-visible {
+    outline-offset: -3px !important;
+  }
+  #deal-grid .deal-body > button svg,
+  #deal-grid .deal-body > a,
+  #deal-grid .deal-prices small > span:not(.deal-flag),
+  #deal-grid .thumbnails {
+    display: none !important;
+  }
+  #deal-grid .deal-body .deal-saving {
+    display: contents !important;
+  }
+  #deal-grid .deal-saving > div {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    background: var(--tint) !important;
+    border-radius: 10px !important;
+    padding: 8px 11px !important;
+  }
+  #deal-grid .deal-prices {
+    grid-row: 3 !important;
+    grid-column: 2 !important;
+  }
+  #deal-grid .pct {
+    grid-row: 3 !important;
+    grid-column: 3 !important;
+  }
+  .deal-share,
+  .deal-gallery-arrow {
+    z-index: 4 !important;
+    background: #151515a8 !important;
+    color: white !important;
+  }
+  .deal-v4-card .deal-visual {
+    min-width: 0;
+  }
+  .growth-nav,
+  .deals-intro .kicker {
+    display: none !important;
+  }
+  .deals-v4 .growth-page {
+    padding: 0 !important;
+  }
+  .deals-v4 .deals-intro {
+    background:
+      linear-gradient(90deg, var(--v2-bg) 26%, transparent),
+      linear-gradient(0deg, var(--v2-bg), transparent),
+      url(editorial-road.webp) right 23%/65% auto no-repeat !important;
+    padding: 36px 0 22px !important;
+    text-align: left !important;
+    border: 0 !important;
+    margin: 0 !important;
+  }
+  .deals-intro h1,
+  .intro-block h1,
+  .v2-account-page h1 {
+    font: 650 clamp(30px, 3vw, 44px) / 1.12 system-ui !important;
+    letter-spacing: -0.045em !important;
+    color: var(--v2-ink) !important;
+    margin: 0 !important;
+  }
+  .deals-intro p,
+  .intro-block p,
+  .v2-account-page p {
+    color: var(--v2-muted) !important;
+    margin: 10px 0 0 !important;
+    font: 400 15px/1.4 system-ui !important;
+  }
+  .deals-v4 .deal-toolbar {
+    display: flex !important;
+    background: none !important;
+    box-shadow: none !important;
+    position: static !important;
+    gap: 12px !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #open-filters,
+  #deal-chips button,
+  #back-deals {
+    background: transparent !important;
+    color: var(--v2-ink) !important;
+    border: var(--border) !important;
+    font: 500 14px system-ui !important;
+    padding: 9px 18px !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+  }
+  #open-filters,
+  #deal-chips button[aria-pressed="true"] {
+    background: var(--selected) !important;
+    color: #fff !important;
+  }
+  #deal-count {
+    margin: 12px 0 !important;
+    color: var(--v2-muted) !important;
+  }
+  #filter-sheet,
+  .option-picker {
+    background: var(--v2-surface) !important;
+    color: var(--v2-ink) !important;
+    width: min(490px, 94vw) !important;
+    max-height: 86dvh !important;
+    inset: 0 !important;
+    margin: auto !important;
+    padding: 22px !important;
+    border: var(--border) !important;
+    border-radius: 18px !important;
+  }
+  dialog::backdrop {
+    background: #13141688 !important;
+    backdrop-filter: blur(3px);
+  }
+  #filter-sheet :is(input, select),
+  .option-picker input {
+    width: 100% !important;
+    background: var(--v2-bg) !important;
+    border: var(--border) !important;
+    color: inherit !important;
+    font-size: 16px !important;
+    padding: 10px !important;
+    border-radius: 9px !important;
+  }
+  #filter-sheet .deal-action,
+  #deal-view .deal-action {
+    border-radius: 22px !important;
+    background: var(--action) !important;
+    color: var(--on-action) !important;
+    border: 0 !important;
+  }
+  .show-opportunity
+    :is(.deals-intro, .deal-toolbar, #deal-count, #deal-grid, .deal-method) {
+    display: none !important;
+  }
+  .deals-v4 .show-opportunity #deal-grid {
+    display: none !important;
+  }
+  #deal-view {
+    padding: 24px 0 !important;
+  }
+  #deal-view .deal-v4-card {
+    display: grid !important;
+    grid-template-columns: 1.18fr 1fr !important;
+    gap: 24px !important;
+    background: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    margin-top: 18px !important;
+  }
+  #deal-view .deal-media {
+    aspect-ratio: 2 !important;
+    height: auto !important;
+    border-radius: 16px !important;
+  }
+  #deal-view .deal-body {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    background: none !important;
+    gap: 18px !important;
+    padding: 0 !important;
+  }
+  #deal-view h2 {
+    font: 650 30px/1.15 system-ui !important;
+    color: inherit !important;
+    margin: 0 !important;
+  }
+  #deal-view .deal-specs {
+    font-size: 14px !important;
+  }
+  #deal-view .deal-body > button {
+    display: none !important;
+  }
+  #deal-view .deal-details {
+    grid-column: 1/-1 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+  #deal-view .deal-details > section,
+  #deal-view .deal-prices {
+    background: var(--v2-surface) !important;
+    border: var(--border) !important;
+    border-radius: 14px !important;
+    padding: 18px !important;
+    color: var(--v2-ink) !important;
+  }
+  #deal-view h3 {
+    color: inherit !important;
+    margin: 0 0 16px !important;
+    font: 600 18px system-ui !important;
+  }
+  #deal-view .deal-prices {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  #deal-view .deal-prices > div,
+  .deal-detail-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: none !important;
+    color: inherit !important;
+    padding: 6px 0 !important;
+    border: 0 !important;
+    font-size: 14px !important;
+  }
+  #deal-view .deal-saving {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    order: -1 !important;
+    width: max-content !important;
+    gap: 20px !important;
+  }
+  #deal-view h2,
+  #deal-view .deal-specs {
+    order: -2 !important;
+  }
+  .comparison meter {
+    width: 100%;
+    margin-bottom: 14px;
+    accent-color: var(--v2-sage);
+  }
+  .thumbnails {
+    display: flex;
+    gap: 8px;
+    overflow: auto;
+    margin-top: 10px;
+  }
+  .thumbnails button {
+    width: 20%;
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .thumbnails img {
+    width: 100%;
+    aspect-ratio: 1.8;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+}
+/* The catalog, forms and account dialogs share their original event targets. */
+@layer editorial {
+  .v2-calculator main.shell,
+  .v2-account main.shell {
+    padding: 0 0 30px !important;
+    display: block !important;
+  }
+  .site-header:has(#accountControls),
+  .site-header:has(#accountControls) .header-inner,
+  #accountControls {
+    display: contents !important;
+    transform: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+  }
+  .intro-block,
+  .vehicle-stage.vehicle-configurator-v2 {
+    max-width: 940px !important;
+    width: 100% !important;
+    margin: auto !important;
+  }
+  .intro-block {
+    padding: 46px 24px 25px !important;
+    text-align: left !important;
+    background: none !important;
+    border: none !important;
+  }
+  .stage-glow,
+  .stage-kicker,
+  .intro-kicker,
+  .config-heading-title,
+  .registration-strip-heading > span,
+  .result-heading,
+  .vehicle-summary-glow {
+    display: none !important;
+  }
+  .vehicle-stage.vehicle-configurator-v2,
+  .v2-account-page > :is(aside, .balance, .recent, .invite) {
+    background: var(--v2-surface) !important;
+    border: var(--border) !important;
+    box-shadow: none !important;
+    border-radius: 20px !important;
+    padding: 24px !important;
+    overflow: visible !important;
+  }
+  .vehicle-stage:before,
+  .vehicle-stage:after,
+  .vehicle-config-panel:before,
+  .vehicle-config-panel:after,
+  .intro-block:before,
+  .intro-block:after,
+  body:is(.v2-calculator, .v2-account):before {
+    display: none !important;
+  }
+  #calcForm,
+  #calcForm
+    :is(
+      .config-upper,
+      .vehicle-config-panel,
+      .vehicle-config-intro,
+      .field-block,
+      .form-grid,
+      .registration-strip,
+      .registration-secondary-fields,
+      .actions,
+      .config-heading
+    ) {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    color: var(--v2-ink) !important;
+    overflow: visible !important;
+  }
+  #calcForm .config-upper {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
+    gap: 22px !important;
+  }
+  #calcForm .config-upper.cart-progress-no-preview {
+    display: block !important;
+  }
+  #calcForm .vehicle-config-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  #calcForm .vehicle-input-modes {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    background: var(--v2-bg) !important;
+    border: var(--border) !important;
+    border-radius: 14px !important;
+    padding: 5px !important;
+    gap: 5px !important;
+  }
+  #calcForm .vehicle-input-mode {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    min-height: 48px !important;
+    min-width: 0 !important;
+    border: 0 !important;
+    color: var(--v2-ink) !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 10px !important;
+    font: 550 14px system-ui !important;
+    padding: 8px 4px !important;
+  }
+  #calcForm .vehicle-input-mode.is-active {
+    background: var(--selected) !important;
+    color: white !important;
+  }
+  #calcForm .listing-beta-badge {
+    color: var(--benefit) !important;
+    background: var(--tint) !important;
+    border: var(--border) !important;
+    font-size: 9px !important;
+  }
+  #calcForm .config-heading {
+    order: 3 !important;
+    align-self: flex-end !important;
+  }
+  #calcForm #randomSelectBtn,
+  #resetBtn {
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--benefit) !important;
+    box-shadow: none !important;
+    font: 550 13px system-ui !important;
+    padding: 3px !important;
+    height: auto !important;
+  }
+  #calcForm
+    :is(.vehicle-fields, .registration-fields, .registration-secondary-fields) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 22px !important;
+  }
+  #calcForm .vehicle-fields > .field-block {
+    grid-column: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+  }
+  #calcForm .vehicle-fields > #colorRow[style*="none"] {
+    display: none !important;
+  }
+  #calcForm
+    .vehicle-fields:not(:has(#colorRow:not([style*="none"])))
+    .field-block:has(#extrasToggle) {
+    grid-column: 1/-1 !important;
+  }
+  #calcForm .field-block label,
+  #calcForm .registration-strip-heading strong,
+  #calcForm .listing-panel label {
+    font: 600 14px/1.3 system-ui !important;
+    color: var(--v2-ink) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    margin: 0 0 5px !important;
+  }
+  #calcForm
+    :is(
+      .dropdown-control-row,
+      .vehicle-input-modes,
+      .brand-menu,
+      .extras-panel,
+      input,
+      select,
+      textarea,
+      .listing-panel,
+      .vehicle-summary-card
+    ) {
+    background: var(--v2-bg) !important;
+    color: var(--v2-ink) !important;
+    border: var(--border) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  #calcForm :is(.dropdown-control-row, input, select) {
+    min-height: 48px !important;
+    padding-inline: 12px !important;
+    font: 500 15px system-ui !important;
+  }
+  #calcForm .dropdown-control-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  #calcForm .dropdown-control-row :is(select, button:not(.brand-option)) {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--v2-ink) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font: 500 15px system-ui !important;
+  }
+  #calcForm
+    :is(
+      .brand-button-label,
+      .extras-toggle-label,
+      .dropdown-leading-icon,
+      .field-icon,
+      .brand-option,
+      .extras-panel label,
+      .field-help-button
+    ) {
+    color: var(--v2-ink) !important;
+    font-size: 14px !important;
+    text-shadow: none !important;
+  }
+  #calcForm .dropdown-control-row:focus-within {
+    outline: 2px solid var(--v2-sage) !important;
+  }
+  #calcForm :is(.brand-menu, .extras-panel) {
+    max-height: min(350px, 46vh) !important;
+    overflow-y: auto !important;
+    z-index: 200 !important;
+    padding: 6px !important;
+    background: var(--v2-surface) !important;
+  }
+  #brandMenu input {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+  }
+  #calcForm .brand-option:not([hidden]) {
+    display: flex !important;
+    gap: 8px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #calcForm .brand-option:not([disabled]):hover,
+  #calcForm .brand-option:focus {
+    background: var(--tint) !important;
+  }
+  #calcForm .brand-availability-badge {
+    background: var(--tint) !important;
+    color: var(--benefit) !important;
+  }
+  #calcForm .registration-strip:not(.cart-progress-hidden) {
+    margin-top: 18px !important;
+    padding-top: 18px !important;
+    border-top: var(--border) !important;
+  }
+  #calcForm .registration-fields {
+    margin-top: 12px !important;
+  }
+  #calcForm :is(.actions, .registration-secondary-fields) {
+    margin-top: 18px !important;
+  }
+  #calcForm .actions {
+    display: flex !important;
+    gap: 15px !important;
+    justify-content: center !important;
+  }
+  #calcForm #calcBtn,
+  #continue-catalog,
+  #listingReadBtn,
+  .auth-primary,
+  .token-checkout-button,
+  .tokens-redeem,
+  .onboarding-start,
+  .welcome5-primary,
+  .v2-account-page .v2-primary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    background: var(--action) !important;
+    color: var(--on-action) !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+    min-height: 48px !important;
+    font: 650 15px system-ui !important;
+    text-shadow: none !important;
+    cursor: pointer;
+  }
+  #calcForm #calcBtn {
+    flex: 1 !important;
+  }
+  #continue-catalog {
+    margin-top: 14px !important;
+    width: 100% !important;
+  }
+  #calcForm:not(:has(.registration-strip.cart-progress-hidden))
+    #continue-catalog,
+  .vehicle-stage[data-input-mode="listing"] #continue-catalog {
+    display: none !important;
+  }
+  #vehiclePreviewCard {
+    --preview-ink: var(--v2-ink);
+    --preview-muted: var(--v2-muted);
+    --preview-line: var(--v2-line);
+  }
+  #resultCard,
+  .workspace-results-only,
+  .workspace-results-only .side-column {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .workspace-results-only:not(.cart-progress-hidden) {
+    display: block !important;
+    margin: 32px 0 !important;
+  }
+  #resultCard {
+    scroll-margin-top: 86px;
+  }
+  #resultCard .result-dashboard {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1.14fr) !important;
+    gap: 16px !important;
+  }
+  #resultCard .is-manual {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .result-dashboard > :is(section, article),
+  .history-entry,
+  .history-expanded,
+  .tax-estimate-card {
+    border: var(--border) !important;
+    background: var(--v2-surface) !important;
+    color: var(--v2-ink) !important;
+    box-shadow: none !important;
+    border-radius: 16px !important;
+  }
+  #resultCard .result-dashboard > :is(section, article) {
+    grid-area: auto !important;
+    align-self: stretch !important;
+    padding: 20px !important;
+    min-width: 0 !important;
+  }
+  #resultCard .result-dashboard > .result-vehicle-card {
+    grid-area: 1 / 1 / 3 / 2 !important;
+  }
+  #resultCard .result-dashboard > .result-breakdown-card {
+    grid-area: 2 / 2 / 3 / 3 !important;
+  }
+  #resultCard .result-dashboard.is-manual > .result-breakdown-card {
+    grid-area: 2 / 1 / 3 / 2 !important;
+  }
+  #resultCard .result-dashboard > .result-technical-card {
+    grid-area: 1 / -2 / 2 / -1 !important;
+  }
+  #resultCard .result-dashboard > .result-final-bar,
+  .result-provenance-note {
+    grid-column: 1/-1 !important;
+  }
+  .result-dashboard :is(strong, span, p, em, small, h3),
+  .history-entry :is(strong, span, h3),
+  .tokens-panel :is(strong, span, small, p, h2),
+  .auth-card :is(label, h2, h3, p, small),
+  .history-dialog :is(h2, h3, p),
+  .referral-dialog :is(h2, p),
+  .welcome5-card :is(h2, p),
+  .cartelonio-onboarding-card :is(h1, h2, h3, p) {
+    color: var(--v2-ink) !important;
+    text-shadow: none !important;
+  }
+  .result-dashboard
+    :is(
+      .result-data-row,
+      .result-info-grid > div,
+      .result-section-title,
+      .result-detail-group,
+      .result-detail-row,
+      .result-breakdown-tabs,
+      .result-vehicle-image-wrap
+    ),
+  .history-entry-head {
+    background: none !important;
+    border-color: var(--v2-line) !important;
+    box-shadow: none !important;
+  }
+  .result-total-card > strong,
+  .result-final-bar > strong,
+  .history-entry-money strong {
+    color: var(--benefit) !important;
+  }
+  #resultCard .result-total-card > strong {
+    font: 650 clamp(31px, 3.4vw, 54px) / 1.1 system-ui !important;
+    letter-spacing: -0.04em !important;
+  }
+  .result-dashboard button,
+  .auth-tabs button,
+  .tokens-option,
+  .auth-user-panel button,
+  .history-toolbar button,
+  .history-dialog select,
+  .auth-card input,
+  .tokens-panel input,
+  .token-package-choice,
+  .referral-dialog input,
+  .welcome5-code,
+  .compact-database,
+  .compact-methods > div {
+    border: var(--border) !important;
+    background: var(--v2-bg) !important;
+    color: var(--v2-ink) !important;
+    box-shadow: none !important;
+  }
+  .result-dashboard button.is-active,
+  .auth-tabs button.is-active,
+  .token-package-choice:has(:checked),
+  .history-toolbar button.is-active {
+    background: var(--tint) !important;
+    color: var(--benefit) !important;
+    border-color: var(--v2-sage) !important;
+  }
+  #authModal:not([hidden]),
+  #tokensMenu:not([hidden]) {
+    display: grid !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    place-items: center !important;
+    z-index: 2200 !important;
+    background: #14151780 !important;
+    backdrop-filter: blur(4px) !important;
+  }
+  #authModal .auth-card,
+  #tokensMenu .tokens-panel {
+    position: relative !important;
+    transform: none !important;
+    inset: auto !important;
+    width: min(415px, 92vw) !important;
+    max-height: 88dvh !important;
+    overflow: auto !important;
+    padding: 24px !important;
+  }
+  .auth-card,
+  .tokens-panel,
+  .history-dialog,
+  .referral-dialog,
+  .purchase-return-dialog,
+  .welcome5-card,
+  .cartelonio-onboarding-card,
+  .examples-window {
+    border: var(--border) !important;
+    background: var(--v2-surface) !important;
+    color: var(--v2-ink) !important;
+    box-shadow: none !important;
+    border-radius: 18px !important;
+  }
+  :is(
+    .history-header,
+    .history-content,
+    .history-toolbar,
+    .history-tabs,
+    .auth-tabs,
+    .tokens-overview,
+    .token-launch-offer,
+    .account-finder,
+    .history-list,
+    .auth-user-panel,
+    .compact-intro,
+    .compact-stats,
+    .onboarding-view
+  ) {
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--v2-ink) !important;
+    border-color: var(--v2-line) !important;
+  }
+  .auth-card :is(a, .auth-link),
+  .tokens-panel :is(a, .tokens-used),
+  .cartelonio-onboarding-card :is(strong, span, small),
+  .welcome5-card :is(strong, span, small) {
+    color: var(--benefit) !important;
+  }
+}
+.option-picker header,
+.option-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.option-picker button {
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.option-picker div button {
+  width: 100%;
+  text-align: left;
+  border-radius: 9px;
+}
+.option-picker div button:hover,
+.option-picker button[aria-pressed="true"] {
+  background: var(--tint);
+}
+.option-picker div {
+  max-height: 46vh;
+  overflow: auto;
+  margin-top: 8px;
+}
+.option-picker button[aria-pressed="true"]:after {
+  content: "✓";
+}
+.v2-account-page {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.05fr) 1.45fr 1.1fr;
+  grid-template-rows: auto auto 1fr;
+  gap: 18px;
+  margin: 36px auto;
+}
+.v2-account-page aside {
+  grid-row: 1/4;
+}
+.v2-account-page > header {
+  grid-column: 2/-1;
+}
+.v2-account-page button {
+  cursor: pointer;
+}
+.v2-account-page
+  :is(
+    .identity,
+    .v2-account-list button,
+    #recent-list button,
+    .recent > button
+  ) {
+  background: none;
+  color: var(--v2-ink);
+  border: 0;
+  text-align: left;
+  padding: 16px 0;
+  font: 550 14px/1.4 system-ui;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border-bottom: var(--border);
+}
+.v2-account-page
+  :is(.identity, .v2-account-list button, #recent-list button):hover {
+  color: var(--benefit);
+}
+.v2-account-list button:after {
+  content: "›";
+  margin-left: auto;
+  font-size: 19px;
+}
+.identity b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tint);
+  height: 50px;
+  width: 50px;
+  flex: none;
+  font-size: 18px;
+}
+.identity span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.v2-account-page small {
+  display: block;
+  color: var(--v2-muted);
+}
+.v2-account-page .balance {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+.balance svg {
+  width: 40px;
+  height: 40px;
+  color: var(--benefit);
+}
+.balance strong {
+  display: block;
+  font-size: 32px;
+  color: var(--benefit);
+}
+.balance button {
+  margin-left: auto;
+}
+.v2-account-page h2 {
+  font: 600 19px/1.2 system-ui;
+  margin: 0;
+}
+.v2-account-page .recent > button {
+  float: right;
+  width: auto;
+  border: 0;
+  padding: 0;
+  color: var(--benefit);
+  font-size: 12px;
+}
+#recent-list {
+  margin-top: 18px;
+  color: var(--v2-muted);
+  font-size: 14px;
+}
+#recent-list img {
+  width: 84px;
+  border-radius: 7px;
+  aspect-ratio: 1.7;
+  object-fit: cover;
+}
+#recent-list img:not([src]) {
+  display: none;
+}
+#recent-list strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.v2-account-page .invite {
+  background:
+    linear-gradient(180deg, var(--v2-surface) 55%, transparent),
+    url(editorial-road.webp) center bottom/auto 64% no-repeat !important;
+  min-height: 280px;
+}
+.invite button {
+  margin-top: 20px;
+}
+/* Shared page chrome, narrow layouts and editorial rail */
+:root[data-appearance] body {
+  --bg: var(--v2-bg);
+  --card: var(--v2-surface);
+  --surface: var(--tint);
+  --ink: var(--v2-ink);
+  --muted: var(--v2-muted);
+  --accent: var(--benefit);
+  --line: var(--v2-line);
+  --shadow: none;
+}
+.v2-desktop-links {
+  margin: 0;
+  padding: 0;
+}
+.v2-bottom {
+  max-width: none;
+}
+.v2-more {
+  margin: 0;
+  width: auto;
+}
+.v2-account-page .recent > button {
+  width: auto;
+  border-bottom: 0;
+  padding: 0;
+  color: var(--benefit);
+  font-size: 12px;
+}
+.v2-account-page .recent h2 {
+  margin-bottom: 18px;
+}
+.v2-account-page > header {
+  background-size:
+    100% 100%,
+    55% auto;
+}
+.v2-home .v2-editorial {
+  background-color: #1e2021;
+  background-size:
+    100% 100%,
+    auto 112%;
+  background-repeat: no-repeat;
+  background-position:
+    center,
+    right center;
+  background-image:
+    linear-gradient(90deg, #1e2021 14%, #1e2021ee 23%, transparent 61%),
+    url(editorial-road.webp);
+}
+.v2-home .v2-editorial p {
+  max-width: 345px;
+}
+.v2-home .v2-all-deals {
+  width: auto !important;
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+.v2-home .v2-stats {
+  margin-bottom: 22px;
+}
+.v2-account-page .invite {
+  background-size:
+    100% 100%,
+    auto 60% !important;
+}
+@layer editorial {
+  #deal-grid .deal-v4-card .deal-body {
+    grid-template-columns: auto 1fr auto !important;
+  }
+  #deal-grid .deal-prices {
+    justify-self: center !important;
+  }
+  #deal-grid .deal-prices > div {
+    min-height: 0 !important;
+  }
+  #deal-view .deal-prices {
+    gap: 0 !important;
+  }
+  #deal-view .deal-prices > div {
+    min-height: 0 !important;
+  }
+  .deal-prices small {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  #deal-grid .deal-specs:has(> span:nth-child(4)) > span:nth-child(n + 4),
+  #deal-grid .deal-sub {
+    display: none !important;
+  }
+  #deal-grid .deal-body .deal-specs {
+    grid-row: 2 !important;
+  }
+  #deal-grid .deal-body > button {
+    pointer-events: none !important;
+  }
+  .deal-visual .deal-gallery {
+    cursor: grab;
+  }
+  .deal-v4-card .deal-body .deal-saving.negative > div,
+  .negative,
+  .negative .pct {
+    color: var(--v2-ink) !important;
+    background: var(--surface-2) !important;
+  }
+  .home-pick-spec,
+  .home-pick-price {
+    white-space: nowrap !important;
+  }
+  .home-pick-spec {
+    justify-content: space-between !important;
+    gap: 5px !important;
+  }
+  .home-pick-saving strong {
+    font-size: 17px !important;
+  }
+  .home-pick-price strong {
+    font-size: 12px !important;
+  }
+  .home-pick-saving {
+    padding: 6px 9px !important;
+  }
+  .home-pick-percent {
+    padding: 5px !important;
+  }
+  .home-pick .home-pick-body {
+    padding: 12px !important;
+  }
+  .v2-home .home-pick-dots {
+    display: none !important;
+  }
+  .v2-home .home-pick-dots button[aria-current="true"] {
+    background: var(--v2-sage) !important;
+  }
+  .v2-home .home-pick-dots button {
+    background: var(--v2-line) !important;
+    border: none !important;
+  }
+  .v2-home .deal-empty {
+    grid-column: 1/-1 !important;
+    background: var(--v2-surface) !important;
+    color: var(--v2-ink) !important;
+  }
+  .v2-home .deal-empty a {
+    background: var(--tint) !important;
+    color: var(--benefit) !important;
+  }
+  .v2-account-page .invite {
+    background:
+      linear-gradient(180deg, var(--v2-surface) 47%, transparent 86%),
+      url(editorial-road.webp) center bottom/auto 62% no-repeat !important;
+  }
+  #calcForm .vehicle-fields > .field-block[hidden],
+  #calcForm [hidden],
+  .v2-account-page button[hidden] {
+    display: none !important;
+  }
+  #calcForm .registration-strip-heading :is(span, small) {
+    color: var(--v2-muted) !important;
+  }
+  #calcForm .vehicle-fields .dropdown-control-row select {
+    min-width: 0 !important;
+    flex: 1 !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+  }
+  #calcForm select option {
+    color: var(--v2-ink) !important;
+    background: var(--v2-surface) !important;
+  }
+  #calcForm input[type="checkbox"] {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .v2-account .vehicle-stage,
+  .v2-account .workspace,
+  .v2-account .intro-block {
+    display: none !important;
+  }
+  @media (max-width: 1190px) {
+    .v2-home .growth-home #deal-grid,
+    .deals-v4 #deal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    #calcForm .config-upper {
+      grid-template-columns: 1fr !important;
+    }
+    #resultCard .result-dashboard {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    }
+    #resultCard
+      .result-dashboard
+      > :is(
+        .result-vehicle-card,
+        .result-breakdown-card,
+        .result-technical-card
+      ) {
+      grid-area: auto !important;
+    }
+    #deal-view .deal-details {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+  @media (max-width: 880px) {
+    .v2-account-page > aside {
+      display: contents !important;
+    }
+    .v2-account-page > header,
+    .v2-account-page .invite {
+      display: none !important;
+    }
+    .v2-account-page .balance {
+      order: 2;
+      padding: 18px !important;
+      background: var(--tint) !important;
+      gap: 10px;
+    }
+    .v2-account-page .balance button {
+      font-size: 13px !important;
+      padding: 9px 14px;
+      min-height: 40px !important;
+    }
+    .v2-account-page .recent {
+      order: 4;
+      padding: 15px !important;
+    }
+    .v2-account-list button {
+      padding: 14px 6px !important;
+    }
+    .v2-home .growth-home #deal-grid {
+      display: flex !important;
+      overflow: auto !important;
+      scroll-snap-type: x mandatory !important;
+      scrollbar-width: none !important;
+    }
+    .v2-home .home-pick {
+      flex: 0 0 100% !important;
+      scroll-snap-align: start !important;
+      display: grid !important;
+      grid-template-columns: 42% minmax(0, 1fr) !important;
+      gap: 12px !important;
+      padding: 9px !important;
+    }
+    .v2-home .home-pick-media {
+      height: 100% !important;
+      min-height: 100px !important;
+      aspect-ratio: auto !important;
+      border-radius: 11px !important;
+    }
+    .v2-home .home-pick-media img {
+      object-position: 63% center !important;
+    }
+    .v2-home .home-pick .home-pick-body {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 6px !important;
+      padding: 0 !important;
+    }
+    .v2-home .home-pick-body h3 {
+      font-size: 14px !important;
+      min-height: 0 !important;
+    }
+    .home-pick .home-pick-badge,
+    .home-pick .home-pick-prices,
+    .home-pick-spec > span:last-child {
+      display: none !important;
+    }
+    .v2-home .home-pick-saving small {
+      font-size: 10px !important;
+    }
+    .v2-home .home-pick-bottom {
+      margin-top: auto !important;
+    }
+    .v2-home .home-pick-dots {
+      display: flex !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      margin: 9px auto !important;
+    }
+    .deals-v4 .deals-intro,
+    .intro-block {
+      padding: 25px 0 20px !important;
+      background: none !important;
+    }
+    .deals-intro h1,
+    .intro-block h1 {
+      font-size: 30px !important;
+    }
+    .intro-block p {
+      font-size: 14px !important;
+    }
+    .deals-intro p {
+      display: none !important;
+    }
+    #deal-chips button,
+    #open-filters {
+      padding: 7px 13px !important;
+      font-size: 13px !important;
+    }
+    #deal-view .deal-v4-card,
+    #deal-view .deal-details {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 14px !important;
+    }
+    #deal-view h2 {
+      font-size: 23px !important;
+    }
+    #deal-view .deal-body {
+      gap: 12px !important;
+    }
+    #deal-view .deal-media {
+      aspect-ratio: 1.6 !important;
+    }
+    #deal-view .deal-prices strong {
+      font-size: 19px !important;
+    }
+    .vehicle-stage.vehicle-configurator-v2 {
+      padding: 0 !important;
+      border: none !important;
+      background: none !important;
+    }
+    #calcForm .config-upper,
+    .vehicle-config-panel {
+      width: 100% !important;
+    }
+    #calcForm .vehicle-input-mode {
+      flex-direction: column !important;
+      gap: 4px !important;
+      font-size: 12px !important;
+      line-height: 1.15 !important;
+      position: relative !important;
+    }
+    #calcForm .listing-beta-badge {
+      position: absolute !important;
+      right: 0 !important;
+      top: -12px !important;
+    }
+    #calcForm .vehicle-fields,
+    #calcForm .registration-fields {
+      gap: 16px 12px !important;
+    }
+    #calcForm .field-block label {
+      font-size: 13px !important;
+      margin: 0 !important;
+    }
+    #calcForm .dropdown-leading-icon {
+      display: none !important;
+    }
+    #calcForm :is(.dropdown-control-row, input, select) {
+      padding-inline: 8px !important;
+      min-width: 0 !important;
+    }
+    #calcForm .dropdown-control-row select,
+    #calcForm .brand-button-label {
+      font-size: 14px !important;
+    }
+    #calcForm .vehicle-fields .brand-menu {
+      width: min(335px, 86vw) !important;
+      max-width: none !important;
+      left: 0 !important;
+    }
+    #calcForm .registration-fields .field-block:has(#firstReg),
+    #calcForm .registration-fields .field-block:has(#category) {
+      grid-column: 1/-1 !important;
+    }
+  }
+  @media (max-width: 700px) {
+    .deals-v4 #deal-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 14px !important;
+    }
+    .v2-home .home-pick-spec {
+      font-size: 10px !important;
+    }
+    .v2-home .home-pick-spec svg {
+      width: 12px !important;
+    }
+    #resultCard .result-dashboard,
+    #resultCard .result-dashboard.is-manual {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+    #resultCard .result-dashboard > :is(section, article) {
+      width: 100% !important;
+      padding: 14px !important;
+    }
+    #resultCard .result-total-card {
+      order: -1 !important;
+    }
+    .result-dashboard .result-breakdown-head {
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+    }
+    #calcForm .actions {
+      flex-direction: column !important;
+    }
+    #calcForm #calcBtn {
+      width: 100% !important;
+    }
+  }
+}
+@media (max-width: 1190px) {
+  .v2-account-page {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .v2-account-page aside {
+    grid-row: 1/5;
+  }
+  .v2-account-page .invite {
+    grid-column: 2;
+  }
+  .v2-account-page > header {
+    background: var(--v2-surface);
+  }
+  .v2-stats [data-icon] {
+    display: none;
+  }
+}
+@media (max-width: 880px) {
+  .v2-logo b {
+    display: none;
+  }
+  .v2-nav-inner {
+    height: 54px;
+  }
+  .v2-nav {
+    border-bottom: 0;
+  }
+  .v2-nav .v2-logo img {
+    width: 139px;
+  }
+  .v2-bottom {
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    gap: 5px;
+  }
+  .v2-bottom a {
+    font-size: 11px;
+    gap: 5px;
+    padding: 7px 0;
+    border-radius: 14px;
+  }
+  .v2-bottom a[aria-current] {
+    color: var(--v2-ink);
+    background: var(--tint);
+  }
+  html[data-appearance="dark"] .v2-bottom a[aria-current] {
+    background: var(--selected);
+    color: white;
+  }
+  .v2-account-page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .v2-account-page .identity {
+    border: 0;
+    padding: 4px 0 10px;
+  }
+  .v2-account-page .identity strong {
+    font-size: 19px;
+  }
+  .v2-account-page .identity small {
+    font-size: 13px;
+  }
+  .v2-account-page .identity b {
+    width: 60px;
+    height: 60px;
+  }
+  .v2-account-list {
+    order: 3;
+  }
+  .v2-account-page .balance svg {
+    width: 32px;
+  }
+  .v2-account-page .balance div {
+    font-size: 12px;
+  }
+  .v2-home .seo-guide-grid,
+  .v2-guide-tiles {
+    grid-template-columns: 1fr;
+  }
+  .v2-home .v2-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .v2-home .v2-stats > div[data-icon] {
+    display: none;
+  }
+  .v2-home .v2-stats {
+    padding: 12px 0;
+    margin-bottom: 12px;
+    background: none;
+    border: none;
+  }
+  .v2-stats svg {
+    width: 20px;
+    height: 20px;
+  }
+  .v2-stats strong {
+    font-size: 17px;
+  }
+  .v2-stats small {
+    font-size: 11px;
+  }
+  .v2-home .growth-home h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+  .v2-home .growth-home h2 span,
+  .v2-home .v2-all-deals span {
+    display: none;
+  }
+  .v2-home .v2-all-deals {
+    font-size: 13px;
+    top: 3px;
+  }
+  .v2-guide-tiles {
+    margin: 15px 0;
+    gap: 10px;
+  }
+  .v2-guide-tiles a,
+  .v2-guide-tiles a:first-child {
+    padding: 21px 16px;
+    background:
+      linear-gradient(90deg, #181a1ef2, transparent),
+      url(editorial-road.webp) center 40% / cover;
+    color: white;
+  }
+  .v2-guide-tiles span {
+    font-size: 12px;
+    color: #f7f5ef;
+  }
+}
+@media (max-width: 700px) {
+  .v2-home .v2-editorial,
+  html[data-appearance="dark"] .v2-home .v2-editorial {
+    margin: 0 -16px;
+    min-height: 0;
+    padding: 14px 20px 8px;
+    background:
+      linear-gradient(
+        180deg,
+        #15171bf5 0%,
+        #16171b44 42%,
+        transparent 77%,
+        var(--v2-bg) 100%
+      ),
+      linear-gradient(90deg, #16171be6, transparent 78%),
+      url(editorial-road.webp) 58% bottom/auto 85% no-repeat,
+      #1b1c20;
+    border-radius: 0;
+  }
+  .v2-editorial-copy {
+    width: 100%;
+  }
+  .v2-home .v2-editorial h1 {
+    font-size: clamp(24px, 6.8vw, 36px);
+    line-height: 1.02;
+    margin: 6px 0 9px;
+  }
+  .v2-kicker {
+    font-size: 10px;
+  }
+  .v2-home .v2-editorial p {
+    font-size: 12px;
+    max-width: 49%;
+    line-height: 1.32;
+  }
+  .v2-hero-actions {
+    margin-top: 36px;
+    gap: 10px;
+  }
+  .v2-hero-actions a {
+    font-size: clamp(10px, 3.1vw, 14px);
+    padding: 9px 6px;
+    min-height: 39px;
+    flex: auto;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .v2-hero-actions svg {
+    width: 16px;
+  }
+}
+@layer editorial {
+  #deal-grid .deal-v4-card .deal-body button.deal-action {
+    pointer-events: auto !important;
+  }
+  .home-pick-dots button {
+    padding: 0 !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    width: 7px !important;
+    height: 7px !important;
+  }
+  .v2-account-page > .balance {
+    order: initial;
+  }
+  .cookie-settings-button {
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .v2-account-page .recent > button {
+    width: auto !important;
+    float: right !important;
+    padding: 3px 0 !important;
+    border: 0 !important;
+    font-size: 12px !important;
+  }
+  .v2-account-page .invite {
+    background-size:
+      100% 100%,
+      auto 64% !important;
+  }
+  .v2-calculator
+    #calcForm
+    .field-block
+    .dropdown-control-row
+    :is(#modelSelect, #versionSelect):empty {
+    background: transparent !important;
+  }
+  @media (max-width: 880px) {
+    .v2-account-page > .balance {
+      order: 2 !important;
+    }
+    .v2-account-page .identity {
+      order: 1 !important;
+    }
+    .v2-account-page .invite {
+      display: none !important;
+    }
+    #calcForm .registration-secondary-fields {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+}
+/* Desktop marketplace controls use the same form as the mobile sheet. */
+@layer editorial {
+  @media (min-width: 1100px) {
+    .deals-v4 .growth-page:has(#filter-sheet[open]) {
+      display: grid !important;
+      grid-template-columns: minmax(300px, 31%) minmax(0, 1fr) !important;
+      column-gap: 20px !important;
+      align-items: start !important;
+    }
+    .growth-page:has(#filter-sheet[open]) > :not(#filter-sheet, #deal-grid) {
+      grid-column: 1/-1 !important;
+    }
+    .deals-v4 #filter-sheet[open] {
+      position: static !important;
+      width: 100% !important;
+      max-height: none !important;
+      grid-column: 1 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+    }
+    .deals-v4 #filter-sheet[open] + #deal-grid {
+      grid-column: 2 !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .deals-v4 .deal-toolbar #open-filters {
+      order: -1 !important;
+    }
+  }
+  .deals-v4 #filter-sheet form label {
+    display: grid !important;
+    gap: 6px !important;
+    color: var(--v2-ink) !important;
+    font-size: 14px !important;
+  }
+  #deal-view .deal-body h2 {
+    letter-spacing: -0.04em !important;
+  }
+  #deal-view .deal-body > .deal-saving strong {
+    font-size: 29px !important;
+  }
+  #deal-view .deal-body > .deal-saving {
+    padding: 12px 18px !important;
+    margin: 0 !important;
+  }
+  .comparison meter::-webkit-meter-optimum-value {
+    background: var(--v2-sage) !important;
+  }
+  .comparison meter:first-of-type::-webkit-meter-optimum-value {
+    background: var(--v2-muted) !important;
+  }
+  .v2-account-page .metrics > div {
+    background: var(--v2-surface) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 17px !important;
+    border-radius: 15px !important;
+    border: var(--border) !important;
+    font: 500 13px system-ui !important;
+  }
+  .v2-account-page .metrics > div:not(.balance) {
+    display: grid !important;
+    grid-template-columns: 32px auto !important;
+    gap: 0 12px !important;
+  }
+  .metrics svg {
+    width: 32px !important;
+    height: 32px !important;
+    grid-row: span 2 !important;
+    color: var(--benefit) !important;
+  }
+  .metrics :is(.balance > div > strong, div > strong) {
+    display: block !important;
+    color: var(--benefit) !important;
+    font: 650 27px system-ui !important;
+  }
+  .metrics .balance button {
+    font-size: 13px !important;
+    border-radius: 22px !important;
+    padding: 9px 14px !important;
+    min-height: 39px !important;
+  }
+  @media (max-width: 1190px) {
+    .v2-account-page .metrics > div:not(.balance) {
+      display: none !important;
+    }
+    .v2-account-page .metrics {
+      display: block !important;
+    }
+  }
+  @media (max-width: 880px) {
+    .v2-account-page .metrics {
+      order: 2 !important;
+    }
+    .v2-account-page .metrics .balance {
+      background: var(--tint) !important;
+    }
+    .v2-account-page .metrics .balance button {
+      font-size: 12px !important;
+    }
+  }
+  #resultCard .result-title h2 {
+    font: 650 clamp(26px, 2.4vw, 40px) / 1.16 system-ui !important;
+    letter-spacing: -0.04em !important;
+    color: var(--v2-ink) !important;
+    margin: 10px 0 20px !important;
+  }
+  .result-title a {
+    font-size: 13px !important;
+    color: var(--v2-muted) !important;
+    text-decoration: none !important;
+  }
+  .result-vehicle-card .result-vehicle-badge,
+  .result-data-row em,
+  .result-detail-total,
+  .registration-strip-heading > div > span,
+  .result-section-icon,
+  .tokens-balance-icon,
+  .token-choice-price small,
+  .compact-icon,
+  .listing-match-workspace,
+  .auth-pending-icon,
+  .account-finder-row-icon,
+  .account-finder-avatar,
+  .referral-dialog-stats,
+  .welcome5-voucher,
+  .history-tool-panel,
+  .history-visual {
+    background: var(--tint) !important;
+    color: var(--benefit) !important;
+    border-color: var(--v2-line) !important;
+    box-shadow: none !important;
+  }
+  #resultCard .result-vehicle-card {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  #resultCard .result-vehicle-image-wrap {
+    order: -1 !important;
+    flex: none !important;
+    margin: 0 0 6px !important;
+    min-height: 0 !important;
+    aspect-ratio: 1.6 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 11px !important;
+  }
+  #resultCard .result-vehicle-image-wrap img {
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    transform: none !important;
+  }
+  #resultCard .result-vehicle-image-wrap:not(:has(img)) {
+    display: none !important;
+  }
+  #resultCard .result-dashboard > .result-total-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+  #resultCard .result-total-card > * {
+    width: 100% !important;
+    max-width: none !important;
+    text-align: left !important;
+    display: block !important;
+    margin: 0 !important;
+  }
+  #calcForm #brandButton {
+    display: flex !important;
+    gap: 5px !important;
+    align-items: center !important;
+    padding: 0 10px !important;
+  }
+  #calcForm #brandButtonLabel {
+    flex: 1 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+  #calcForm #brandButtonLogo:empty {
+    display: none !important;
+  }
+  .result-total-card:before,
+  .result-total-card:after,
+  .result-final-bar:before,
+  .result-vehicle-card:before,
+  .result-vehicle-card:after,
+  .tokens-panel:before,
+  .auth-card:before {
+    display: none !important;
+  }
+  .vehicle-summary-card,
+  .vehicle-summary-visual,
+  .vehicle-summary-metrics,
+  .vehicle-summary-row,
+  .vehicle-image-identity,
+  .hero-wrap .hero-card,
+  .result-info-grid,
+  .result-data-row,
+  .account-finder-identity,
+  .auth-user-panel .account-finder-profile,
+  .history-entry-main,
+  .history-entry-money,
+  .history-toolbar .history-tab,
+  .listing-match-workspace .listing-empty {
+    background: transparent !important;
+    color: var(--v2-ink) !important;
+    box-shadow: none !important;
+    border-color: var(--v2-line) !important;
+  }
+  .vehicle-summary-card :is(strong, small, span),
+  .auth-card .account-finder-row :is(small, strong, span),
+  .referral-dialog :is(span, small, strong, label),
+  .welcome5-card .welcome5-later,
+  .tokens-panel label,
+  .history-dialog :is(small, label),
+  .auth-card .auth-brand,
+  .cartelonio-onboarding-card .compact-links button {
+    color: var(--v2-ink) !important;
+  }
+  .welcome5-overlay,
+  .history-overlay,
+  .cartelonio-onboarding-backdrop {
+    background: #15161a99 !important;
+    backdrop-filter: blur(6px) !important;
+  }
+  .cookie-consent,
+  .tokens-purchase-panel,
+  .tokens-voucher,
+  .tokens-purchase-note,
+  .tokens-overview,
+  .compact-methods > section,
+  .compact-database,
+  .welcome5-voucher button,
+  .history-dialog input,
+  .history-tools button,
+  .account-finder-row,
+  .account-finder-profile,
+  .listing-progress-preview,
+  .listing-match-card,
+  .referral-zero-card {
+    background: var(--v2-surface) !important;
+    color: var(--v2-ink) !important;
+    border-color: var(--v2-line) !important;
+    box-shadow: none !important;
+  }
+  .cookie-consent :is(strong, p),
+  .tokens-panel .tokens-option span,
+  .tokens-panel .token-launch-offer span {
+    color: var(--v2-ink) !important;
+  }
+  .cookie-accept,
+  .communication-primary,
+  .referral-copy-row button,
+  .referral-dialog .communication-primary {
+    background: var(--action) !important;
+    color: var(--on-action) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .cookie-reject,
+  .auth-close,
+  .tokens-close,
+  .history-close,
+  .referral-close,
+  .welcome5-close,
+  .communication-secondary {
+    background: var(--v2-bg) !important;
+    color: var(--v2-ink) !important;
+    border: var(--border) !important;
+  }
+  .auth-card .auth-form input:not([type="checkbox"]) {
+    padding: 10px 12px !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+  }
+  .auth-card .auth-primary,
+  .tokens-panel .token-checkout-button {
+    width: 100% !important;
+    border-radius: 24px !important;
+  }
+  .auth-primary:disabled,
+  .token-checkout-button:disabled,
+  #calcBtn:disabled {
+    opacity: 0.6 !important;
+  }
+  #calcForm,
+  .listing-panel,
+  .registration-strip {
+    scroll-margin-top: 86px !important;
+  }
+  .v2-home .home-pick-media .home-pick-badge {
+    background: #20251dd9 !important;
+    color: white !important;
+  }
+  .v2-home .home-pick h3 {
+    min-height: 2.2em !important;
+  }
+  @media (max-width: 880px) {
+    .v2-home .home-pick h3 {
+      min-height: 0 !important;
+    }
+    .v2-home .home-pick-bottom {
+      justify-content: space-between !important;
+    }
+    .v2-home .home-pick-spec > span:last-child {
+      display: none !important;
+    }
+    #calcForm .vehicle-input-mode {
+      min-height: 58px !important;
+    }
+    #calcForm .vehicle-input-mode svg {
+      width: 19px !important;
+      height: 19px !important;
+    }
+    #calcForm .field-block .dropdown-control-row #yearSelect {
+      font-size: 13px !important;
+    }
+    #calcForm .brand-button-logo:not(.has-logo) {
+      display: none !important;
+    }
+  }
+}
+.v2-account-page .metrics {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1fr;
+  grid-column: 2/-1;
+  gap: 14px;
+}
+html[data-appearance="dark"] .v2-nav .v2-logo img {
+  filter: brightness(0) invert(0.96);
+}
+@media (min-width: 881px) {
+  .v2-home .v2-editorial,
+  html[data-appearance="dark"] .v2-home .v2-editorial {
+    background-size:
+      100% 100%,
+      auto 100%;
+    background-position:
+      center,
+      right center;
+    background-image:
+      linear-gradient(90deg, #1e2021 18%, #1e2021e8 26%, transparent 61%),
+      url(editorial-road.webp);
+    padding-block: 22px;
+  }
+  .v2-home .v2-editorial h1 {
+    font-size: clamp(36px, 2.9vw, 48px);
+  }
+  .v2-home .v2-stats {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .v2-home .v2-editorial,
+  html[data-appearance="dark"] .v2-home .v2-editorial {
+    background:
+      linear-gradient(
+        180deg,
+        #191a1d 28%,
+        transparent 56%,
+        transparent 80%,
+        var(--v2-bg) 100%
+      ),
+      linear-gradient(90deg, #191a1df0, transparent 75%),
+      url(editorial-road.webp) 53% 78% / auto 67% no-repeat,
+      #191a1d;
+  }
+  .v2-home .v2-hero-actions {
+    margin-top: 44px;
+  }
+  html[data-appearance="light"] .v2-home .v2-editorial {
+    margin: 0 -5px;
+    padding-inline: 13px;
+    border-radius: 15px;
+  }
+  html[data-appearance="light"] .v2-hero-actions .v2-primary {
+    background: var(--action);
+    color: white;
+  }
+}

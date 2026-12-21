@@ -451,7 +451,7 @@ function revealCalculatedVehicleResult() {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     const resultCard = document.getElementById("resultCard");
     if (!resultCard) return;
-    const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
+    const headerHeight = document.querySelector(".v2-nav")?.getBoundingClientRect().height || 0;
     const top = Math.max(0, resultCard.getBoundingClientRect().top + window.scrollY - headerHeight - 16);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({top, behavior: reduceMotion ? "instant" : "smooth"});
@@ -1805,6 +1805,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("resetBtn").addEventListener("click", () => {
     document.getElementById("calcForm").reset();
+    if (brandSelect) {
+      brandSelect.value = "";
+      setBrandUI("Επιλέξτε μάρκα");
+      brandSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    }
     currentBasePrice = 0;
     currentExtras = [];
     selectedExtras.clear();
@@ -1991,7 +1996,12 @@ async function showRandomAboutCar(){
     btn.addEventListener("click", closeOnboarding);
   });
 
-  document.body.classList.add("cartelonio-onboarding-open");
+  if (document.body.classList.contains("v2-account")) {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden","true");
+  } else {
+    document.body.classList.add("cartelonio-onboarding-open");
+  }
 })();
 
 
@@ -2922,6 +2932,7 @@ async function loadHistory(reset=false){
    if(data.length<batchSize)break;
   }
   historyRecords=rows;historyRenderList();
+  document.dispatchEvent(new Event('cartelonio:history-loaded'));
  }catch(error){console.warn('History loading failed:',error);historyStatus('Δεν ήταν δυνατή η φόρτωση του ιστορικού.');}
  finally{historyBusy=false;more.disabled=false;}
 }
@@ -3004,10 +3015,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape' && !historyE
     document.body.classList.remove('welcome5-open');
   }
   window.addEventListener('cartelonio:onboarding-finished', () => {
-    if (shown || previouslyShown() || pending !== null) return;
+    if (shown || previouslyShown() || pending !== null || document.body.classList.contains("v2-account")) return;
     pending = setTimeout(() => {
       pending = null;
-      if (shown || previouslyShown()) return;
+      if (shown || previouslyShown() || document.querySelector('#authModal:not([hidden]), #tokensMenu:not([hidden]), dialog[open]')) return;
       if (document.getElementById('cartelonioOnboarding')?.classList.contains('is-open')) return;
       markShown();
       modal.hidden = false;
@@ -3498,7 +3509,7 @@ function openEmailPreferences() {
     refreshBrandLogos();
     if(button){button.setAttribute('aria-checked',String(theme==='light'));button.title=theme==='light'?'Αλλαγή σε Dark':'Αλλαγή σε Light';}
     const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content=theme==='dark'?'#0c110e':'#f2f1ec';
+    if(meta)meta.content=theme==='dark'?'#2b2d31':'#f7f5ef';
   }
   apply(choice||systemTheme(),false);
   if(button)button.addEventListener('click',function(){
