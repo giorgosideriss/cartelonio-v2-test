@@ -435,7 +435,9 @@ function formatPriceField() {
 function cartelonioPublicAssetUrl(value) {
   const path = String(value || "").trim();
   if (!path || /^(?:https?:)?\/\//i.test(path) || /^(?:data:|blob:)/i.test(path)) return path;
-  const normalized = path.replace(/^(?:\.\.\/|\.\/|\/)+/, "");
+  const isGithubStaging = location.hostname !== "cartelonio.gr";
+  if (!isGithubStaging) return path;
+  const normalized = path.replace(/^\.\//, "").replace(/^\//, "");
   return normalized.startsWith("images/")
     ? `https://cartelonio.gr/${normalized}`
     : path;
@@ -2222,7 +2224,7 @@ async function initializeCartelonioAuth() {
         throw recoveryVerification.error || new Error("recovery_session_missing");
       }
       cartelonioSession = recoveryVerification.data.session;
-      window.history.replaceState({}, document.title, "/?account=recovery");
+      window.history.replaceState({}, document.title, "calculator.html?account=recovery");
     }
     cartelonioDb.auth.onAuthStateChange((event, session) => {
       cartelonioSession = session;
@@ -2606,7 +2608,7 @@ authElement("signupForm")?.addEventListener("submit", async event => {
     // update after a successful response: Supabase may treat it as a password change.
     const { error } = await cartelonioDb.auth.updateUser(
       { email, password },
-      { emailRedirectTo: `${location.origin}/?account=verified` }
+      { emailRedirectTo: new URL("calculator.html?account=verified",location.href).href }
     );
     if (error) throw error;
     clearPendingReferral();
@@ -2690,7 +2692,7 @@ authElement("forgotPasswordBtn")?.addEventListener("click", async () => {
     return;
   }
   const { error } = await cartelonioDb.auth.resetPasswordForEmail(email, {
-    redirectTo: `${location.origin}/?account=recovery`,
+    redirectTo: new URL("calculator.html?account=recovery",location.href).href,
   });
   setAuthStatus(
     error ? (error.message || "Δεν στάλθηκε το email.") : "Σου στείλαμε email επαναφοράς κωδικού.",
@@ -3496,7 +3498,7 @@ function openEmailPreferences() {
     refreshBrandLogos();
     if(button){button.setAttribute('aria-checked',String(theme==='light'));button.title=theme==='light'?'Αλλαγή σε Dark':'Αλλαγή σε Light';}
     const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content=theme==='dark'?'#2B2D31':'#F7F5EF';
+    if(meta)meta.content=theme==='dark'?'#0c110e':'#f2f1ec';
   }
   apply(choice||systemTheme(),false);
   if(button)button.addEventListener('click',function(){
@@ -3612,5 +3614,5 @@ document.addEventListener('change',event=>{if(event.target?.id==='co2'){cartelon
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-async function portalTrack(event){try{if(localStorage.getItem('cartelonioAnalyticsConsent')!=='granted')return;let visitor=localStorage.getItem('cartelonio:analytics:visitor');if(!visitor){visitor=crypto.randomUUID();localStorage.setItem('cartelonio:analytics:visitor',visitor)}const ref=(new URLSearchParams(location.search).get('utm_source')||document.referrer).toLowerCase();const source=['google','instagram','tiktok','facebook'].find(x=>ref.includes(x))||(ref?'other':'direct');await cartelonioDb.rpc('portal_track',{eid:crypto.randomUUID(),visitor_id:visitor,event_name:event,device_name:matchMedia('(max-width: 820px)').matches?'mobile':'desktop',source_name:source});}catch(_){} }
-(function(){let last='';function visit(){try{if(localStorage.getItem('cartelonioAnalyticsConsent')!=='granted')return;const key=(cartelonioSession?.user?.id||'guest')+':'+new Date().toISOString().slice(0,10);if(key===last)return;last=key;portalTrack('visit')}catch(_){}}setInterval(visit,5000);document.getElementById('cookieAccept')?.addEventListener('click',()=>setTimeout(visit,0));document.getElementById('cookieReject')?.addEventListener('click',()=>{last='';localStorage.removeItem('cartelonio:analytics:visitor')});})();
+async function portalTrack(event){try{if(location.hostname!=='cartelonio.gr'||localStorage.getItem('cartelonioAnalyticsConsent')!=='granted')return;let visitor=localStorage.getItem('cartelonio:analytics:visitor');if(!visitor){visitor=crypto.randomUUID();localStorage.setItem('cartelonio:analytics:visitor',visitor)}const ref=(new URLSearchParams(location.search).get('utm_source')||document.referrer).toLowerCase();const source=['google','instagram','tiktok','facebook'].find(x=>ref.includes(x))||(ref?'other':'direct');await cartelonioDb.rpc('portal_track',{eid:crypto.randomUUID(),visitor_id:visitor,event_name:event,device_name:matchMedia('(max-width: 820px)').matches?'mobile':'desktop',source_name:source});}catch(_){} }
+(function(){let last='';function visit(){try{if(location.hostname!=='cartelonio.gr'||localStorage.getItem('cartelonioAnalyticsConsent')!=='granted')return;const key=(cartelonioSession?.user?.id||'guest')+':'+new Date().toISOString().slice(0,10);if(key===last)return;last=key;portalTrack('visit')}catch(_){}}setInterval(visit,5000);document.getElementById('cookieAccept')?.addEventListener('click',()=>setTimeout(visit,0));document.getElementById('cookieReject')?.addEventListener('click',()=>{last='';localStorage.removeItem('cartelonio:analytics:visitor')});})();
